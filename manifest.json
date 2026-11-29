@@ -1,10 +1,10 @@
 {
-  "name": "sylsir — Encryption Toolkit",
+  "name": "sylsir \u2014 Encryption Toolkit",
   "short_name": "sylsir",
-  "description": "Python AES-GCM encryption adapter and key management. Open source. Offline. MIT.",
+  "description": "Python AES-GCM encryption adapter and key management. Zero dependencies. MIT.",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "background_color": "#061a0d",
+  "theme_color": "#061a0d",
   "icons": []
 }
