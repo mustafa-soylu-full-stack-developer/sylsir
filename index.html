@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="sylsir — Python AES-GCM encryption adapter and key management. Open source. Offline. No ads.">
+<meta name="keywords" content="sylsir, AES-GCM, encryption, key management, PBKDF2, python, cryptography, offline, open source, security">
+<meta name="author" content="Mustafa SOYLU">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<title>sylsir — Encryption Toolkit</title>
+<style>
+:root{--bg:#000;--surface:#0d0d0d;--border:#1a1a1a;--text:#e8e8e8;--muted:#888;--accent:#16a34a;--accent2:#4ade80;--warn:#f4a261;--green:#2a9d8f;--radius:10px;--max:860px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:16px}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:16px 20px;position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;max-width:var(--max);margin:0 auto 12px}
+.site-title{font-size:1.1rem;font-weight:700;color:var(--accent2)}
+.offline-badge{font-size:.75rem;background:#1a1a1a;border:1px solid var(--green);color:var(--green);padding:3px 10px;border-radius:20px}
+.lang-bar{display:flex;flex-wrap:wrap;gap:6px;max-width:var(--max);margin:0 auto}
+.lang-btn{background:var(--border);border:1px solid #2a2a2a;color:var(--text);padding:5px 12px;border-radius:20px;cursor:pointer;font-size:.82rem;transition:all .2s}
+.lang-btn:hover{background:#222;border-color:var(--accent2)}.lang-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+main{max-width:var(--max);margin:0 auto;padding:24px 20px 60px}
+.hero{text-align:center;padding:40px 0 32px;border-bottom:1px solid var(--border);margin-bottom:28px}
+.badge{display:inline-block;background:#0a2a0a;border:1px solid var(--accent);color:var(--accent2);font-size:.78rem;padding:4px 14px;border-radius:20px;margin-bottom:14px}
+.hero h1{font-size:clamp(1.6rem,5vw,2.5rem);font-weight:800;color:var(--accent2);margin-bottom:10px}
+.subtitle{font-size:1.05rem;color:var(--warn);margin-bottom:12px;font-weight:500}
+.intro{color:var(--muted);font-size:.93rem;max-width:640px;margin:0 auto 20px}
+.cta-row{display:flex;gap:12px;justify-content:center}
+.btn-primary{background:var(--accent);color:#fff;border:none;padding:11px 28px;border-radius:var(--radius);font-size:.95rem;font-weight:600;text-decoration:none;transition:all .2s}
+.btn-primary:hover{background:#15803d}
+.crypto-flow{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:24px}
+.flow-title{font-size:.88rem;font-weight:700;color:var(--accent2);margin-bottom:16px;text-align:center}
+.flow-steps{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.flow-step{background:#0a1a0a;border:1px solid var(--border);border-radius:8px;padding:10px 12px;text-align:center;min-width:80px}
+.flow-step.highlight{border-color:var(--accent2);background:#0a2a0a}
+.fs-icon{font-size:1.4rem;margin-bottom:4px}
+.fs-label{font-size:.72rem;color:var(--muted)}
+.flow-arrow{color:var(--accent2);font-weight:700;font-size:1.2rem}
+.section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:14px}
+.section h2{font-size:1rem;font-weight:700;margin-bottom:12px;color:var(--warn)}
+.section ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.section li{padding:7px 10px 7px 28px;background:var(--bg);border-radius:6px;border-left:3px solid var(--accent2);font-size:.88rem;position:relative}
+.section li::before{content:'▸';position:absolute;left:8px;color:var(--accent2)}
+footer{text-align:center;padding:28px 0 0;border-top:1px solid var(--border);margin-top:28px;color:var(--muted);font-size:.82rem}
+.credit{margin-top:8px}.credit a{color:var(--green);text-decoration:none}.credit a:hover{text-decoration:underline}
+@media(max-width:600px){.flow-steps{gap:4px}.flow-step{min-width:60px;padding:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-top"><span class="site-title">🔐 sylsir</span><span class="offline-badge">✓ Open Source</span></div>
+  <div class="lang-bar"><button class="lang-btn" onclick="setLang('en')" title="English">🇬🇧 English</button>
+<button class="lang-btn" onclick="setLang('tr')" title="Türkçe">🇹🇷 Türkçe</button>
+<button class="lang-btn" onclick="setLang('ar')" title="العربية">🇸🇦 العربية</button>
+<button class="lang-btn" onclick="setLang('es')" title="Español">🇪🇸 Español</button>
+<button class="lang-btn" onclick="setLang('pt')" title="Português">🇧🇷 Português</button>
+<button class="lang-btn" onclick="setLang('ru')" title="Русский">🇷🇺 Русский</button>
+<button class="lang-btn" onclick="setLang('zh')" title="中文">🇨🇳 中文</button>
+<button class="lang-btn" onclick="setLang('de')" title="Deutsch">🇩🇪 Deutsch</button>
+<button class="lang-btn" onclick="setLang('fr')" title="Français">🇫🇷 Français</button>
+<button class="lang-btn" onclick="setLang('ja')" title="日本語">🇯🇵 日本語</button>
+</div>
+</header>
+<main>
+        <div class="lang-content" id="lang-en" style="display:none">
+          <div class="hero">
+            <div class="badge">🔐 open source · python · AES-256-GCM · MIT</div>
+            <h1>sylsir — Encryption Toolkit</h1>
+            <p class="subtitle">AES-GCM encryption, key derivation, and secure key management. Pure Python.</p>
+            <p class="intro">sylsir is an open-source Python encryption adapter providing AES-256-GCM authenticated encryption, PBKDF2 key derivation, and secure key management patterns — all using Python's built-in cryptography primitives.</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="crypto-flow">
+            <div class="flow-title">🔄 Encryption Flow</div>
+            <div class="flow-steps">
+              <div class="flow-step"><div class="fs-icon">📝</div><div class="fs-label">Plaintext</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🔑</div><div class="fs-label">AES-256 Key</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🎲</div><div class="fs-label">Random IV</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step highlight"><div class="fs-icon">🔐</div><div class="fs-label">AES-GCM</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">📦</div><div class="fs-label">Ciphertext + Tag</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">💾</div><div class="fs-label">Base64 Output</div></div>
+            </div>
+          </div>
+          <div class="section"><h2>🔐 Encryption</h2><ul><li>AES-256-GCM: authenticated encryption — data confidentiality + integrity + authenticity</li><li>Random IV/nonce generation: 96-bit (12 bytes) per encryption operation</li><li>Authentication tag: 128-bit GCM tag appended, verified on decryption</li><li>Padding: not required — GCM mode is a stream cipher variant</li><li>Output format: Base64-encoded(IV + ciphertext + tag) for safe storage/transport</li></ul></div><div class="section"><h2>🗝️ Key Management</h2><ul><li>PBKDF2-HMAC-SHA256: password → 256-bit key derivation</li><li>Salt: 128-bit random salt per key derivation</li><li>Iterations: 100,000+ recommended (configurable)</li><li>Key storage demo: encrypted key file with master password protection</li><li>Key rotation: generate new key, re-encrypt existing data</li></ul></div><div class="section"><h2>🛡️ Security Properties</h2><ul><li>AES-256: 2^256 key space — computationally infeasible to brute-force</li><li>GCM authentication: tamper detection — any modification fails decryption</li><li>No key reuse: unique IV generated per encryption</li><li>Zero external dependencies: uses Python's built-in 'secrets' and 'hashlib'</li><li>No data leaves your device — 100% offline processing</li></ul></div><div class="section"><h2>💻 Technical Stack</h2><ul><li>Language: Python 3.10+</li><li>Crypto: Python stdlib — hashlib, hmac, secrets, struct</li><li>AES-GCM: via cryptography package (optional) or pure Python fallback</li><li>Key encoding: Base64 (stdlib base64)</li><li>License: MIT</li></ul></div><div class="section"><h2>⚠️ Important Notes</h2><ul><li>sylsir is an educational/demo toolkit — not a production security library</li><li>For production: use audited libraries (cryptography, PyNaCl)</li><li>Never store encryption keys alongside encrypted data</li><li>Always use unique IVs — never reuse a (key, IV) pair</li></ul></div>
+          <footer>
+            <p>No ads · No tracking · No data collection · Works offline</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div>
+        <div class="lang-content" id="lang-tr" style="display:none">
+          <div class="hero">
+            <div class="badge">🔐 open source · python · AES-256-GCM · MIT</div>
+            <h1>sylsir — Şifreleme Araç Seti</h1>
+            <p class="subtitle">AES-GCM şifreleme, anahtar türetme ve güvenli anahtar yönetimi. Saf Python.</p>
+            <p class="intro">sylsir, AES-256-GCM kimlik doğrulamalı şifreleme, PBKDF2 anahtar türetme ve güvenli anahtar yönetimi desenleri sağlayan açık kaynaklı bir Python şifreleme adaptörüdür.</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="crypto-flow">
+            <div class="flow-title">🔄 Encryption Flow</div>
+            <div class="flow-steps">
+              <div class="flow-step"><div class="fs-icon">📝</div><div class="fs-label">Plaintext</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🔑</div><div class="fs-label">AES-256 Key</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🎲</div><div class="fs-label">Random IV</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step highlight"><div class="fs-icon">🔐</div><div class="fs-label">AES-GCM</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">📦</div><div class="fs-label">Ciphertext + Tag</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">💾</div><div class="fs-label">Base64 Output</div></div>
+            </div>
+          </div>
+          <div class="section"><h2>🔐 Şifreleme</h2><ul><li>AES-256-GCM: kimlik doğrulamalı şifreleme — gizlilik + bütünlük + özgünlük</li><li>Rastgele IV/nonce: her şifreleme işlemi için 96-bit (12 bayt)</li><li>Kimlik doğrulama etiketi: 128-bit GCM etiketi eklenir, şifre çözümünde doğrulanır</li><li>Çıktı formatı: güvenli depolama/iletim için Base64(IV + şifreli metin + etiket)</li></ul></div><div class="section"><h2>🗝️ Anahtar Yönetimi</h2><ul><li>PBKDF2-HMAC-SHA256: parola → 256-bit anahtar türetme</li><li>Salt: her anahtar türetme için 128-bit rastgele salt</li><li>İterasyon: önerilen 100.000+ (yapılandırılabilir)</li><li>Anahtar depolama demosu: ana parola korumalı şifreli anahtar dosyası</li></ul></div><div class="section"><h2>🛡️ Güvenlik Özellikleri</h2><ul><li>AES-256: 2^256 anahtar uzayı — kaba kuvvetle kırılması imkansız</li><li>GCM kimlik doğrulama: kurcalama tespiti — herhangi bir değişiklik şifre çözümünü başarısız kılar</li><li>Anahtar yeniden kullanımı yok: her şifreleme için benzersiz IV</li><li>Sıfır harici bağımlılık: Python'un yerleşik 'secrets' ve 'hashlib' modülleri</li></ul></div>
+          <footer>
+            <p>Reklam yok · Takip yok · Veri toplama yok · Çevrimdışı çalışır</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div>
+        <div class="lang-content" id="lang-ar" style="display:none">
+          <div class="hero">
+            <div class="badge">🔐 open source · python · AES-256-GCM · MIT</div>
+            <h1>sylsir — مجموعة أدوات التشفير</h1>
+            <p class="subtitle">تشفير AES-GCM واشتقاق المفاتيح وإدارة المفاتيح الآمنة.</p>
+            <p class="intro">sylsir أداة تشفير Python مفتوحة المصدر تستخدم AES-256-GCM وPBKDF2.</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="crypto-flow">
+            <div class="flow-title">🔄 Encryption Flow</div>
+            <div class="flow-steps">
+              <div class="flow-step"><div class="fs-icon">📝</div><div class="fs-label">Plaintext</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🔑</div><div class="fs-label">AES-256 Key</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🎲</div><div class="fs-label">Random IV</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step highlight"><div class="fs-icon">🔐</div><div class="fs-label">AES-GCM</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">📦</div><div class="fs-label">Ciphertext + Tag</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">💾</div><div class="fs-label">Base64 Output</div></div>
+            </div>
+          </div>
+          <div class="section"><h2>🔐 التشفير</h2><ul><li>AES-256-GCM: تشفير موثق</li><li>توليد IV عشوائي لكل عملية</li><li>بدون تبعيات خارجية</li><li>يعمل بالكامل دون إنترنت</li></ul></div>
+          <footer>
+            <p>بلا إعلانات · بلا تتبع · يعمل دون إنترنت</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div>
+        <div class="lang-content" id="lang-es" style="display:none">
+          <div class="hero">
+            <div class="badge">🔐 open source · python · AES-256-GCM · MIT</div>
+            <h1>sylsir — Kit de Cifrado</h1>
+            <p class="subtitle">Cifrado AES-GCM, derivación de claves y gestión segura de claves.</p>
+            <p class="intro">sylsir es un adaptador de cifrado Python de código abierto con AES-256-GCM y PBKDF2.</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="crypto-flow">
+            <div class="flow-title">🔄 Encryption Flow</div>
+            <div class="flow-steps">
+              <div class="flow-step"><div class="fs-icon">📝</div><div class="fs-label">Plaintext</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🔑</div><div class="fs-label">AES-256 Key</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🎲</div><div class="fs-label">Random IV</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step highlight"><div class="fs-icon">🔐</div><div class="fs-label">AES-GCM</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">📦</div><div class="fs-label">Ciphertext + Tag</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">💾</div><div class="fs-label">Base64 Output</div></div>
+            </div>
+          </div>
+          <div class="section"><h2>🔐 Cifrado</h2><ul><li>AES-256-GCM: cifrado autenticado</li><li>IV aleatorio por operación</li><li>Sin dependencias externas</li><li>Funciona completamente offline</li></ul></div>
+          <footer>
+            <p>Sin anuncios · Sin rastreo · Funciona sin internet</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div>
+        <div class="lang-content" id="lang-pt" style="display:none">
+          <div class="hero">
+            <div class="badge">🔐 open source · python · AES-256-GCM · MIT</div>
+            <h1>sylsir — Kit de Criptografia</h1>
+            <p class="subtitle">Criptografia AES-GCM, derivação de chaves e gerenciamento seguro.</p>
+            <p class="intro">sylsir é um adaptador de criptografia Python de código aberto com AES-256-GCM e PBKDF2.</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="crypto-flow">
+            <div class="flow-title">🔄 Encryption Flow</div>
+            <div class="flow-steps">
+              <div class="flow-step"><div class="fs-icon">📝</div><div class="fs-label">Plaintext</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🔑</div><div class="fs-label">AES-256 Key</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🎲</div><div class="fs-label">Random IV</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step highlight"><div class="fs-icon">🔐</div><div class="fs-label">AES-GCM</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">📦</div><div class="fs-label">Ciphertext + Tag</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">💾</div><div class="fs-label">Base64 Output</div></div>
+            </div>
+          </div>
+          <div class="section"><h2>🔐 Criptografia</h2><ul><li>AES-256-GCM: criptografia autenticada</li><li>IV aleatório por operação</li><li>Sem dependências externas</li><li>Funciona completamente offline</li></ul></div>
+          <footer>
+            <p>Sem anúncios · Sem rastreamento · Funciona offline</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div>
+        <div class="lang-content" id="lang-ru" style="display:none">
+          <div class="hero">
+            <div class="badge">🔐 open source · python · AES-256-GCM · MIT</div>
+            <h1>sylsir — Набор для шифрования</h1>
+            <p class="subtitle">AES-GCM шифрование, деривация ключей и безопасное управление ключами.</p>
+            <p class="intro">sylsir — открытый Python-адаптер шифрования с AES-256-GCM и PBKDF2.</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="crypto-flow">
+            <div class="flow-title">🔄 Encryption Flow</div>
+            <div class="flow-steps">
+              <div class="flow-step"><div class="fs-icon">📝</div><div class="fs-label">Plaintext</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🔑</div><div class="fs-label">AES-256 Key</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🎲</div><div class="fs-label">Random IV</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step highlight"><div class="fs-icon">🔐</div><div class="fs-label">AES-GCM</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">📦</div><div class="fs-label">Ciphertext + Tag</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">💾</div><div class="fs-label">Base64 Output</div></div>
+            </div>
+          </div>
+          <div class="section"><h2>🔐 Шифрование</h2><ul><li>AES-256-GCM: аутентифицированное шифрование</li><li>Случайный IV для каждой операции</li><li>Нет внешних зависимостей</li><li>Полностью офлайн</li></ul></div>
+          <footer>
+            <p>Без рекламы · Без отслеживания · Работает офлайн</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div>
+        <div class="lang-content" id="lang-zh" style="display:none">
+          <div class="hero">
+            <div class="badge">🔐 open source · python · AES-256-GCM · MIT</div>
+            <h1>sylsir — 加密工具包</h1>
+            <p class="subtitle">AES-GCM加密、密钥派生和安全密钥管理。</p>
+            <p class="intro">sylsir是一个开源Python加密适配器，使用AES-256-GCM和PBKDF2。</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="crypto-flow">
+            <div class="flow-title">🔄 Encryption Flow</div>
+            <div class="flow-steps">
+              <div class="flow-step"><div class="fs-icon">📝</div><div class="fs-label">Plaintext</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🔑</div><div class="fs-label">AES-256 Key</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🎲</div><div class="fs-label">Random IV</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step highlight"><div class="fs-icon">🔐</div><div class="fs-label">AES-GCM</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">📦</div><div class="fs-label">Ciphertext + Tag</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">💾</div><div class="fs-label">Base64 Output</div></div>
+            </div>
+          </div>
+          <div class="section"><h2>🔐 加密</h2><ul><li>AES-256-GCM：认证加密</li><li>每次操作随机生成IV</li><li>无外部依赖</li><li>完全离线工作</li></ul></div>
+          <footer>
+            <p>无广告 · 无追踪 · 离线可用</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div>
+        <div class="lang-content" id="lang-de" style="display:none">
+          <div class="hero">
+            <div class="badge">🔐 open source · python · AES-256-GCM · MIT</div>
+            <h1>sylsir — Verschlüsselungs-Toolkit</h1>
+            <p class="subtitle">AES-GCM-Verschlüsselung, Schlüsselableitung und sicheres Schlüsselmanagement.</p>
+            <p class="intro">sylsir ist ein Open-Source-Python-Verschlüsselungsadapter mit AES-256-GCM und PBKDF2.</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="crypto-flow">
+            <div class="flow-title">🔄 Encryption Flow</div>
+            <div class="flow-steps">
+              <div class="flow-step"><div class="fs-icon">📝</div><div class="fs-label">Plaintext</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🔑</div><div class="fs-label">AES-256 Key</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🎲</div><div class="fs-label">Random IV</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step highlight"><div class="fs-icon">🔐</div><div class="fs-label">AES-GCM</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">📦</div><div class="fs-label">Ciphertext + Tag</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">💾</div><div class="fs-label">Base64 Output</div></div>
+            </div>
+          </div>
+          <div class="section"><h2>🔐 Verschlüsselung</h2><ul><li>AES-256-GCM: authentifizierte Verschlüsselung</li><li>Zufälliger IV pro Operation</li><li>Keine externen Abhängigkeiten</li><li>Vollständig offline</li></ul></div>
+          <footer>
+            <p>Keine Werbung · Kein Tracking · Funktioniert offline</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div>
+        <div class="lang-content" id="lang-fr" style="display:none">
+          <div class="hero">
+            <div class="badge">🔐 open source · python · AES-256-GCM · MIT</div>
+            <h1>sylsir — Kit de Chiffrement</h1>
+            <p class="subtitle">Chiffrement AES-GCM, dérivation de clés et gestion sécurisée des clés.</p>
+            <p class="intro">sylsir est un adaptateur de chiffrement Python open-source avec AES-256-GCM et PBKDF2.</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="crypto-flow">
+            <div class="flow-title">🔄 Encryption Flow</div>
+            <div class="flow-steps">
+              <div class="flow-step"><div class="fs-icon">📝</div><div class="fs-label">Plaintext</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🔑</div><div class="fs-label">AES-256 Key</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🎲</div><div class="fs-label">Random IV</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step highlight"><div class="fs-icon">🔐</div><div class="fs-label">AES-GCM</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">📦</div><div class="fs-label">Ciphertext + Tag</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">💾</div><div class="fs-label">Base64 Output</div></div>
+            </div>
+          </div>
+          <div class="section"><h2>🔐 Chiffrement</h2><ul><li>AES-256-GCM: chiffrement authentifié</li><li>IV aléatoire par opération</li><li>Aucune dépendance externe</li><li>Fonctionne entièrement hors ligne</li></ul></div>
+          <footer>
+            <p>Sans publicité · Sans tracking · Fonctionne hors ligne</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div>
+        <div class="lang-content" id="lang-ja" style="display:none">
+          <div class="hero">
+            <div class="badge">🔐 open source · python · AES-256-GCM · MIT</div>
+            <h1>sylsir — 暗号化ツールキット</h1>
+            <p class="subtitle">AES-GCM暗号化、鍵導出、安全な鍵管理。</p>
+            <p class="intro">sylsirはAES-256-GCMとPBKDF2を使用したオープンソースのPython暗号化アダプターです。</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="crypto-flow">
+            <div class="flow-title">🔄 Encryption Flow</div>
+            <div class="flow-steps">
+              <div class="flow-step"><div class="fs-icon">📝</div><div class="fs-label">Plaintext</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🔑</div><div class="fs-label">AES-256 Key</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">🎲</div><div class="fs-label">Random IV</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step highlight"><div class="fs-icon">🔐</div><div class="fs-label">AES-GCM</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">📦</div><div class="fs-label">Ciphertext + Tag</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="fs-icon">💾</div><div class="fs-label">Base64 Output</div></div>
+            </div>
+          </div>
+          <div class="section"><h2>🔐 暗号化</h2><ul><li>AES-256-GCM：認証付き暗号化</li><li>操作ごとにランダムIV生成</li><li>外部依存なし</li><li>完全オフライン動作</li></ul></div>
+          <footer>
+            <p>広告なし · 追跡なし · オフライン動作</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div></main>
+<script>
+function setLang(code){
+  document.querySelectorAll('.lang-content').forEach(el=>el.style.display='none');
+  document.querySelectorAll('.lang-btn').forEach(el=>el.classList.remove('active'));
+  const t=document.getElementById('lang-'+code);if(t)t.style.display='block';
+  const b=document.querySelector('.lang-btn[onclick="setLang(''+code+'')"]');if(b)b.classList.add('active');
+  try{localStorage.setItem('sylsir-lang',code);}catch(e){}
+  document.documentElement.lang=code;
+}
+const sv=(()=>{try{return localStorage.getItem('sylsir-lang');}catch(e){return null;}})();
+const br=navigator.language?navigator.language.split('-')[0]:'en';
+const sp=['en', 'tr', 'ar', 'es', 'pt', 'ru', 'zh', 'de', 'fr', 'ja'];
+setLang(sp.includes(sv)?sv:(sp.includes(br)?br:'en'));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
