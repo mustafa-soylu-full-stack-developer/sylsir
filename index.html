@@ -1,168 +1,342 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="description" content="sylsir — Python AES-GCM encryption adapter and key management. Zero dependencies. MIT.">
-<meta name="keywords" content="sylsir, AES-GCM, AES-256, encryption, cryptography, PBKDF2, key management, python, offline, open source, security">
-<meta name="author" content="Mustafa SOYLU">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061a0d">
-<link rel="manifest" href="manifest.json">
+<meta name="description" content="sylsir — Python AES-256-GCM encryption toolkit. Browser demo uses Web Crypto API. Zero dependencies. MIT.">
+<meta name="keywords" content="sylsir,AES-GCM,encryption,PBKDF2,key management,python,Web Crypto API,offline,open source">
+<meta name="author" content="Mustafa SOYLU">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="sylsir">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23061a0d'/%3E%3Ctext x='256' y='340' font-family='Arial Black' font-size='200' font-weight='900' text-anchor='middle' fill='%234ade80'%3EAES%3C/text%3E%3C/svg%3E">
+<meta property="og:url" content="https://mustafa-soylu-full-stack-developer.github.io/sylsir/"><meta property="og:title" content="sylsir — Encryption Toolkit">
+<link rel="canonical" href="https://mustafa-soylu-full-stack-developer.github.io/sylsir/">
+  <link rel="alternate" hreflang="en" href="https://mustafa-soylu-full-stack-developer.github.io/sylsir/">
+  <link rel="alternate" hreflang="tr" href="https://mustafa-soylu-full-stack-developer.github.io/sylsir/">
+  <link rel="alternate" hreflang="ar" href="https://mustafa-soylu-full-stack-developer.github.io/sylsir/">
+  <link rel="alternate" hreflang="es" href="https://mustafa-soylu-full-stack-developer.github.io/sylsir/">
+  <link rel="alternate" hreflang="pt" href="https://mustafa-soylu-full-stack-developer.github.io/sylsir/">
+  <link rel="alternate" hreflang="ru" href="https://mustafa-soylu-full-stack-developer.github.io/sylsir/">
+  <link rel="alternate" hreflang="zh" href="https://mustafa-soylu-full-stack-developer.github.io/sylsir/">
+  <link rel="alternate" hreflang="de" href="https://mustafa-soylu-full-stack-developer.github.io/sylsir/">
+  <link rel="alternate" hreflang="fr" href="https://mustafa-soylu-full-stack-developer.github.io/sylsir/">
+  <link rel="alternate" hreflang="ja" href="https://mustafa-soylu-full-stack-developer.github.io/sylsir/">
+  <link rel="alternate" hreflang="x-default" href="https://mustafa-soylu-full-stack-developer.github.io/sylsir/">
+<link rel="manifest" href="./manifest.json">
 <title>sylsir — Encryption Toolkit</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "sylsir", "url": "https://mustafa-soylu-full-stack-developer.github.io/sylsir/", "inLanguage": ["en", "tr", "ar", "es", "pt", "ru", "zh", "de", "fr", "ja"], "author": {"@type": "Person", "name": "Mustafa SOYLU"}, "description": "Python AES-GCM encryption adapter. Browser demo uses Web Crypto API. Zero dependencies. MIT.", "license": "https://opensource.org/licenses/MIT"}</script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#061a0d;--bg2:#0a2213;--bg3:#0d2b18;--border:#133d1f;--border2:#1a5229;--text:#c8f0d4;--text2:#5fa872;--green:#16a34a;--green2:#4ade80;--green3:#bbf7d0;--radius:6px;--max:1100px;--sb:240px}
-html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:15px}
-a{color:var(--green2)}a:hover{color:var(--green3)}
+:root{color-scheme:dark;--bg:#061a0d;--panel:#0a2213;--panel2:#0d2b18;--line:#133d1f;--line2:#1a5229;--text:#c8f0d4;--muted:#5fa872;--green:#16a34a;--green2:#4ade80;--green3:#bbf7d0;--warn:#f59e0b;--blue:#60a5fa;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-size:16px;line-height:1.75}
+button,input,select,textarea{font:inherit}button,a,select{touch-action:manipulation}a{color:var(--green2)}a:hover{color:var(--green3)}
 code{font-family:"Fira Code",Consolas,monospace;font-size:.82em;background:#081f10;padding:2px 6px;border-radius:3px;color:#86efac}
-.site-nav{background:var(--bg2);border-bottom:1px solid var(--border2);position:sticky;top:0;z-index:300}
-.nav-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:52px}
-.nav-brand{font-size:.95rem;font-weight:800;color:var(--green2);letter-spacing:.04em}
-.nav-badge{font-size:.7rem;font-weight:600;border:1px solid var(--green);color:var(--green2);padding:3px 10px;border-radius:20px}
-.lang-bar{background:var(--bg3);border-bottom:1px solid var(--border);padding:10px 24px}
-.lang-bar-inner{max-width:var(--max);margin:0 auto;display:flex;gap:6px;flex-wrap:wrap}
-.lang-btn{background:transparent;border:1px solid var(--border2);color:var(--text2);padding:5px 13px;border-radius:20px;cursor:pointer;font-size:.78rem;font-weight:500;transition:all .15s;white-space:nowrap}
-.lang-btn:hover{border-color:var(--green2);color:var(--text)}
-.lang-btn.active{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
-.lang-content{display:none}.lang-content.active{display:block}
-.ph{background:var(--bg2);border-bottom:1px solid var(--border2);padding:52px 24px 44px;text-align:center}
-.phe{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:16px}
-.pht{font-size:clamp(1.8rem,5vw,2.9rem);font-weight:800;color:var(--green3);letter-spacing:-.03em;line-height:1.15;margin-bottom:12px}
-.phd{font-size:.93rem;color:var(--text2);max-width:600px;margin:0 auto;line-height:1.8}
-.dlayout{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:var(--sb) 1fr;min-height:60vh}
-.dsb{border-right:1px solid var(--border);background:var(--bg2)}
-.dsb-in{position:sticky;top:52px;padding:28px 20px;max-height:calc(100vh - 52px);overflow-y:auto}
-.spkg{font-weight:800;color:var(--green2);font-size:.9rem;margin-bottom:3px}
-.spkg-m{font-size:.72rem;color:var(--text2);margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border)}
-.snls{display:flex;flex-direction:column;gap:2px;margin-bottom:18px}
-.snl{display:block;padding:7px 10px;border-radius:var(--radius);font-size:.82rem;color:var(--text2);transition:all .15s;border-left:2px solid transparent;text-decoration:none}
-.snl:hover{background:var(--bg3);color:var(--text);border-left-color:var(--green2);text-decoration:none}
-.ghl{display:inline-block;font-size:.78rem;font-weight:600;color:var(--green2);border:1px solid var(--border2);padding:7px 12px;border-radius:var(--radius);text-decoration:none}
-.ghl:hover{border-color:var(--green2);background:var(--bg3);text-decoration:none}
-.dca{padding:0}
-.ds{padding:36px;border-bottom:1px solid var(--border)}
-.ds:last-child{border-bottom:none}
-.dsh{font-size:1.15rem;font-weight:700;color:var(--green3);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
-.ds p{font-size:.9rem;color:var(--text2);line-height:1.8;margin-bottom:14px}
-.f-list{list-style:none;display:flex;flex-direction:column;gap:7px;margin:14px 0}
-.f-list li{font-size:.88rem;color:var(--text2);padding:9px 14px 9px 36px;background:var(--bg3);border-radius:var(--radius);border-left:3px solid var(--green);position:relative;line-height:1.65}
-.f-list li::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;background:var(--green2)}
-.flow-wrap{display:flex;flex-direction:column;gap:0;margin:16px 0}
-.fl-step{display:flex;gap:16px;align-items:flex-start;padding:16px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius)}
-.fl-n{width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;flex-shrink:0}
-.fl-body{flex:1}
-.fl-body strong{display:block;font-size:.88rem;font-weight:700;color:var(--green2);margin-bottom:4px}
-.fl-body p{font-size:.82rem;color:var(--text2);line-height:1.65;margin:0}
-.fl-conn{width:2px;background:var(--border2);height:12px;margin:0 auto;margin-left:30px}
-.note-box{background:#071d0e;border:1px solid var(--border2);border-left:4px solid var(--green);border-radius:var(--radius);padding:16px 18px;margin:8px 0}
-.note-box p{font-size:.88rem;color:var(--text2);line-height:1.75}
+button{min-height:42px;padding:.5rem .9rem;border:1px solid var(--green);border-radius:.5rem;background:var(--panel);color:var(--text);font-weight:600;cursor:pointer;transition:all .15s}
+button:hover{background:var(--panel2);border-color:var(--green2)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;z-index:10;background:var(--bg);padding:1rem;border:2px solid var(--green2)}
+.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.65rem max(1rem,env(safe-area-inset-left))}
+.brand{font-family:"Fira Code",Consolas,monospace;font-size:1rem;font-weight:800;color:var(--green2);letter-spacing:.03em}
+.lang-wrap{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--muted)}
+.lang-wrap select{min-height:40px;background:var(--panel);color:var(--text);border:1px solid var(--line2);border-radius:.4rem;padding:.3rem .5rem;font-size:.82rem}
+.wrap{width:min(100% - 1.5rem,1020px);margin:auto;padding:0 .75rem}
+.install-banner{display:none;background:var(--panel);border:1px solid var(--green);border-radius:.7rem;padding:.9rem 1.1rem;margin:1rem 0;align-items:center;gap:.9rem;flex-wrap:wrap}
+.install-banner.show{display:flex}.ib-text{flex:1}.ib-text strong{color:var(--green2);display:block;margin-bottom:.2rem;font-size:.88rem}.ib-text p{color:var(--muted);font-size:.82rem;margin:0}
+.ib-actions{display:flex;gap:.5rem}.btn-install-ib{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}.btn-install-ib:hover{background:#15803d}
+.btn-dismiss-ib{background:transparent;border-color:var(--line);color:var(--muted);min-height:36px;font-size:.8rem}
+.hero{padding:2.25rem 0 1.75rem;text-align:center;border-bottom:1px solid var(--line)}
+.hero-badge{display:inline-block;font-family:"Fira Code",Consolas,monospace;font-size:.75rem;font-weight:700;background:var(--panel2);border:1px solid var(--line2);color:var(--green2);padding:.3rem 1rem;border-radius:20px;margin-bottom:1.1rem;letter-spacing:.05em}
+.hero h1{font-size:clamp(1.75rem,5vw,3rem);font-weight:800;color:var(--green3);letter-spacing:-.03em;line-height:1.15;margin-bottom:.45rem}
+.hero .sub{font-size:.88rem;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.7rem}
+.hero .intro{font-size:.93rem;color:var(--text);max-width:66ch;margin:0 auto 1.4rem;line-height:1.8}
+.hero-actions{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}.btn-primary:hover{background:#15803d}
+.btn-secondary{background:transparent;border-color:var(--line2);color:var(--muted)}.btn-secondary:hover{border-color:var(--green2);color:var(--text)}
+.tab-nav{display:flex;flex-wrap:wrap;gap:.3rem;border-bottom:1px solid var(--line);padding:.7rem 0 0}
+.tab-btn{min-height:34px;padding:.28rem .85rem;font-size:.82rem;font-weight:600;border:1px solid transparent;border-radius:.4rem .4rem 0 0;background:transparent;color:var(--muted);border-bottom:none;cursor:pointer;white-space:nowrap;transition:all .15s}
+.tab-btn:hover{color:var(--text);background:var(--panel)}.tab-btn.active{color:var(--green2);background:var(--panel);border-color:var(--line);border-bottom:1px solid var(--panel)}
+.tab-pane{display:none;padding:1.75rem 0}.tab-pane.active{display:block}
+.section-title{font-size:1.3rem;font-weight:800;margin:0 0 .75rem;letter-spacing:-.02em;color:var(--green3)}
+.body-text{font-size:.9rem;color:var(--muted);line-height:1.8;margin-bottom:1rem}
+/* Demo Panel */
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.field-label{display:block;font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.field-input{width:100%;min-height:44px;background:var(--panel);color:var(--text);border:1px solid var(--line2);border-radius:.5rem;padding:.5rem .9rem;font-size:.9rem}
+.field-input:focus{outline:none;border-color:var(--green2)}
+textarea.field-input{min-height:100px;resize:vertical;font-family:inherit}
+.demo-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.btn-enc{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}.btn-enc:hover{background:#15803d}
+.btn-dec,.btn-clr{background:transparent;border-color:var(--line2);color:var(--muted)}.btn-dec:hover,.btn-clr:hover{border-color:var(--green2);color:var(--text)}
+.demo-status{min-height:1.4em;font-size:.88rem;color:var(--green2);padding:.4rem 0;font-weight:600}
+.demo-status.error{color:#f87171}
+.cipher-out{width:100%;background:#04120a;color:var(--green2);border:1px solid var(--line2);border-radius:.5rem;padding:.7rem;font-family:"Fira Code",Consolas,monospace;font-size:.75rem;min-height:80px;resize:vertical;word-break:break-all}
+.cipher-out:focus{outline:none;border-color:var(--green2)}
+/* Flow */
+.flow-wrap{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:1rem 0;padding:1rem;background:var(--panel);border:1px solid var(--line2);border-radius:.6rem}
+.flow-step{background:var(--panel2);border:1px solid var(--line2);border-radius:.4rem;padding:.6rem .9rem;text-align:center;min-width:80px;flex:1}
+.flow-step.hl{border-color:var(--green2)}
+.flow-name{font-size:.72rem;font-weight:700;color:var(--green2);margin-bottom:.2rem;text-transform:uppercase;letter-spacing:.05em}
+.flow-desc{font-size:.72rem;color:var(--muted);line-height:1.4}
+.flow-arrow{color:var(--line2);font-weight:700;font-size:1.2rem;padding:0 2px}
+/* About */
+.about-items{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:.7rem;overflow:hidden}
+.ab-row{display:grid;grid-template-columns:150px 1fr;border-bottom:1px solid var(--line)}
+.ab-row:last-child{border-bottom:none}
+.ab-term{padding:.9rem 1rem;font-size:.82rem;font-weight:700;color:var(--green2);border-right:1px solid var(--line);display:flex;align-items:center;background:var(--panel)}
+.ab-def{padding:.9rem 1rem;font-size:.85rem;color:var(--muted);line-height:1.65;background:var(--bg)}
+/* Security */
+.sec-table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:.6rem;overflow:hidden;margin:1rem 0}
+.sec-table tr{border-bottom:1px solid var(--line)}.sec-table tr:last-child{border-bottom:none}
+.sk{font-size:.82rem;font-weight:700;color:var(--green2);padding:.8rem 1rem;width:35%;border-right:1px solid var(--line);background:var(--panel)}
+.sv{font-size:.85rem;color:var(--muted);padding:.8rem 1rem;background:var(--bg)}
+.note-box{background:#071d0e;border:1px solid var(--line2);border-left:4px solid var(--warn);border-radius:.5rem;padding:1rem;margin:1rem 0}
+.note-box p{font-size:.88rem;color:var(--muted);line-height:1.75;margin:0}
 .note-box strong{color:var(--green2)}
-.ref-table{width:100%;border-collapse:collapse}
-.ref-table tr{border-bottom:1px solid var(--border)}
-.ref-table tr:last-child{border-bottom:none}
-.rk{font-size:.8rem;font-weight:700;color:var(--green2);padding:9px 16px 9px 0;width:30%;vertical-align:top}
-.ref-table td:last-child{font-size:.85rem;color:var(--text2);padding:9px 0}
-.sdoc{max-width:800px;margin:0 auto;padding:32px 24px}
-.ghli{display:inline-block;font-size:.82rem;font-weight:600;color:var(--green2);border:1px solid var(--border2);padding:7px 14px;border-radius:var(--radius);margin-bottom:20px;text-decoration:none}
-.ghli:hover{border-color:var(--green2);text-decoration:none}
-.pf{background:var(--bg2);border-top:1px solid var(--border2);padding:28px 24px;text-align:center;font-size:.8rem;color:var(--text2)}
-.fc{margin-top:8px}.fc a{color:var(--green2)}
-@media(max-width:768px){.dlayout{grid-template-columns:1fr}.dsb{border-right:none;border-bottom:1px solid var(--border)}.dsb-in{position:static;max-height:none}.ds{padding:24px 20px}}
+/* Footer */
+.site-footer{border-top:1px solid var(--line);margin-top:2.5rem;padding:1.5rem 0 2.5rem;color:var(--muted)}
+.footer-inner{display:flex;flex-direction:column;gap:.5rem}
+.footer-dev{font-size:.85rem}.footer-dev strong{color:var(--text)}.footer-dev a{color:var(--muted)}
+.footer-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.footer-btn{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:600;padding:.35rem .75rem;border-radius:999px;border:1px solid;text-decoration:none;transition:all .15s;min-height:auto;background:transparent}
+.footer-star{border-color:#f0b429;color:#f0b429}.footer-star:hover{background:#f0b42920}
+.footer-suggest{border-color:var(--blue);color:var(--blue)}.footer-suggest:hover{background:#60a5fa20}
+.footer-note{font-size:.78rem;max-width:72ch;line-height:1.6}
+@media(max-width:640px){.demo-grid{grid-template-columns:1fr}.ab-row{grid-template-columns:1fr}.ab-term{border-right:none;border-bottom:1px solid var(--line)}.flow-wrap{flex-direction:column}.flow-arrow{transform:rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<nav class="site-nav"><div class="nav-inner"><span class="nav-brand">sylsir</span><span class="nav-badge">AES-256-GCM · Python · MIT</span></div></nav>
-<div class="lang-bar"><div class="lang-bar-inner"><button class="lang-btn" data-lang="en">&#127468;&#127463; English</button>
-    <button class="lang-btn" data-lang="tr">&#127481;&#127479; Türkçe</button>
-    <button class="lang-btn" data-lang="ar">&#127462;&#127479; العربية</button>
-    <button class="lang-btn" data-lang="es">&#127466;&#127480; Español</button>
-    <button class="lang-btn" data-lang="pt">&#127463;&#127479; Português</button>
-    <button class="lang-btn" data-lang="ru">&#127479;&#127482; Русский</button>
-    <button class="lang-btn" data-lang="zh">&#127464;&#127475; 中文</button>
-    <button class="lang-btn" data-lang="de">&#127465;&#127466; Deutsch</button>
-    <button class="lang-btn" data-lang="fr">&#127467;&#127479; Français</button>
-    <button class="lang-btn" data-lang="ja">&#127471;&#127477; 日本語</button></div></div>
-<div class="lang-content" id="lang-en" data-dir="ltr"><div class="ph" dir="ltr"><div class="phe">Encryption · Python · MIT</div><h1 class="pht">Encryption Toolkit</h1><p class="phd">AES-256-GCM authenticated encryption, PBKDF2 key derivation, and secure key management. Pure Python standard library.</p></div><div class="dlayout" dir="ltr"><aside class="dsb"><div class="dsb-in"><div class="spkg">sylsir</div><div class="spkg-m">Python · MIT · Offline</div><div class="snls"><a href="#en-overview" class="snl">Overview</a><a href="#en-flow" class="snl">Encryption Flow</a><a href="#en-security" class="snl">Security Properties</a><a href="#en-note" class="snl">Important Note</a></div><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" class="ghl" target="_blank" rel="noopener">GitHub &#8599;</a></div></aside><div class="dca"><section class="ds" id="en-overview"><h2 class="dsh">Overview</h2>
-<p>sylsir is an open-source Python encryption adapter that demonstrates authenticated encryption using only Python's built-in cryptographic primitives. It is designed as an educational reference and integration template — not a replacement for audited production libraries.</p>
-<ul class="f-list">
-<li>AES-256-GCM: provides confidentiality, integrity, and authenticity in a single operation</li>
-<li>PBKDF2-HMAC-SHA256: derives strong keys from human-readable passwords</li>
-<li>Random IV per operation: eliminates IV reuse vulnerabilities</li>
-<li>Base64 output: safe for storage in databases, files, or JSON</li>
-<li>Zero external dependencies: hashlib, hmac, secrets, os (stdlib)</li>
-</ul></section><section class="ds" id="en-flow"><h2 class="dsh">Encryption Flow</h2>
-<p>Every encryption operation in sylsir follows a strict sequence that prevents the most common cryptographic mistakes:</p>
-<div class="flow-wrap">
-<div class="fl-step"><span class="fl-n">1</span><div class="fl-body"><strong>Key Derivation</strong><p>Password fed into PBKDF2-HMAC-SHA256 with a random 128-bit salt and 100,000+ iterations. Produces a 256-bit key. Salt stored alongside ciphertext.</p></div></div>
-<div class="fl-conn"></div>
-<div class="fl-step"><span class="fl-n">2</span><div class="fl-body"><strong>IV Generation</strong><p>96-bit (12-byte) cryptographically random IV generated fresh for every single encryption call. Never reused.</p></div></div>
-<div class="fl-conn"></div>
-<div class="fl-step"><span class="fl-n">3</span><div class="fl-body"><strong>AES-256-GCM Encrypt</strong><p>Plaintext encrypted with the derived key and random IV. GCM mode produces both ciphertext and a 128-bit authentication tag simultaneously.</p></div></div>
-<div class="fl-conn"></div>
-<div class="fl-step"><span class="fl-n">4</span><div class="fl-body"><strong>Package Output</strong><p>Salt + IV + Ciphertext + Auth Tag concatenated and Base64-encoded into a single portable string safe for any storage medium.</p></div></div>
-</div></section><section class="ds" id="en-security"><h2 class="dsh">Security Properties</h2>
-<table class="ref-table"><tbody>
-<tr><td class="rk">Key strength</td><td>AES-256: 2<sup>256</sup> possible keys — infeasible to brute-force with current or near-future computing</td></tr>
-<tr><td class="rk">Integrity</td><td>GCM authentication tag: any modification to ciphertext, IV, or associated data fails decryption with an authentication error</td></tr>
-<tr><td class="rk">IV uniqueness</td><td>96-bit random IV per operation: probability of collision is negligible (2<sup>-96</sup>) for any realistic number of messages</td></tr>
-<tr><td class="rk">Key derivation</td><td>PBKDF2 with 100,000 iterations: adds ~100ms computation cost per password attempt, making brute-force attacks expensive</td></tr>
-<tr><td class="rk">No key reuse</td><td>Each (key, IV) pair used exactly once — eliminates stream cipher keystream reuse attacks</td></tr>
-</tbody></table></section><section class="ds" id="en-note"><h2 class="dsh">Important Note</h2>
-<div class="note-box"><p><strong>sylsir is an educational and demonstration toolkit.</strong> It illustrates correct usage of cryptographic primitives and serves as an integration template. For production systems handling sensitive data, use audited libraries:</p>
-<ul class="f-list"><li><a href="https://cryptography.io" target="_blank" rel="noopener">cryptography</a> — the standard choice for Python production cryptography</li>
-<li><a href="https://pynacl.readthedocs.io" target="_blank" rel="noopener">PyNaCl</a> — high-level, opinionated, hard to misuse</li></ul>
-<p style="margin-top:12px">Never store encryption keys in the same location as the data they encrypt. Never reuse a (key, IV) pair. These rules are enforced by sylsir's design.</p></div>
-<table class="ref-table" style="margin-top:20px"><tbody>
-<tr><td class="rk">Language</td><td>Python 3.10+</td></tr>
-<tr><td class="rk">Modules</td><td>hashlib, hmac, secrets, os, base64 (stdlib only)</td></tr>
-<tr><td class="rk">License</td><td>MIT</td></tr>
-<tr><td class="rk">Repository</td><td><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">github.com/mustafa-soylu-full-stack-developer/sylsir</a></td></tr>
-</tbody></table></section></div></div><footer class="pf"><p>Open source · MIT License · Educational toolkit · No ads</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div><div class="lang-content" id="lang-tr" data-dir="ltr"><div class="ph" dir="ltr"><div class="phe">Encryption · Python · MIT</div><h1 class="pht">Sifreleme Arac Seti</h1><p class="phd">AES-256-GCM kimlik doğrulamalı şifreleme, PBKDF2 anahtar türetme ve güvenli anahtar yönetimi. Saf Python standart kütüphanesi.</p></div><div class="dlayout" dir="ltr"><aside class="dsb"><div class="dsb-in"><div class="spkg">sylsir</div><div class="spkg-m">Python · MIT · Offline</div><div class="snls"><a href="#tr-overview" class="snl">Genel Bakis</a><a href="#tr-flow" class="snl">Sifreleme Akisi</a><a href="#tr-note" class="snl">Onemli Not</a></div><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" class="ghl" target="_blank" rel="noopener">GitHub &#8599;</a></div></aside><div class="dca"><section class="ds" id="tr-overview"><h2 class="dsh">Genel Bakis</h2>
-<p>sylsir, yalnızca Python'un yerleşik kriptografik ilkellerini kullanarak kimlik doğrulamalı şifrelemeyi gösteren açık kaynaklı bir Python şifreleme adaptörüdür.</p>
-<ul class="f-list">
-<li>AES-256-GCM: tek bir işlemde gizlilik, bütünlük ve özgünlük</li>
-<li>PBKDF2-HMAC-SHA256: insan tarafından okunabilir parolalardan güçlü anahtarlar türetir</li>
-<li>İşlem başına rastgele IV: IV yeniden kullanım güvenlik açıklarını ortadan kaldırır</li>
-<li>Base64 çıktı: veritabanı, dosya veya JSON'da güvenli depolama</li>
-<li>Sıfır harici bağımlılık: yalnızca stdlib</li>
-</ul></section><section class="ds" id="tr-flow"><h2 class="dsh">Sifreleme Akisi</h2>
-<div class="flow-wrap">
-<div class="fl-step"><span class="fl-n">1</span><div class="fl-body"><strong>Anahtar Türetme</strong><p>Parola, 128-bit rastgele salt ve 100.000+ iterasyon ile PBKDF2-HMAC-SHA256'ya beslenir. 256-bit anahtar üretir.</p></div></div>
-<div class="fl-conn"></div>
-<div class="fl-step"><span class="fl-n">2</span><div class="fl-body"><strong>IV Üretimi</strong><p>Her şifreleme çağrısı için yeni 96-bit rastgele IV oluşturulur. Asla yeniden kullanılmaz.</p></div></div>
-<div class="fl-conn"></div>
-<div class="fl-step"><span class="fl-n">3</span><div class="fl-body"><strong>AES-256-GCM Şifreleme</strong><p>Düz metin, türetilen anahtar ve rastgele IV ile şifrelenir. GCM modu şifreli metin ve 128-bit kimlik doğrulama etiketini eş zamanlı üretir.</p></div></div>
-<div class="fl-conn"></div>
-<div class="fl-step"><span class="fl-n">4</span><div class="fl-body"><strong>Çıktı Paketi</strong><p>Salt + IV + Şifreli Metin + Etiket birleştirilir ve Base64 ile kodlanır.</p></div></div>
-</div></section><section class="ds" id="tr-note"><h2 class="dsh">Onemli Not</h2>
-<div class="note-box"><p><strong>sylsir bir eğitim ve demonstrasyon araç setidir.</strong> Üretim sistemleri için denetlenmiş kütüphaneler kullanın: <a href="https://cryptography.io" target="_blank" rel="noopener">cryptography</a> veya <a href="https://pynacl.readthedocs.io" target="_blank" rel="noopener">PyNaCl</a>.</p></div>
-<table class="ref-table" style="margin-top:20px"><tbody>
-<tr><td class="rk">Dil</td><td>Python 3.10+</td></tr>
-<tr><td class="rk">Lisans</td><td>MIT</td></tr>
-<tr><td class="rk">Depo</td><td><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">github.com/mustafa-soylu-full-stack-developer/sylsir</a></td></tr>
-</tbody></table></section></div></div><footer class="pf"><p>Açık kaynak · MIT Lisansı · Eğitim aracı · Reklam yok</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div><div class="lang-content" id="lang-ar" data-dir="rtl"><div class="ph" dir="rtl"><div class="phe">Encryption · Python · MIT</div><h1 class="pht">مجموعة أدوات التشفير</h1><p class="phd">تشفير AES-256-GCM واشتقاق مفاتيح PBKDF2. Python. MIT.</p></div><div class="sdoc" dir="rtl"><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" class="ghli" target="_blank" rel="noopener">GitHub &#8599;</a><ul class="f-list"><li>AES-256-GCM authenticated encryption</li><li>PBKDF2-HMAC-SHA256 key derivation</li><li>Random IV per operation</li><li>Zero dependencies · MIT</li><li><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank">github.com/mustafa-soylu-full-stack-developer/sylsir</a></li></ul></div><footer class="pf"><p>Open source · MIT · No ads</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div><div class="lang-content" id="lang-es" data-dir="ltr"><div class="ph" dir="ltr"><div class="phe">Encryption · Python · MIT</div><h1 class="pht">Kit de Cifrado</h1><p class="phd">Cifrado AES-256-GCM y derivación de claves PBKDF2. Python. MIT.</p></div><div class="sdoc" dir="ltr"><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" class="ghli" target="_blank" rel="noopener">GitHub &#8599;</a><ul class="f-list"><li>AES-256-GCM authenticated encryption</li><li>PBKDF2-HMAC-SHA256 key derivation</li><li>Random IV per operation</li><li>Zero dependencies · MIT</li><li><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank">github.com/mustafa-soylu-full-stack-developer/sylsir</a></li></ul></div><footer class="pf"><p>Open source · MIT · No ads</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div><div class="lang-content" id="lang-pt" data-dir="ltr"><div class="ph" dir="ltr"><div class="phe">Encryption · Python · MIT</div><h1 class="pht">Kit de Criptografia</h1><p class="phd">Criptografia AES-256-GCM e derivação de chaves PBKDF2. Python. MIT.</p></div><div class="sdoc" dir="ltr"><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" class="ghli" target="_blank" rel="noopener">GitHub &#8599;</a><ul class="f-list"><li>AES-256-GCM authenticated encryption</li><li>PBKDF2-HMAC-SHA256 key derivation</li><li>Random IV per operation</li><li>Zero dependencies · MIT</li><li><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank">github.com/mustafa-soylu-full-stack-developer/sylsir</a></li></ul></div><footer class="pf"><p>Open source · MIT · No ads</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div><div class="lang-content" id="lang-ru" data-dir="ltr"><div class="ph" dir="ltr"><div class="phe">Encryption · Python · MIT</div><h1 class="pht">Набор для шифрования</h1><p class="phd">Шифрование AES-256-GCM и деривация ключей PBKDF2. Python. MIT.</p></div><div class="sdoc" dir="ltr"><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" class="ghli" target="_blank" rel="noopener">GitHub &#8599;</a><ul class="f-list"><li>AES-256-GCM authenticated encryption</li><li>PBKDF2-HMAC-SHA256 key derivation</li><li>Random IV per operation</li><li>Zero dependencies · MIT</li><li><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank">github.com/mustafa-soylu-full-stack-developer/sylsir</a></li></ul></div><footer class="pf"><p>Open source · MIT · No ads</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div><div class="lang-content" id="lang-zh" data-dir="ltr"><div class="ph" dir="ltr"><div class="phe">Encryption · Python · MIT</div><h1 class="pht">加密工具包</h1><p class="phd">AES-256-GCM加密和PBKDF2密钥派生。Python。MIT。</p></div><div class="sdoc" dir="ltr"><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" class="ghli" target="_blank" rel="noopener">GitHub &#8599;</a><ul class="f-list"><li>AES-256-GCM authenticated encryption</li><li>PBKDF2-HMAC-SHA256 key derivation</li><li>Random IV per operation</li><li>Zero dependencies · MIT</li><li><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank">github.com/mustafa-soylu-full-stack-developer/sylsir</a></li></ul></div><footer class="pf"><p>Open source · MIT · No ads</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div><div class="lang-content" id="lang-de" data-dir="ltr"><div class="ph" dir="ltr"><div class="phe">Encryption · Python · MIT</div><h1 class="pht">Verschlüsselungs-Toolkit</h1><p class="phd">AES-256-GCM-Verschlüsselung und PBKDF2-Schlüsselableitung. Python. MIT.</p></div><div class="sdoc" dir="ltr"><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" class="ghli" target="_blank" rel="noopener">GitHub &#8599;</a><ul class="f-list"><li>AES-256-GCM authenticated encryption</li><li>PBKDF2-HMAC-SHA256 key derivation</li><li>Random IV per operation</li><li>Zero dependencies · MIT</li><li><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank">github.com/mustafa-soylu-full-stack-developer/sylsir</a></li></ul></div><footer class="pf"><p>Open source · MIT · No ads</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div><div class="lang-content" id="lang-fr" data-dir="ltr"><div class="ph" dir="ltr"><div class="phe">Encryption · Python · MIT</div><h1 class="pht">Kit de Chiffrement</h1><p class="phd">Chiffrement AES-256-GCM et dérivation de clés PBKDF2. Python. MIT.</p></div><div class="sdoc" dir="ltr"><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" class="ghli" target="_blank" rel="noopener">GitHub &#8599;</a><ul class="f-list"><li>AES-256-GCM authenticated encryption</li><li>PBKDF2-HMAC-SHA256 key derivation</li><li>Random IV per operation</li><li>Zero dependencies · MIT</li><li><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank">github.com/mustafa-soylu-full-stack-developer/sylsir</a></li></ul></div><footer class="pf"><p>Open source · MIT · No ads</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div><div class="lang-content" id="lang-ja" data-dir="ltr"><div class="ph" dir="ltr"><div class="phe">Encryption · Python · MIT</div><h1 class="pht">暗号化ツールキット</h1><p class="phd">AES-256-GCM暗号化とPBKDF2鍵導出。Python。MIT。</p></div><div class="sdoc" dir="ltr"><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" class="ghli" target="_blank" rel="noopener">GitHub &#8599;</a><ul class="f-list"><li>AES-256-GCM authenticated encryption</li><li>PBKDF2-HMAC-SHA256 key derivation</li><li>Random IV per operation</li><li>Zero dependencies · MIT</li><li><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank">github.com/mustafa-soylu-full-stack-developer/sylsir</a></li></ul></div><footer class="pf"><p>Open source · MIT · No ads</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div>
-<script>(function(){
-  var KEY='sylsir-lang';
-  var btns=document.querySelectorAll('.lang-btn');
-  var contents=document.querySelectorAll('.lang-content');
-  var supported=Array.from(btns).map(function(b){return b.dataset.lang;});
-  function activate(code){
-    contents.forEach(function(el){el.classList.remove('active');});
-    btns.forEach(function(b){b.classList.remove('active');});
-    var c=document.getElementById('lang-'+code);
-    var b=document.querySelector('.lang-btn[data-lang="'+code+'"]');
-    if(c)c.classList.add('active');
-    if(b)b.classList.add('active');
-    document.documentElement.lang=code;
-    var dir=c?(c.dataset.dir||'ltr'):'ltr';
-    document.documentElement.dir=dir;
-    try{localStorage.setItem(KEY,code);}catch(e){}
-  }
-  var saved=null;try{saved=localStorage.getItem(KEY);}catch(e){}
-  var br=(navigator.language||'en').split('-')[0];
-  var lang=supported.indexOf(saved)>-1?saved:(supported.indexOf(br)>-1?br:'en');
-  activate(lang);
-  btns.forEach(function(b){b.addEventListener('click',function(){activate(b.dataset.lang);});});
-  if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
-})();</script>
+<a class="skip" id="skip-link" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand" id="brand-text">sylsir</div>
+  <div class="lang-wrap"><label for="lang-select" id="lang-label">Language</label>
+    <select id="lang-select" aria-label="Language">        <option value="en">sylsir — Language</option>
+        <option value="tr">sylsir — Dil</option>
+        <option value="ar">sylsir — Language</option>
+        <option value="es">sylsir — Language</option>
+        <option value="pt">sylsir — Language</option>
+        <option value="ru">sylsir — Language</option>
+        <option value="zh">sylsir — Language</option>
+        <option value="de">sylsir — Language</option>
+        <option value="fr">sylsir — Language</option>
+        <option value="ja">sylsir — Language</option></select></div>
+</header>
+<main id="main" class="wrap">
+  <div id="install-banner" class="install-banner">
+    <div class="ib-text"><strong id="install-title">Install App</strong><p id="install-desc">Add to home screen.</p></div>
+    <div class="ib-actions"><button class="btn-install-ib" id="install-btn" type="button">Add</button><button class="btn-dismiss-ib" id="dismiss-btn" type="button">Not now</button></div>
+  </div>
+  <section class="hero">
+    <div class="hero-badge" id="hero-badge">Python · MIT · Offline</div>
+    <h1 id="heading-text">sylsir — Encryption Toolkit</h1>
+    <p class="sub" id="sub-text">AES-256-GCM · PBKDF2 · Key Management</p>
+    <p class="intro" id="intro-text"></p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">View on GitHub</a>
+      <button class="btn-secondary" id="hero-demo-btn" type="button">Try Live Demo</button>
+    </div>
+  </section>
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn active" data-tab="demo"  id="tab-demo"  role="tab" aria-selected="true">Live Demo</button>
+    <button class="tab-btn"        data-tab="about" id="tab-about" role="tab" aria-selected="false">About</button>
+    <button class="tab-btn"        data-tab="ref"   id="tab-ref"   role="tab" aria-selected="false">Reference</button>
+  </nav>
+  <!-- DEMO -->
+  <div class="tab-pane active" id="pane-demo" role="tabpanel">
+    <h2 class="section-title" id="demo-title">Live AES-GCM Demo</h2>
+    <p class="body-text" id="demo-desc"></p>
+    <div class="demo-grid">
+      <div>
+        <label class="field-label" id="pwd-label" for="demo-pwd">Password:</label>
+        <input class="field-input" id="demo-pwd" type="password" autocomplete="new-password" placeholder="Enter a passphrase..." aria-label="Password">
+      </div>
+      <div>
+        <label class="field-label" id="pt-label" for="demo-pt">Plaintext:</label>
+        <textarea class="field-input" id="demo-pt" placeholder="Enter text to encrypt..." aria-label="Plaintext"></textarea>
+      </div>
+    </div>
+    <div class="demo-actions">
+      <button class="btn-enc" id="btn-encrypt" type="button">Encrypt</button>
+      <button class="btn-dec" id="btn-decrypt" type="button">Decrypt</button>
+      <button class="btn-clr" id="btn-clear"   type="button">Clear</button>
+    </div>
+    <div class="demo-status" id="demo-status" aria-live="polite"></div>
+    <div class="demo-grid">
+      <div>
+        <label class="field-label" id="ct-label" for="demo-ct">Encrypted output (Base64):</label>
+        <textarea class="cipher-out" id="demo-ct" aria-label="Ciphertext" placeholder="Encrypted output will appear here..."></textarea>
+      </div>
+      <div>
+        <label class="field-label" id="dec-label" for="demo-dec">Decrypted result:</label>
+        <textarea class="cipher-out" id="demo-dec" aria-label="Decrypted" placeholder="Decrypted text will appear here..." style="color:var(--green2)"></textarea>
+      </div>
+    </div>
+  </div>
+  <!-- ABOUT -->
+  <div class="tab-pane" id="pane-about" role="tabpanel">
+    <h2 class="section-title" id="about-title">About sylsir</h2>
+    <p class="body-text" id="about-body"></p>
+    <div class="about-items" id="about-items"></div>
+    <h3 style="font-size:.95rem;font-weight:700;color:var(--green2);margin:1.5rem 0 .5rem" id="flow-title">Encryption Flow</h3>
+    <div class="flow-wrap" id="flow-steps"></div>
+    <h3 style="font-size:.95rem;font-weight:700;color:var(--green2);margin:1.5rem 0 .5rem" id="note-title">Important Note</h3>
+    <div class="note-box"><p id="note-body"></p></div>
+  </div>
+  <!-- REFERENCE -->
+  <div class="tab-pane" id="pane-ref" role="tabpanel">
+    <h2 class="section-title" id="security-title">Security Properties</h2>
+    <table class="sec-table"><tbody id="security-rows"></tbody></table>
+    <h3 style="font-size:.95rem;font-weight:700;color:var(--green2);margin:1.5rem 0 .5rem" id="tech-title">Technical Reference</h3>
+    <table class="sec-table"><tbody id="tech-rows"></tbody></table>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-dev" id="footer-dev"></p>
+      <p class="footer-actions">
+        <a class="footer-btn footer-star" href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <span id="star-text">Star on GitHub</span></a>
+        <a class="footer-btn footer-suggest" href="https://github.com/mustafa-soylu-full-stack-developer/sylsir/issues/new?labels=suggestion&title=%5BSUGGESTION%5D+&assignees=mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span id="suggest-text">Suggest an improvement</span></a>
+      </p>
+      <p class="footer-note" id="privacy-note"></p>
+      <p class="footer-note" id="offline-note"></p>
+      <p class="footer-note">MIT License &middot; <a href="https://mustafa-soylu-full-stack-developer.github.io/sylsir/" id="live-link">Live site</a></p>
+    </div>
+  </footer>
+</main>
+<script>
+(()=>{
+"use strict";
+const LOCALES={"en": {"lang": "en", "dir": "ltr", "brand": "sylsir", "language": "Language", "heading": "sylsir — Encryption Toolkit", "subheading": "AES-256-GCM · PBKDF2 · Key Management", "intro": "Python AES-GCM encryption adapter and key management reference. The live demo below uses your browser's built-in Web Crypto API — no server, no internet, no data leaves your device.", "badge": "Python · MIT · Offline · Open Source", "tab_demo": "Live Demo", "tab_about": "About", "tab_ref": "Reference", "installTitle": "Install App", "installDesc": "Add sylsir to your home screen.", "installBtn": "Add to Home Screen", "installDismiss": "Not now", "demo_title": "Live AES-GCM Demo", "demo_desc": "Encrypt and decrypt text in your browser using the Web Crypto API (AES-256-GCM). All operations happen locally — nothing is sent anywhere.", "label_password": "Password (used to derive key via PBKDF2):", "label_plaintext": "Plaintext to encrypt:", "label_ciphertext": "Encrypted output (Base64):", "label_decrypted": "Decrypted result:", "btn_encrypt": "Encrypt", "btn_decrypt": "Decrypt", "btn_clear": "Clear", "status_encrypting": "Encrypting...", "status_decrypting": "Decrypting...", "status_encrypted": "Encrypted successfully.", "status_decrypted": "Decrypted successfully.", "status_error": "Error: ", "status_no_cipher": "No ciphertext to decrypt.", "status_no_password": "Please enter a password.", "about_title": "About sylsir", "about_body": "sylsir is an open-source Python encryption adapter demonstrating correct AES-256-GCM authenticated encryption using Python's built-in cryptographic primitives.", "flow_title": "Encryption Flow", "security_title": "Security Properties", "note_title": "Important Note", "note_body": "sylsir is an educational and demonstration toolkit. For production systems handling sensitive data, use audited libraries: cryptography or PyNaCl.", "tech_title": "Technical Reference", "author": "Developed by", "privacyNote": "No ads · No tracking · No data collection · Open source · MIT.", "offlineNote": "Works fully offline. All crypto operations happen in your browser.", "live": "Live site", "star": "Star on GitHub", "suggest": "Suggest an improvement"}, "tr": {"lang": "tr", "dir": "ltr", "brand": "sylsir", "language": "Dil", "heading": "sylsir — Şifreleme Araç Seti", "subheading": "AES-256-GCM · PBKDF2 · Anahtar Yönetimi", "intro": "Python AES-GCM şifreleme adaptörü ve anahtar yönetimi referansı. Aşağıdaki canlı demo tarayıcınızın yerleşik Web Crypto API'sini kullanır — sunucu yok, internet yok, veriler cihazınızdan çıkmaz.", "badge": "Python · MIT · Çevrimdışı · Açık Kaynak", "tab_demo": "Canlı Demo", "tab_about": "Hakkında", "tab_ref": "Referans", "installTitle": "Uygulamayı Kur", "installDesc": "sylsir'i ana ekranınıza ekleyin.", "installBtn": "Ana Ekrana Ekle", "installDismiss": "Şimdi değil", "demo_title": "Canlı AES-GCM Demo", "demo_desc": "Web Crypto API (AES-256-GCM) kullanarak tarayıcınızda metin şifreleyin ve çözün. Tüm işlemler yerel olarak gerçekleşir — hiçbir şey sunucuya gönderilmez.", "label_password": "Parola (PBKDF2 ile anahtar türetmek için):", "label_plaintext": "Şifrelenecek düz metin:", "label_ciphertext": "Şifreli çıktı (Base64):", "label_decrypted": "Çözülmüş metin:", "btn_encrypt": "Şifrele", "btn_decrypt": "Çöz", "btn_clear": "Temizle", "status_encrypting": "Şifreleniyor...", "status_decrypting": "Çözülüyor...", "status_encrypted": "Başarıyla şifrelendi.", "status_decrypted": "Başarıyla çözüldü.", "status_error": "Hata: ", "status_no_cipher": "Çözülecek şifreli metin yok.", "status_no_password": "Lütfen bir parola girin.", "about_title": "sylsir Hakkında", "about_body": "sylsir, Python'un yerleşik kriptografik ilkellerini kullanarak doğru AES-256-GCM kimlik doğrulamalı şifrelemeyi gösteren açık kaynaklı bir Python şifreleme adaptörüdür.", "flow_title": "Şifreleme Akışı", "security_title": "Güvenlik Özellikleri", "note_title": "Önemli Not", "note_body": "sylsir bir eğitim ve demonstrasyon araç setidir. Üretim sistemleri için denetlenmiş kütüphaneler kullanın: cryptography veya PyNaCl.", "tech_title": "Teknik Referans", "author": "Hazırlayan", "privacyNote": "Reklam yok · Takip yok · Veri toplanmaz · MIT.", "offlineNote": "Tamamen çevrimdışı çalışır. Tüm şifreleme işlemleri tarayıcınızda gerçekleşir.", "live": "Canlı site", "star": "Yıldızla", "suggest": "Öneri gönder"}, "ar": {"lang": "ar", "dir": "rtl", "brand": "sylsir", "language": "Language", "heading": "sylsir — مجموعة أدوات التشفير", "subheading": "AES-256-GCM · PBKDF2", "intro": "محول تشفير AES-GCM وإدارة المفاتيح. العرض التوضيحي المباشر يستخدم Web Crypto API.", "badge": "Python · MIT · Offline", "tab_demo": "Live Demo", "tab_about": "About", "tab_ref": "Reference", "installTitle": "Install App", "installDesc": "Add to home screen.", "installBtn": "Add to Home Screen", "installDismiss": "Not now", "demo_title": "Live AES-GCM Demo", "demo_desc": "Encrypt and decrypt text using Web Crypto API. No server. No internet.", "label_password": "Password:", "label_plaintext": "Plaintext:", "label_ciphertext": "Encrypted (Base64):", "label_decrypted": "Decrypted:", "btn_encrypt": "Encrypt", "btn_decrypt": "Decrypt", "btn_clear": "Clear", "status_encrypting": "Encrypting...", "status_decrypting": "Decrypting...", "status_encrypted": "Encrypted.", "status_decrypted": "Decrypted.", "status_error": "Error: ", "status_no_cipher": "No ciphertext.", "status_no_password": "Enter a password.", "about_title": "About sylsir", "about_body": "Educational AES-256-GCM toolkit. Python stdlib only. MIT.", "flow_title": "Encryption Flow", "security_title": "Security", "note_title": "Note", "note_body": "Educational toolkit. For production: use cryptography or PyNaCl.", "tech_title": "Reference", "author": "Developed by", "privacyNote": "No ads · No tracking · MIT.", "offlineNote": "Works offline.", "live": "Live site", "star": "Star on GitHub", "suggest": "Suggest improvement"}, "es": {"lang": "es", "dir": "ltr", "brand": "sylsir", "language": "Language", "heading": "sylsir — Kit de Cifrado", "subheading": "AES-256-GCM · PBKDF2", "intro": "Adaptador de cifrado AES-GCM. Demo en vivo usa Web Crypto API del navegador.", "badge": "Python · MIT · Offline", "tab_demo": "Live Demo", "tab_about": "About", "tab_ref": "Reference", "installTitle": "Install App", "installDesc": "Add to home screen.", "installBtn": "Add to Home Screen", "installDismiss": "Not now", "demo_title": "Live AES-GCM Demo", "demo_desc": "Encrypt and decrypt text using Web Crypto API. No server. No internet.", "label_password": "Password:", "label_plaintext": "Plaintext:", "label_ciphertext": "Encrypted (Base64):", "label_decrypted": "Decrypted:", "btn_encrypt": "Encrypt", "btn_decrypt": "Decrypt", "btn_clear": "Clear", "status_encrypting": "Encrypting...", "status_decrypting": "Decrypting...", "status_encrypted": "Encrypted.", "status_decrypted": "Decrypted.", "status_error": "Error: ", "status_no_cipher": "No ciphertext.", "status_no_password": "Enter a password.", "about_title": "About sylsir", "about_body": "Educational AES-256-GCM toolkit. Python stdlib only. MIT.", "flow_title": "Encryption Flow", "security_title": "Security", "note_title": "Note", "note_body": "Educational toolkit. For production: use cryptography or PyNaCl.", "tech_title": "Reference", "author": "Developed by", "privacyNote": "No ads · No tracking · MIT.", "offlineNote": "Works offline.", "live": "Live site", "star": "Star on GitHub", "suggest": "Suggest improvement"}, "pt": {"lang": "pt", "dir": "ltr", "brand": "sylsir", "language": "Language", "heading": "sylsir — Kit de Criptografia", "subheading": "AES-256-GCM · PBKDF2", "intro": "Adaptador de criptografia AES-GCM. Demo ao vivo usa Web Crypto API do navegador.", "badge": "Python · MIT · Offline", "tab_demo": "Live Demo", "tab_about": "About", "tab_ref": "Reference", "installTitle": "Install App", "installDesc": "Add to home screen.", "installBtn": "Add to Home Screen", "installDismiss": "Not now", "demo_title": "Live AES-GCM Demo", "demo_desc": "Encrypt and decrypt text using Web Crypto API. No server. No internet.", "label_password": "Password:", "label_plaintext": "Plaintext:", "label_ciphertext": "Encrypted (Base64):", "label_decrypted": "Decrypted:", "btn_encrypt": "Encrypt", "btn_decrypt": "Decrypt", "btn_clear": "Clear", "status_encrypting": "Encrypting...", "status_decrypting": "Decrypting...", "status_encrypted": "Encrypted.", "status_decrypted": "Decrypted.", "status_error": "Error: ", "status_no_cipher": "No ciphertext.", "status_no_password": "Enter a password.", "about_title": "About sylsir", "about_body": "Educational AES-256-GCM toolkit. Python stdlib only. MIT.", "flow_title": "Encryption Flow", "security_title": "Security", "note_title": "Note", "note_body": "Educational toolkit. For production: use cryptography or PyNaCl.", "tech_title": "Reference", "author": "Developed by", "privacyNote": "No ads · No tracking · MIT.", "offlineNote": "Works offline.", "live": "Live site", "star": "Star on GitHub", "suggest": "Suggest improvement"}, "ru": {"lang": "ru", "dir": "ltr", "brand": "sylsir", "language": "Language", "heading": "sylsir — Набор для шифрования", "subheading": "AES-256-GCM · PBKDF2", "intro": "Адаптер шифрования AES-GCM. Демо использует Web Crypto API браузера.", "badge": "Python · MIT · Offline", "tab_demo": "Live Demo", "tab_about": "About", "tab_ref": "Reference", "installTitle": "Install App", "installDesc": "Add to home screen.", "installBtn": "Add to Home Screen", "installDismiss": "Not now", "demo_title": "Live AES-GCM Demo", "demo_desc": "Encrypt and decrypt text using Web Crypto API. No server. No internet.", "label_password": "Password:", "label_plaintext": "Plaintext:", "label_ciphertext": "Encrypted (Base64):", "label_decrypted": "Decrypted:", "btn_encrypt": "Encrypt", "btn_decrypt": "Decrypt", "btn_clear": "Clear", "status_encrypting": "Encrypting...", "status_decrypting": "Decrypting...", "status_encrypted": "Encrypted.", "status_decrypted": "Decrypted.", "status_error": "Error: ", "status_no_cipher": "No ciphertext.", "status_no_password": "Enter a password.", "about_title": "About sylsir", "about_body": "Educational AES-256-GCM toolkit. Python stdlib only. MIT.", "flow_title": "Encryption Flow", "security_title": "Security", "note_title": "Note", "note_body": "Educational toolkit. For production: use cryptography or PyNaCl.", "tech_title": "Reference", "author": "Developed by", "privacyNote": "No ads · No tracking · MIT.", "offlineNote": "Works offline.", "live": "Live site", "star": "Star on GitHub", "suggest": "Suggest improvement"}, "zh": {"lang": "zh", "dir": "ltr", "brand": "sylsir", "language": "Language", "heading": "sylsir — 加密工具包", "subheading": "AES-256-GCM · PBKDF2", "intro": "AES-GCM加密适配器。实时演示使用浏览器的Web Crypto API。", "badge": "Python · MIT · Offline", "tab_demo": "Live Demo", "tab_about": "About", "tab_ref": "Reference", "installTitle": "Install App", "installDesc": "Add to home screen.", "installBtn": "Add to Home Screen", "installDismiss": "Not now", "demo_title": "Live AES-GCM Demo", "demo_desc": "Encrypt and decrypt text using Web Crypto API. No server. No internet.", "label_password": "Password:", "label_plaintext": "Plaintext:", "label_ciphertext": "Encrypted (Base64):", "label_decrypted": "Decrypted:", "btn_encrypt": "Encrypt", "btn_decrypt": "Decrypt", "btn_clear": "Clear", "status_encrypting": "Encrypting...", "status_decrypting": "Decrypting...", "status_encrypted": "Encrypted.", "status_decrypted": "Decrypted.", "status_error": "Error: ", "status_no_cipher": "No ciphertext.", "status_no_password": "Enter a password.", "about_title": "About sylsir", "about_body": "Educational AES-256-GCM toolkit. Python stdlib only. MIT.", "flow_title": "Encryption Flow", "security_title": "Security", "note_title": "Note", "note_body": "Educational toolkit. For production: use cryptography or PyNaCl.", "tech_title": "Reference", "author": "Developed by", "privacyNote": "No ads · No tracking · MIT.", "offlineNote": "Works offline.", "live": "Live site", "star": "Star on GitHub", "suggest": "Suggest improvement"}, "de": {"lang": "de", "dir": "ltr", "brand": "sylsir", "language": "Language", "heading": "sylsir — Verschlüsselungs-Toolkit", "subheading": "AES-256-GCM · PBKDF2", "intro": "AES-GCM-Verschlüsselungsadapter. Demo verwendet die Web Crypto API des Browsers.", "badge": "Python · MIT · Offline", "tab_demo": "Live Demo", "tab_about": "About", "tab_ref": "Reference", "installTitle": "Install App", "installDesc": "Add to home screen.", "installBtn": "Add to Home Screen", "installDismiss": "Not now", "demo_title": "Live AES-GCM Demo", "demo_desc": "Encrypt and decrypt text using Web Crypto API. No server. No internet.", "label_password": "Password:", "label_plaintext": "Plaintext:", "label_ciphertext": "Encrypted (Base64):", "label_decrypted": "Decrypted:", "btn_encrypt": "Encrypt", "btn_decrypt": "Decrypt", "btn_clear": "Clear", "status_encrypting": "Encrypting...", "status_decrypting": "Decrypting...", "status_encrypted": "Encrypted.", "status_decrypted": "Decrypted.", "status_error": "Error: ", "status_no_cipher": "No ciphertext.", "status_no_password": "Enter a password.", "about_title": "About sylsir", "about_body": "Educational AES-256-GCM toolkit. Python stdlib only. MIT.", "flow_title": "Encryption Flow", "security_title": "Security", "note_title": "Note", "note_body": "Educational toolkit. For production: use cryptography or PyNaCl.", "tech_title": "Reference", "author": "Developed by", "privacyNote": "No ads · No tracking · MIT.", "offlineNote": "Works offline.", "live": "Live site", "star": "Star on GitHub", "suggest": "Suggest improvement"}, "fr": {"lang": "fr", "dir": "ltr", "brand": "sylsir", "language": "Language", "heading": "sylsir — Kit de Chiffrement", "subheading": "AES-256-GCM · PBKDF2", "intro": "Adaptateur de chiffrement AES-GCM. La démo utilise l'API Web Crypto du navigateur.", "badge": "Python · MIT · Offline", "tab_demo": "Live Demo", "tab_about": "About", "tab_ref": "Reference", "installTitle": "Install App", "installDesc": "Add to home screen.", "installBtn": "Add to Home Screen", "installDismiss": "Not now", "demo_title": "Live AES-GCM Demo", "demo_desc": "Encrypt and decrypt text using Web Crypto API. No server. No internet.", "label_password": "Password:", "label_plaintext": "Plaintext:", "label_ciphertext": "Encrypted (Base64):", "label_decrypted": "Decrypted:", "btn_encrypt": "Encrypt", "btn_decrypt": "Decrypt", "btn_clear": "Clear", "status_encrypting": "Encrypting...", "status_decrypting": "Decrypting...", "status_encrypted": "Encrypted.", "status_decrypted": "Decrypted.", "status_error": "Error: ", "status_no_cipher": "No ciphertext.", "status_no_password": "Enter a password.", "about_title": "About sylsir", "about_body": "Educational AES-256-GCM toolkit. Python stdlib only. MIT.", "flow_title": "Encryption Flow", "security_title": "Security", "note_title": "Note", "note_body": "Educational toolkit. For production: use cryptography or PyNaCl.", "tech_title": "Reference", "author": "Developed by", "privacyNote": "No ads · No tracking · MIT.", "offlineNote": "Works offline.", "live": "Live site", "star": "Star on GitHub", "suggest": "Suggest improvement"}, "ja": {"lang": "ja", "dir": "ltr", "brand": "sylsir", "language": "Language", "heading": "sylsir — 暗号化ツールキット", "subheading": "AES-256-GCM · PBKDF2", "intro": "AES-GCM暗号化アダプター。デモはブラウザのWeb Crypto APIを使用します。", "badge": "Python · MIT · Offline", "tab_demo": "Live Demo", "tab_about": "About", "tab_ref": "Reference", "installTitle": "Install App", "installDesc": "Add to home screen.", "installBtn": "Add to Home Screen", "installDismiss": "Not now", "demo_title": "Live AES-GCM Demo", "demo_desc": "Encrypt and decrypt text using Web Crypto API. No server. No internet.", "label_password": "Password:", "label_plaintext": "Plaintext:", "label_ciphertext": "Encrypted (Base64):", "label_decrypted": "Decrypted:", "btn_encrypt": "Encrypt", "btn_decrypt": "Decrypt", "btn_clear": "Clear", "status_encrypting": "Encrypting...", "status_decrypting": "Decrypting...", "status_encrypted": "Encrypted.", "status_decrypted": "Decrypted.", "status_error": "Error: ", "status_no_cipher": "No ciphertext.", "status_no_password": "Enter a password.", "about_title": "About sylsir", "about_body": "Educational AES-256-GCM toolkit. Python stdlib only. MIT.", "flow_title": "Encryption Flow", "security_title": "Security", "note_title": "Note", "note_body": "Educational toolkit. For production: use cryptography or PyNaCl.", "tech_title": "Reference", "author": "Developed by", "privacyNote": "No ads · No tracking · MIT.", "offlineNote": "Works offline.", "live": "Live site", "star": "Star on GitHub", "suggest": "Suggest improvement"}};
+const RICH={en:{"about_items": [["AES-256-GCM", "Provides confidentiality, integrity, and authenticity in a single operation. The 128-bit authentication tag detects any tampering."], ["PBKDF2-HMAC-SHA256", "Derives a strong 256-bit key from a human-readable password. Uses 100,000+ iterations to slow brute-force attacks."], ["Random IV", "96-bit (12-byte) cryptographically random IV generated for every single encryption. Never reused."], ["Output Format", "Base64(Salt + IV + Ciphertext + Auth Tag) — safe for storage in databases, files, or JSON."], ["Zero Dependencies", "Uses Python's built-in hashlib, hmac, secrets, os, base64 modules only."]], "flow_steps": [["Password", "Human-readable passphrase"], ["PBKDF2", "100k iterations → 256-bit key"], ["Random IV", "96-bit nonce per operation"], ["AES-256-GCM", "Encrypt + generate auth tag"], ["Base64", "Salt+IV+Ciphertext+Tag encoded"]], "security_rows": [["Key strength", "AES-256: 2^256 possible keys — infeasible to brute-force"], ["Integrity", "GCM auth tag: any modification fails decryption"], ["IV uniqueness", "96-bit random IV per operation: collision probability 2^-96"], ["Key derivation", "PBKDF2 100k+ iterations: adds ~100ms cost per password attempt"], ["No reuse", "Each (key, IV) pair used exactly once"], ["Offline", "No data leaves your device"]], "tech_rows": [["Language", "Python 3.10+"], ["Modules", "hashlib, hmac, secrets, os, base64 (stdlib only)"], ["Browser Demo", "Web Crypto API (SubtleCrypto)"], ["Algorithm", "AES-256-GCM"], ["Key derivation", "PBKDF2-HMAC-SHA256"], ["License", "MIT"], ["Repository", "github.com/mustafa-soylu-full-stack-developer/sylsir"]]},tr:{"about_items": [["AES-256-GCM", "Tek bir işlemde gizlilik, bütünlük ve özgünlük sağlar. 128-bit kimlik doğrulama etiketi herhangi bir kurcalamayı tespit eder."], ["PBKDF2-HMAC-SHA256", "İnsan tarafından okunabilir paroladan güçlü 256-bit anahtar türetir. Kaba kuvvet saldırılarını yavaşlatmak için 100.000+ iterasyon kullanır."], ["Rastgele IV", "Her şifreleme için 96-bit kriptografik rastgele IV üretilir. Asla yeniden kullanılmaz."], ["Çıktı Formatı", "Base64(Salt + IV + Şifreli Metin + Kimlik Doğrulama Etiketi) — veritabanı, dosya veya JSON'da güvenli depolama."], ["Sıfır Bağımlılık", "Yalnızca Python'un yerleşik modülleri: hashlib, hmac, secrets, os, base64."]], "flow_steps": [["Parola", "İnsan tarafından okunabilir şifre"], ["PBKDF2", "100k iterasyon → 256-bit anahtar"], ["Rastgele IV", "İşlem başına 96-bit nonce"], ["AES-256-GCM", "Şifrele + kimlik doğrulama etiketi üret"], ["Base64", "Salt+IV+Şifreli Metin+Etiket kodlandı"]], "security_rows": [["Anahtar gücü", "AES-256: 2^256 olası anahtar"], ["Bütünlük", "GCM etiketi: herhangi bir değişiklik şifre çözümünü başarısız kılar"], ["IV benzersizliği", "İşlem başına 96-bit rastgele IV"], ["Anahtar türetme", "PBKDF2 100k+ iterasyon"], ["Yeniden kullanım yok", "Her (anahtar, IV) çifti tam olarak bir kez kullanılır"], ["Çevrimdışı", "Veri cihazınızdan çıkmaz"]], "tech_rows": [["Dil", "Python 3.10+"], ["Modüller", "hashlib, hmac, secrets, os, base64 (stdlib)"], ["Tarayıcı Demo", "Web Crypto API (SubtleCrypto)"], ["Algoritma", "AES-256-GCM"], ["Anahtar türetme", "PBKDF2-HMAC-SHA256"], ["Lisans", "MIT"], ["Depo", "github.com/mustafa-soylu-full-stack-developer/sylsir"]]}};
+function rich(k){return(RICH[lang]||RICH.en)[k]||RICH.en[k]||[];}
+let lang="en",deferredInstall=null;
+const $=id=>document.getElementById(id);
+function t(k){return(LOCALES[lang]||LOCALES.en)[k]||LOCALES.en[k]||k;}
+
+// PWA
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;const d=(()=>{try{return localStorage.getItem("ss-install-dismissed");}catch(e){return null;}})();if(!d)$("install-banner").classList.add("show");});
+$("install-btn").addEventListener("click",async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("install-banner").classList.remove("show");});
+$("dismiss-btn").addEventListener("click",()=>{$("install-banner").classList.remove("show");try{localStorage.setItem("ss-install-dismissed","1");}catch(e){}});
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".tab-btn").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-selected","false");});
+    document.querySelectorAll(".tab-pane").forEach(p=>p.classList.remove("active"));
+    btn.classList.add("active");btn.setAttribute("aria-selected","true");
+    $("pane-"+btn.dataset.tab).classList.add("active");
+  });
+});
+$("hero-demo-btn").addEventListener("click",()=>{
+  document.querySelectorAll(".tab-btn").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-selected","false");});
+  document.querySelectorAll(".tab-pane").forEach(p=>p.classList.remove("active"));
+  $("tab-demo").classList.add("active");$("tab-demo").setAttribute("aria-selected","true");$("pane-demo").classList.add("active");
+});
+
+// ── Web Crypto AES-256-GCM ────────────────────────────────────────────────
+const enc=new TextEncoder(),dec2=new TextDecoder();
+function b64enc(buf){return btoa(String.fromCharCode(...new Uint8Array(buf)));}
+function b64dec(str){const b=atob(str);const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer;}
+function rand(n){return crypto.getRandomValues(new Uint8Array(n));}
+
+async function deriveKey(password,salt){
+  const keyMat=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:100000,hash:"SHA-256"},keyMat,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+
+async function encryptData(){
+  const pwd=$("demo-pwd").value;
+  const pt=$("demo-pt").value;
+  if(!pwd){setStatus(t("status_no_password"),true);return;}
+  if(!pt)return;
+  setStatus(t("status_encrypting"),false);
+  try{
+    const salt=rand(16),iv=rand(12);
+    const key=await deriveKey(pwd,salt);
+    const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(pt));
+    const combined=new Uint8Array(salt.length+iv.length+ct.byteLength);
+    combined.set(salt,0);combined.set(iv,16);combined.set(new Uint8Array(ct),28);
+    $("demo-ct").value=b64enc(combined.buffer);
+    $("demo-dec").value="";
+    setStatus(t("status_encrypted"),false);
+  }catch(e){setStatus(t("status_error")+e.message,true);}
+}
+
+async function decryptData(){
+  const pwd=$("demo-pwd").value;
+  const ctB64=$("demo-ct").value.trim();
+  if(!pwd){setStatus(t("status_no_password"),true);return;}
+  if(!ctB64){setStatus(t("status_no_cipher"),true);return;}
+  setStatus(t("status_decrypting"),false);
+  try{
+    const combined=new Uint8Array(b64dec(ctB64));
+    const salt=combined.slice(0,16),iv=combined.slice(16,28),ct=combined.slice(28);
+    const key=await deriveKey(pwd,salt);
+    const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,ct);
+    $("demo-dec").value=dec2.decode(pt);
+    setStatus(t("status_decrypted"),false);
+  }catch(e){setStatus(t("status_error")+"Wrong password or corrupted data.",true);}
+}
+
+function setStatus(msg,isErr){
+  const el=$("demo-status");el.textContent=msg;
+  el.className="demo-status"+(isErr?" error":"");
+}
+
+$("btn-encrypt").addEventListener("click",encryptData);
+$("btn-decrypt").addEventListener("click",decryptData);
+$("btn-clear").addEventListener("click",()=>{
+  $("demo-pwd").value=$("demo-pt").value=$("demo-ct").value=$("demo-dec").value="";
+  setStatus("",false);
+});
+$("demo-pwd").addEventListener("keydown",e=>{if(e.key==="Enter")$("demo-pt").focus();});
+
+// ── Language ──────────────────────────────────────────────────────────────
+function applyLang(code){
+  const loc=LOCALES[code]||LOCALES.en;lang=code;
+  document.documentElement.lang=code;document.documentElement.dir=loc.dir||"ltr";
+  document.title="sylsir — Encryption Toolkit";
+  $("skip-link").textContent=loc.skip||"Skip to content";
+  $("brand-text").textContent="sylsir";$("lang-label").textContent=loc.language;
+  $("hero-badge").textContent=loc.badge;$("heading-text").textContent=loc.heading;
+  $("sub-text").textContent=loc.subheading;$("intro-text").textContent=loc.intro;
+  $("install-title").textContent=loc.installTitle;$("install-desc").textContent=loc.installDesc;
+  $("install-btn").textContent=loc.installBtn;$("dismiss-btn").textContent=loc.installDismiss;
+  $("tab-demo").textContent=loc.tab_demo;$("tab-about").textContent=loc.tab_about;$("tab-ref").textContent=loc.tab_ref;
+  $("demo-title").textContent=loc.demo_title;$("demo-desc").textContent=loc.demo_desc;
+  $("pwd-label").textContent=loc.label_password;$("pt-label").textContent=loc.label_plaintext;
+  $("ct-label").textContent=loc.label_ciphertext;$("dec-label").textContent=loc.label_decrypted;
+  $("btn-encrypt").textContent=loc.btn_encrypt;$("btn-decrypt").textContent=loc.btn_decrypt;$("btn-clear").textContent=loc.btn_clear;
+  $("about-title").textContent=loc.about_title;$("about-body").textContent=loc.about_body;
+  const items=rich("about_items");const ai=$("about-items");ai.innerHTML="";
+  items.forEach(([term,def])=>{const r=document.createElement("div");r.className="ab-row";r.innerHTML=`<div class="ab-term">${term}</div><div class="ab-def">${def}</div>`;ai.appendChild(r);});
+  $("flow-title").textContent=loc.flow_title;
+  const steps=rich("flow_steps");const fw=$("flow-steps");fw.innerHTML="";
+  steps.forEach(([name,desc],i)=>{
+    if(i>0){const arr=document.createElement("span");arr.className="flow-arrow";arr.textContent="→";fw.appendChild(arr);}
+    const div=document.createElement("div");div.className="flow-step"+(i===3?" hl":"");
+    div.innerHTML=`<div class="flow-name">${name}</div><div class="flow-desc">${desc}</div>`;fw.appendChild(div);
+  });
+  $("note-title").textContent=loc.note_title;$("note-body").textContent=loc.note_body;
+  $("security-title").textContent=loc.security_title;
+  const secRows=rich("security_rows");const sb=$("security-rows");sb.innerHTML="";
+  secRows.forEach(([k,v])=>{const tr=document.createElement("tr");tr.innerHTML=`<td class="sk">${k}</td><td class="sv">${v}</td>`;sb.appendChild(tr);});
+  $("tech-title").textContent=loc.tech_title;
+  const techRows=rich("tech_rows");const tb=$("tech-rows");tb.innerHTML="";
+  techRows.forEach(([k,v])=>{const tr=document.createElement("tr");tr.innerHTML=`<td class="sk">${k}</td><td class="sv">${v}</td>`;tb.appendChild(tr);});
+  $("footer-dev").innerHTML=loc.author+': <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>';
+  $("star-text").textContent=loc.star;$("suggest-text").textContent=loc.suggest;
+  $("privacy-note").textContent=loc.privacyNote;$("offline-note").textContent=loc.offlineNote;$("live-link").textContent=loc.live;
+  try{localStorage.setItem("ss-lang",code);}catch(e){}
+}
+$("lang-select").addEventListener("change",e=>applyLang(e.target.value));
+const sv=(()=>{try{return localStorage.getItem("ss-lang");}catch(e){return null;}})();
+const br=(navigator.language||"en").split("-")[0];
+const supported=Object.keys(LOCALES);
+const init=supported.includes(sv)?sv:(supported.includes(br)?br:"en");
+$("lang-select").value=init;applyLang(init);
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+})();
+</script>
 </body></html>
