@@ -1,13 +1,17 @@
 {
   "name": "sylsir — Encryption Toolkit",
   "short_name": "sylsir",
-  "description": "Python AES-256-GCM encryption toolkit. Browser demo uses Web Crypto API. MIT.",
+  "description": "Python AES-GCM encryption. Web Crypto demo. MIT.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#061a0d",
-  "theme_color": "#061a0d",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": [
+    "education",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23061a0d'/%3E%3Ctext x='256' y='340' font-family='Arial Black' font-size='200' font-weight='900' text-anchor='middle' fill='%234ade80'%3EAES%3C/text%3E%3C/svg%3E",
