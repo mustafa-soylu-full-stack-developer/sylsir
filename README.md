@@ -1,23 +1,25 @@
 # sylsir — Encryption Toolkit
 
-> AES-256-GCM · PBKDF2 · Key Management · Python · MIT
+> AES-256-GCM · PBKDF2 · Web Crypto API Demo · Python · MIT
+
+Python AES-GCM encryption adapter with live browser demo.
 
 ## Live Site
 
 **[mustafa-soylu-full-stack-developer.github.io/sylsir](https://mustafa-soylu-full-stack-developer.github.io/sylsir/)**
 
+## Live Demo
+
+The site includes a full AES-256-GCM encrypt/decrypt demo powered by the browser's Web Crypto API (SubtleCrypto). No server. No internet. Everything in the browser.
+
 ## Features
 
 - AES-256-GCM authenticated encryption
 - PBKDF2-HMAC-SHA256 key derivation
-- Random IV per operation — no IV reuse
-- Zero external dependencies — Python stdlib only
-- Educational/demo toolkit — see docs for production guidance
+- Random 96-bit IV per operation
+- Base64 output (Salt + IV + Ciphertext + Auth Tag)
+- Zero external dependencies (Python stdlib)
 - MIT License
-
-## Languages
-
-English · Turkce · Arabic · Espanol · Portugues · Russian · Chinese · Deutsch · Francais · Japanese
 
 ## Developer
 
