@@ -1,85 +1,85 @@
-# sylsir — Encryption Toolkit
+# 🛡 SylSir — AES-256-GCM Encryption Engine
 
-> AES-256-GCM · PBKDF2 · Web Crypto API Demo · Python · MIT
+[![License](https://img.shields.io/badge/license-MIT-green)](#) [![AES-256-GCM](https://img.shields.io/badge/AES--256--GCM-enabled-teal)](#) [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](#)
 
-Python AES-GCM encryption adapter with live browser demo.
-
-## Live Site
-
-**[mustafa-soylu-full-stack-developer.github.io/sylsir](https://mustafa-soylu-full-stack-developer.github.io/sylsir/)**
-
-## Live Demo
-
-The site includes a full AES-256-GCM encrypt/decrypt demo powered by the browser's Web Crypto API (SubtleCrypto). No server. No internet. Everything in the browser.
-
-## Features
-
-- AES-256-GCM authenticated encryption
-- PBKDF2-HMAC-SHA256 key derivation
-- Random 96-bit IV per operation
-- Base64 output (Salt + IV + Ciphertext + Auth Tag)
-- Zero external dependencies (Python stdlib)
-- MIT License
-
-## Developer
-
-**Mustafa SOYLU**
-[![GitHub](https://img.shields.io/badge/GitHub-mustafa-soylu-full-stack-developer-black?style=flat&logo=github)](https://github.com/mustafa-soylu-full-stack-developer)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Mustafa%20SOYLU-0077B5?style=flat&logo=linkedin)](https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/)
-[![X](https://img.shields.io/badge/X-mustafasoylu-000?style=flat&logo=x)](https://x.com/mustafasoylu)
-
-> Technology should serve people, not exploit them. Free forever.
-
-
-## Available in 10 Languages / 10 Dilde Mevcut
-
-| Language | Live Site |
-|----------|-----------|
-| English | [https://mustafa-soylu-full-stack-developer.github.io/sylsir/](https://mustafa-soylu-full-stack-developer.github.io/sylsir/) |
-| Türkçe | [https://mustafa-soylu-full-stack-developer.github.io/sylsir/](https://mustafa-soylu-full-stack-developer.github.io/sylsir/) |
-| العربية | [https://mustafa-soylu-full-stack-developer.github.io/sylsir/](https://mustafa-soylu-full-stack-developer.github.io/sylsir/) |
-| Español | [https://mustafa-soylu-full-stack-developer.github.io/sylsir/](https://mustafa-soylu-full-stack-developer.github.io/sylsir/) |
-| Português | [https://mustafa-soylu-full-stack-developer.github.io/sylsir/](https://mustafa-soylu-full-stack-developer.github.io/sylsir/) |
-| Русский | [https://mustafa-soylu-full-stack-developer.github.io/sylsir/](https://mustafa-soylu-full-stack-developer.github.io/sylsir/) |
-| 中文 | [https://mustafa-soylu-full-stack-developer.github.io/sylsir/](https://mustafa-soylu-full-stack-developer.github.io/sylsir/) |
-| Deutsch | [https://mustafa-soylu-full-stack-developer.github.io/sylsir/](https://mustafa-soylu-full-stack-developer.github.io/sylsir/) |
-| Français | [https://mustafa-soylu-full-stack-developer.github.io/sylsir/](https://mustafa-soylu-full-stack-developer.github.io/sylsir/) |
-| 日本語 | [https://mustafa-soylu-full-stack-developer.github.io/sylsir/](https://mustafa-soylu-full-stack-developer.github.io/sylsir/) |
-
-The site auto-detects your browser language. Click the language selector to switch manually.
+> **[🌐 Canlı Site / Live Site](https://mustafa-soylu-full-stack-developer.github.io/sylsir/)** · [GitHub](https://github.com/mustafa-soylu-full-stack-developer/sylsir) · [Issues](https://github.com/mustafa-soylu-full-stack-developer/sylsir/issues)
 
 ---
 
-**Türkçe:** Site tarayıcı dilinizi otomatik algılar. Dil değiştirici ile manuel olarak değiştirebilirsiniz.
+## Türkçe
 
-**العربية:** يكتشف الموقع لغة متصفحك تلقائيًا. استخدم محدد اللغة للتغيير يدويًا.
+AES-256-GCM kimliği doğrulanmış şifreleme modülü. PBKDF2 anahtar türetme, benzersiz nonce, tahrif tespiti.
 
-**Español:** El sitio detecta automáticamente el idioma de tu navegador.
+### Özellikler
 
-**Português:** O site detecta automaticamente o idioma do seu navegador.
+- AES-256-GCM (NIST onaylı, askeri düzey)
+- PBKDF2-SHA256 ile parola tabanlı anahtar türetme
+- Her şifrelemede 12 byte benzersiz nonce
+- 16 byte GCM authentication tag — tahrip tespiti
+- 32 byte dışında anahtar → SylsirError
+- Web Crypto API ile tarayıcıda da çalışır
 
-**Русский:** Сайт автоматически определяет язык браузера.
+### Kurulum / Kullanım
 
-**中文:** 网站自动检测您的浏览器语言。
+```bash
+pip install cryptography
+from syl.sylsir import SylsirMotoru
+sir = SylsirMotoru(os.urandom(32))
+```
 
-**Deutsch:** Die Website erkennt Ihre Browsersprache automatisch.
+---
 
-**Français:** Le site détecte automatiquement la langue de votre navigateur.
+## English
 
-**日本語:** サイトはブラウザの言語を自動的に検出します。
+AES-256-GCM authenticated encryption module. PBKDF2 key derivation, unique nonce per encryption, tamper detection.
 
-## Contribute
+### Features
 
-This project is open to contributions — improvements, translations, corrections, and new ideas are welcome.
+- AES-256-GCM (NIST-approved, military-grade)
+- PBKDF2-SHA256 password-based key derivation
+- Unique 12-byte nonce per encryption
+- 16-byte GCM authentication tag — tamper detection
+- Non-32-byte key → SylsirError
+- Also works in browser via Web Crypto API
 
-**How it works:**
+### Quick Start
 
-1. Open a contribution proposal via GitHub Issues:
-   [Submit a proposal](https://github.com/mustafa-soylu-full-stack-developer/sylsir/issues/new?labels=contribution&title=%5BCONTRIBUTION%5D+&template=contribution.md&assignees=mustafa-soylu-full-stack-developer)
-2. Describe your idea clearly — what, why, and how
-3. We review and respond
-4. If approved, you can open a pull request
+```bash
+pip install cryptography
+from syl.sylsir import SylsirMotoru
+sir = SylsirMotoru(os.urandom(32))
+```
 
-All proposals are reviewed by **Mustafa SOYLU** before any changes go live.
+---
 
-> This project is built for humanity. Quality and accuracy matter more than speed.
+## 📱 PWA — Cihazına Yükle / Install on Device
+
+| Platform | Adımlar |
+|----------|---------|
+| 🤖 Android | Chrome → ⋮ → Ana ekrana ekle |
+| 🍎 iPhone/iPad | Safari → Paylaş ↑ → Ana Ekrana Ekle |
+| 💻 Windows/Mac | Chrome/Edge → ⊕ adres çubuğu → Yükle |
+
+İnternetsiz çalışır · Reklam yok · Veri toplanmaz · MIT lisansı
+
+---
+
+## 🤝 Katkı / Contributing
+
+Öneri, hata bildirimi veya katkı için:
+
+- **[💡 Öneri Gönder / Suggest an improvement](https://github.com/mustafa-soylu-full-stack-developer/sylsir/issues/new?template=suggestion.md)**
+- **[🐛 Hata Bildir / Report a bug](https://github.com/mustafa-soylu-full-stack-developer/sylsir/issues/new?template=bug_report.md)**
+- Pull Request: `main` branch'ine gönderin, CI geçmeli
+
+---
+
+## 📬 İletişim / Contact
+
+[![GitHub](https://img.shields.io/badge/GitHub-mustafa--soylu--full--stack--developer-black?logo=github)](https://github.com/mustafa-soylu-full-stack-developer)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Mustafa%20SOYLU-0077B5?logo=linkedin)](https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/)
+[![X](https://img.shields.io/badge/X-mustafasoylu-black?logo=x)](https://x.com/mustafasoylu)
+
+---
+
+<sub>Mustafa SOYLU tarafından insanlık adına ücretsiz geliştirilmiştir. / Developed free of charge by Mustafa SOYLU for the benefit of everyone.</sub>
