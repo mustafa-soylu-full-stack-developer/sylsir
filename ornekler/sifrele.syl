@@ -1,0 +1,5 @@
+# SylSir AES-256-GCM sifrele
+# Motor: Python syl.sylsir modulu
+# python syl_motor.py ornekler/sifrele.syl
+TANIMLА veri <- "Gizli mesaj";
+YAZDIR("Sifreleniyor: " + veri);
