@@ -3,813 +3,349 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="description" content="SylSir — AES-256-GCM şifreleme modülü. Tarayıcıda gerçek çalışan Web Crypto API demo. PBKDF2 anahtar türetme, nonce, kimlik doğrulamalı şifreleme.">
-<meta name="keywords" content="AES-256-GCM, şifreleme, Web Crypto API, PBKDF2, kriptografi, SYL, açık kaynak, Mustafa SOYLU">
-<meta name="theme-color" content="#0f766e">
+<meta name="description" content="AES-256-GCM + RSA-4096 Şifreleme — SYL Ekosistemi">
+<meta name="theme-color" content="#14b8a6">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>SylSir — AES-256-GCM Şifreleme Motoru</title>
+<title>AES-256-GCM + RSA-4096 Şifreleme</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23021a18'/%3E%3Ctext x='50' y='68' font-size='44' text-anchor='middle' fill='%2314b8a6'%3E🛡%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🛡%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#020f0e;--bg2:#071a18;--bg3:#0d2420;--fg:#e0f2f1;--muted:#6b9e9a;
-  --acc:#14b8a6;--acc2:#06b6d4;--ok:#22c55e;--err:#ef4444;--warn:#f59e0b;--border:#0f3330}
+:root {
+  --bg: #020f0e;
+  --bg2: #071a18;
+  --bg3: #0d2420;
+  --fg: #e0f2f1;
+  --muted: #6b9e9a;
+  --acc: #14b8a6;
+  --acc2: #06b6d4;
+  --ok: #22c55e;
+  --err: #ef4444;
+  --border: #0f3330;
+}
+
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7}
-code,pre,.mono{font-family:'Cascadia Code',Consolas,monospace}
-.container{max-width:1180px;margin:0 auto;padding:0 24px}
-section{padding:72px 0}
-h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:12px;font-weight:700}
-.accent{color:var(--acc)}
-.sub{color:var(--muted);max-width:720px;margin-bottom:34px;font-size:1.04rem}
-/* topbar */
-.topbar{position:sticky;top:0;z-index:100;background:rgba(2,15,14,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1180px;margin:0 auto;padding:0 24px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--fg)}
-.brand-ic{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:1.1rem}
-nav a{color:var(--muted);text-decoration:none;font-size:.93rem;margin-left:24px;transition:color .2s}
-nav a:hover{color:var(--acc)}
-@media(max-width:860px){nav{display:none}}
-.langwrap{position:relative}
-.langbtn{display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border);color:var(--fg);padding:7px 13px;border-radius:9px;cursor:pointer;font-size:.93rem}
-.langbtn:hover{border-color:var(--acc)}
-.langmenu{position:absolute;right:0;top:calc(100% + 6px);background:var(--bg2);border:1px solid var(--border);border-radius:11px;min-width:180px;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.55);display:none;z-index:200}
-.langmenu.open{display:block}
-.langmenu button{display:flex;align-items:center;gap:9px;width:100%;padding:10px 15px;background:none;border:none;color:var(--fg);cursor:pointer;font-size:.93rem;text-align:left}
-.langmenu button:hover{background:var(--bg3)}
-.langmenu button.sel{background:rgba(20,184,166,.12);color:var(--acc)}
-/* hero */
-.hero{padding:100px 0 80px;background:radial-gradient(600px 300px at 20% 30%,rgba(20,184,166,.1),transparent),
-  radial-gradient(500px 300px at 80% 70%,rgba(6,182,212,.07),transparent)}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;line-height:1.15;margin-bottom:16px}
-.grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:1.1rem;color:var(--muted);margin-bottom:26px;max-width:540px}
-.badge-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
-.pill{background:var(--bg3);border:1px solid var(--border);border-radius:99px;padding:4px 13px;font-size:.8rem;color:var(--muted)}
-.btnrow{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:11px;font-weight:600;font-size:.96rem;text-decoration:none;cursor:pointer;border:none;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn-primary{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#000;box-shadow:0 8px 28px rgba(20,184,166,.25)}
-.btn-ghost{background:transparent;color:var(--fg);border:1px solid var(--border)}
-.btn-ghost:hover{border-color:var(--acc)}
-.btn-install{background:var(--ok);color:#04140b;display:none}
-.btn-install.show{display:inline-flex}
-/* hero viz */
-.hero-viz{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.viz-row{display:flex;align-items:center;gap:14px;margin-bottom:16px;font-family:monospace;font-size:.82rem}
-.viz-label{color:var(--muted);min-width:80px}
-.viz-val{background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--acc);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.viz-arrow{color:var(--acc2);font-size:1.2rem}
-/* demo */
-.demo-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:24px}
-.demo-head{display:flex;align-items:center;justify-content:space-between;padding:15px 22px;background:var(--bg3);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:10px}
-.demo-title{font-weight:700}
-.demo-body{padding:24px}
-.field-group{margin-bottom:16px}
-.field-group label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px}
-input[type=text],input[type=password],textarea{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--fg);padding:11px 14px;border-radius:10px;font-size:.94rem;outline:none;transition:border-color .2s}
-input:focus,textarea:focus{border-color:var(--acc)}
-textarea{min-height:80px;resize:vertical;font-family:monospace;font-size:.88rem}
-.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.action-btn{padding:10px 20px;border-radius:10px;font-weight:600;cursor:pointer;border:none;transition:transform .15s;font-size:.93rem}
-.action-btn:hover{transform:translateY(-1px)}
-.btn-enc{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#000}
-.btn-dec{background:var(--bg3);border:1px solid var(--border);color:var(--fg)}
-.btn-dec:hover{border-color:var(--acc)}
-.btn-clear{background:var(--bg3);border:1px solid var(--border);color:var(--muted)}
-.output-area{background:#020d0c;border:1px solid var(--border);border-radius:10px;padding:14px;min-height:56px;font-family:monospace;font-size:.87rem;white-space:pre-wrap;word-break:break-all;color:var(--ok);overflow-x:auto;margin-top:14px}
-.output-area.err{color:var(--err)}
-.output-area.warn{color:var(--warn)}
-/* tabs */
-.tab-row{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
-.tab{background:var(--bg3);border:1px solid var(--border);color:var(--muted);padding:9px 18px;border-radius:9px;cursor:pointer;font-size:.91rem;transition:all .15s}
-.tab.on{background:rgba(20,184,166,.14);border-color:var(--acc);color:var(--acc)}
-.tabpanel{display:none}
-.tabpanel.on{display:block}
-/* schema */
-.schema-flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0;padding:20px;background:var(--bg3);border-radius:12px;border:1px solid var(--border)}
-.schema-box{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-align:center;min-width:110px}
-.schema-box .label{font-size:.75rem;color:var(--muted);margin-bottom:4px}
-.schema-box .val{font-size:.88rem;font-weight:600;color:var(--acc);font-family:monospace}
-.schema-arrow{color:var(--acc2);font-size:1.3rem;flex-shrink:0}
-/* feature */
-.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.feat{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;transition:border-color .2s,transform .2s}
-.feat:hover{border-color:rgba(20,184,166,.35);transform:translateY(-3px)}
-.feat .ic{font-size:1.8rem;margin-bottom:12px}
-.feat h3{font-size:1.05rem;margin-bottom:8px}
-.feat p{color:var(--muted);font-size:.93rem}
-/* stat */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:28px}
-.stat{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center}
-.stat .num{font-size:2rem;font-weight:800;color:var(--acc);font-family:monospace}
-.stat .lbl{font-size:.82rem;color:var(--muted);margin-top:4px}
-/* progress */
-.strength-bar{height:6px;border-radius:3px;background:var(--bg3);margin-top:6px;overflow:hidden}
-.strength-fill{height:100%;border-radius:3px;transition:width .3s,background .3s;width:0}
-/* share */
-.share-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:7px}
-.share-item{display:flex;align-items:center;justify-content:center;height:50px;background:var(--bg3);border:1px solid var(--border);border-radius:11px;transition:all .15s;text-decoration:none}
-.share-item:hover{border-color:var(--acc);transform:translateY(-3px)}
-.share-item svg{width:22px;height:22px;fill:var(--muted);transition:fill .15s}
-.share-item:hover svg{fill:var(--acc)}
-/* footer */
-footer{border-top:1px solid var(--border);padding:48px 0 36px;background:var(--bg2)}
-.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:36px;margin-bottom:32px}
-@media(max-width:780px){.foot-grid{grid-template-columns:1fr}}
-.foot-col h4{font-size:.93rem;margin-bottom:12px}
-.foot-col a{display:block;color:var(--muted);text-decoration:none;font-size:.88rem;padding:3px 0;transition:color .15s}
-.foot-col a:hover{color:var(--acc)}
-.devline{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--border);font-size:.88rem;color:var(--muted)}
-.devline a{color:var(--muted);text-decoration:none;transition:color .15s}
-.devline a:hover{color:var(--acc)}
-.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:7px;font-size:.78rem;border:1px solid var(--border)}
-.badge.gh{background:#000;color:#fff}.badge.li{background:#0077B5;color:#fff}.badge.x{background:#000;color:#fff}
-.lang-content{display:none}.lang-content.active{display:block}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--fg);line-height:1.75;min-height:100vh}
+code,pre{font-family:'Cascadia Code','Fira Code',Consolas,monospace}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---- Topbar ---- */
+.sg-topbar{position:sticky;top:0;z-index:100;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.sg-topbar-inner{display:flex;align-items:center;justify-content:space-between;
+  height:64px;max-width:1180px;margin:0 auto;padding:0 24px}
+.sg-brand{display:flex;align-items:center;gap:10px;font-weight:700;
+  font-size:1.1rem;color:var(--fg);text-decoration:none}
+.sg-brand:hover{text-decoration:none;color:var(--acc)}
+.sg-nav{display:flex;gap:24px}
+.sg-nav a{color:var(--muted);font-size:.93rem;transition:color .2s}
+.sg-nav a:hover{color:var(--acc);text-decoration:none}
+@media(max-width:860px){.sg-nav{display:none}}
+
+/* ---- Lang dropdown ---- */
+.sg-langwrap{position:relative}
+.sg-langbtn{display:flex;align-items:center;gap:7px;background:var(--bg3);
+  border:1px solid var(--border);color:var(--fg);padding:7px 13px;
+  border-radius:9px;cursor:pointer;font-size:.93rem}
+.sg-langbtn:hover{border-color:var(--acc)}
+.sg-langmenu{position:absolute;right:0;top:calc(100% + 6px);background:var(--bg2);
+  border:1px solid var(--border);border-radius:11px;min-width:170px;
+  overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.55);display:none;z-index:200}
+.sg-langmenu.acik{display:block}
+.sg-langmenu button{display:flex;align-items:center;gap:9px;width:100%;
+  padding:10px 14px;background:none;border:none;color:var(--fg);
+  cursor:pointer;font-size:.93rem;text-align:left}
+.sg-langmenu button:hover{background:var(--bg3)}
+.sg-langmenu button.secili{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}
+
+/* ---- Main & Container ---- */
+.sg-main{flex:1;padding:0}
+.sg-container{max-width:1180px;margin:0 auto;padding:48px 24px}
+
+/* ---- Lang içerik ---- */
+.lang-icerik{display:none}
+.lang-icerik.aktif{display:block}
 [dir="rtl"]{text-align:right}
-@media(max-width:620px){section{padding:52px 0}.hero{padding:68px 0 56px}}
+
+/* ---- Tipografi ---- */
+.sg-baslik{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;
+  line-height:1.15;margin-bottom:18px;
+  background:linear-gradient(90deg,var(--acc),var(--acc2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sg-alt-baslik{font-size:clamp(1.4rem,3vw,2.1rem);font-weight:700;
+  margin:36px 0 14px;color:var(--fg)}
+.sg-bolum{font-size:1.1rem;font-weight:700;color:var(--acc);
+  margin:28px 0 10px;padding-left:14px;
+  border-left:4px solid var(--acc)}
+.sg-metin{color:var(--muted);max-width:760px;margin-bottom:14px;font-size:1rem}
+.sg-alinti{background:var(--bg2);border-left:4px solid var(--acc);
+  padding:14px 20px;border-radius:0 10px 10px 0;margin:16px 0;
+  color:var(--muted);font-style:italic}
+.sg-uyari{background:color-mix(in srgb,var(--err) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--err) 40%,transparent);
+  border-radius:10px;padding:14px 18px;margin:16px 0;color:var(--fg)}
+.sg-bilgi{background:color-mix(in srgb,var(--acc) 10%,transparent);
+  border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);
+  border-radius:10px;padding:14px 18px;margin:16px 0;color:var(--fg)}
+.sg-cizgi{border:none;border-top:1px solid var(--border);margin:32px 0}
+.sg-bosluk{height:24px}
+
+/* ---- Kod ---- */
+.sg-kod{background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  padding:18px 20px;overflow-x:auto;margin:16px 0;font-size:.88rem;
+  line-height:1.75;color:var(--ok)}
+.sg-kod-satir{background:var(--bg2);border:1px solid var(--border);
+  border-radius:5px;padding:2px 8px;font-size:.88em}
+
+/* ---- Liste ---- */
+.sg-liste{padding-left:22px;margin:12px 0;color:var(--muted)}
+.sg-liste li{margin-bottom:6px;line-height:1.65}
+
+/* ---- Tablo ---- */
+.sg-tablo-wrap{overflow-x:auto;margin:16px 0}
+.sg-tablo{width:100%;border-collapse:collapse;font-size:.9rem}
+.sg-tablo th{background:var(--bg3);padding:10px 14px;text-align:left;
+  border-bottom:2px solid var(--border);color:var(--muted);font-size:.8rem;text-transform:uppercase}
+.sg-tablo td{padding:10px 14px;border-bottom:1px solid var(--border)}
+.sg-tablo tr:last-child td{border-bottom:none}
+.sg-tablo tr:hover td{background:var(--bg3)}
+
+/* ---- Kart ---- */
+.sg-kart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:20px 0}
+.sg-kart{background:var(--bg2);border:1px solid var(--border);border-radius:16px;
+  padding:24px;transition:border-color .2s,transform .2s}
+.sg-kart:hover{border-color:color-mix(in srgb,var(--acc) 40%,transparent);transform:translateY(-3px)}
+.sg-kart-ic{font-size:2rem;margin-bottom:12px}
+.sg-kart h3{font-size:1.05rem;margin-bottom:8px}
+.sg-kart p{color:var(--muted);font-size:.93rem}
+
+/* ---- Özellik ---- */
+.sg-ozellik-grid{display:flex;flex-direction:column;gap:14px;margin:16px 0}
+.sg-ozellik{display:flex;gap:16px;padding:18px;background:var(--bg2);
+  border:1px solid var(--border);border-radius:12px;align-items:flex-start}
+.sg-ozellik-ic{font-size:1.5rem;flex-shrink:0}
+.sg-ozellik p{color:var(--muted);font-size:.9rem;margin-top:4px}
+
+/* ---- Stat ---- */
+.sg-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:20px 0}
+.sg-stat{background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  padding:20px;text-align:center}
+.sg-stat-num{font-size:2rem;font-weight:800;color:var(--acc);font-family:monospace}
+.sg-stat-lbl{font-size:.8rem;color:var(--muted);margin-top:4px}
+
+/* ---- Kutu & Badge ---- */
+.sg-kutu{border-radius:8px;margin:12px 0;display:inline-block}
+.sg-badge{display:inline-flex;align-items:center;padding:4px 12px;
+  border-radius:99px;font-size:.8rem;font-weight:600;color:#000;margin:3px}
+
+/* ---- Button ---- */
+.sg-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;
+  border-radius:11px;font-weight:600;font-size:.96rem;text-decoration:none;
+  cursor:pointer;border:none;transition:transform .15s,opacity .15s;margin:4px}
+.sg-btn:hover{transform:translateY(-2px);text-decoration:none;opacity:.92}
+.sg-btn-primary{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#000}
+.sg-btn-secondary{background:var(--bg3);color:var(--fg);border:1px solid var(--border)}
+.sg-btn-ghost{background:transparent;color:var(--fg);border:1px solid var(--border)}
+.sg-btn-install{background:var(--ok);color:#04140b}
+.sg-link{color:var(--acc)}
+
+/* ---- PWA ---- */
+.sg-pwa-box{background:color-mix(in srgb,var(--ok) 8%,transparent);
+  border:1px solid color-mix(in srgb,var(--ok) 30%,transparent);
+  border-radius:16px;padding:32px;text-align:center;margin:24px 0}
+.sg-pwa-box h3{font-size:1.3rem;margin-bottom:8px}
+.sg-pwa-box p{color:var(--muted);margin-bottom:16px}
+.sg-dev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:12px;margin-top:20px;text-align:left}
+.sg-dev-card{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:16px}
+.sg-dev-card h4{margin-bottom:8px}
+.sg-dev-card ol{padding-left:18px;color:var(--muted);font-size:.88rem}
+
+/* ---- Share ---- */
+.sg-share-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:7px;margin:16px 0}
+.sg-share-item{display:flex;align-items:center;justify-content:center;
+  height:50px;background:var(--bg3);border:1px solid var(--border);
+  border-radius:11px;transition:all .15s}
+.sg-share-item:hover{border-color:var(--acc);transform:translateY(-3px)}
+.sg-share-item svg{width:22px;height:22px;fill:var(--muted)}
+.sg-share-item:hover svg{fill:var(--acc)}
+
+/* ---- Section ---- */
+.sg-section{padding:48px 0;border-bottom:1px solid var(--border)}
+.sg-section:last-child{border-bottom:none}
+
+/* ---- Footer ---- */
+.sg-footer{border-top:1px solid var(--border);padding:36px 0 28px;background:var(--bg2)}
+.sg-footer-row{display:flex;align-items:center;justify-content:center;
+  gap:16px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+.sg-footer-row a{color:var(--muted)}
+.sg-footer-row a:hover{color:var(--acc)}
+.sg-footer-note{text-align:center;color:var(--muted);font-size:.78rem;margin-top:10px}
+
+/* ---- Responsive ---- */
+@media(max-width:620px){
+  .sg-container{padding:36px 16px}
+  .sg-baslik{font-size:clamp(1.6rem,8vw,2.4rem)}
+}
+
 </style>
 </head>
 <body>
-
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="https://mustafa-soylu-full-stack-developer.github.io/sylsir/"><span class="brand-ic">🛡</span> SylSir</a>
-    <nav>
-      <a href="#demo">Demo</a>
-      <a href="#nasil">Nasıl Çalışır</a>
-      <a href="#python">Python API</a>
-      <a href="#ozellikler">Özellikler</a>
+<header class="sg-topbar">
+  <div class="sg-topbar-inner">
+    <a class="sg-brand" href=".">🛡 SylSir — Şifreleme Motoru</a>
+    <nav class="sg-nav">
+    <a href="#demo">Demo</a>
+    <a href="#hibrit">RSA+AES</a>
+    <a href="#python">Python API</a>
+    <a href="#ozellikler">Özellikler</a>
     </nav>
-    <div class="langwrap">
-      <button class="langbtn" id="langbtn"><span id="curflag">🇹🇷</span> <span id="cur">Türkçe</span> ▾</button>
-      <div class="langmenu" id="langmenu">
-        <button data-lang-set="tr">🇹🇷 Türkçe</button>
-        <button data-lang-set="en">🇬🇧 English</button>
-        <button data-lang-set="de">🇩🇪 Deutsch</button>
-        <button data-lang-set="fr">🇫🇷 Français</button>
-        <button data-lang-set="ar">🇸🇦 العربية</button>
-        <button data-lang-set="ja">🇯🇵 日本語</button>
+    <div class="sg-langwrap">
+      <button class="sg-langbtn" id="langbtn">
+        <span id="curflag">🌐</span> <span id="cur">Dil</span> ▾
+      </button>
+      <div class="sg-langmenu" id="langmenu">
+        <button data-lang-set="tr">🇹🇷 TR</button>
+        <button data-lang-set="en">🇬🇧 EN</button>
+        <button data-lang-set="de">🇩🇪 DE</button>
+        <button data-lang-set="fr">🇫🇷 FR</button>
+        <button data-lang-set="ar">🇸🇦 AR</button>
+        <button data-lang-set="ja">🇯🇵 JA</button>
       </div>
     </div>
   </div>
 </header>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="container hero-grid">
-    <div>
-      <div class="lang-content active" data-lang-id="tr">
-        <h1>AES-256-GCM <span class="grad">Şifreleme</span> Motoru</h1>
-        <p class="lead">SylSir, verilerinizi endüstri standardı AES-256-GCM algoritmasıyla şifreler. Her şifrelemede benzersiz 12 byte nonce, kimlik doğrulamalı şifreleme (AEAD), tahrif tespiti. Tamamen istemci taraflı — sunucuya veri gitmez.</p>
-      </div>
-      <div class="lang-content" data-lang-id="en">
-        <h1>AES-256-GCM <span class="grad">Encryption</span> Engine</h1>
-        <p class="lead">SylSir encrypts your data with industry-standard AES-256-GCM. Unique 12-byte nonce per encryption, authenticated encryption (AEAD), tamper detection. Entirely client-side — no data leaves your browser.</p>
-      </div>
-      <div class="lang-content" data-lang-id="de">
-        <h1>AES-256-GCM <span class="grad">Verschlüsselungs</span>motor</h1>
-        <p class="lead">SylSir verschlüsselt Ihre Daten mit dem Industriestandard AES-256-GCM. Einzigartiger 12-Byte-Nonce, authentifizierte Verschlüsselung (AEAD), Manipulationserkennung. Vollständig clientseitig.</p>
-      </div>
-      <div class="lang-content" data-lang-id="fr">
-        <h1>Moteur de <span class="grad">Chiffrement</span> AES-256-GCM</h1>
-        <p class="lead">SylSir chiffre vos données avec le standard industriel AES-256-GCM. Nonce unique de 12 octets, chiffrement authentifié (AEAD), détection de falsification. Entièrement côté client.</p>
-      </div>
-      <div class="lang-content" data-lang-id="ar" dir="rtl">
-        <h1>محرك تشفير <span class="grad">AES-256-GCM</span></h1>
-        <p class="lead">يشفّر SylSir بياناتك بمعيار AES-256-GCM الصناعي. nonce فريد 12 بايت، تشفير موثّق (AEAD)، كشف العبث. كل شيء يعمل في المتصفح.</p>
-      </div>
-      <div class="lang-content" data-lang-id="ja">
-        <h1>AES-256-GCM <span class="grad">暗号化</span>エンジン</h1>
-        <p class="lead">SylSirは業界標準AES-256-GCMでデータを暗号化します。ユニークな12バイトnonce、認証付き暗号化(AEAD)、改ざん検知。完全クライアントサイド。</p>
-      </div>
-      <div class="badge-row">
-        <span class="pill">🔐 AES-256-GCM</span>
-        <span class="pill">🎲 PBKDF2 Key Derivation</span>
-        <span class="pill">✅ AEAD — Kimlik Doğrulamalı</span>
-        <span class="pill">🌐 Web Crypto API</span>
-      </div>
-      <div class="btnrow">
-        <a class="btn btn-primary" href="#demo">🔐 Canlı Demo</a>
-        <a class="btn btn-ghost" href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">⌨ GitHub</a>
-        <button class="btn btn-install" id="installBtn">📱 Yükle</button>
-      </div>
-    </div>
-    <div class="hero-viz">
-      <div class="viz-row">
-        <span class="viz-label">Metin</span>
-        <span class="viz-val" id="vizPlain">Merhaba SylSir!</span>
-        <span class="viz-arrow">→</span>
-      </div>
-      <div class="viz-row">
-        <span class="viz-label">Şifre</span>
-        <span class="viz-val" id="vizPass">••••••••</span>
-        <span class="viz-arrow">↓</span>
-      </div>
-      <div class="viz-row">
-        <span class="viz-label">PBKDF2</span>
-        <span class="viz-val" id="vizKey" style="color:var(--acc2)">Anahtar türetiliyor...</span>
-        <span class="viz-arrow">↓</span>
-      </div>
-      <div class="viz-row">
-        <span class="viz-label">Nonce</span>
-        <span class="viz-val" id="vizNonce" style="color:var(--warn)">12 byte rastgele...</span>
-        <span class="viz-arrow">↓</span>
-      </div>
-      <div class="viz-row">
-        <span class="viz-label">Şifreli</span>
-        <span class="viz-val" id="vizCipher" style="color:var(--err)">AES-256-GCM çıktısı</span>
-        <span class="viz-arrow"></span>
-      </div>
-      <button class="action-btn btn-enc" onclick="animateViz()" style="width:100%;margin-top:12px">▶ Canlandır</button>
-    </div>
+<main class="sg-main">
+<div class="sg-container">
+<section class="sg-section" id="hero">
+<h1 class="sg-baslik">AES-256-GCM + RSA-4096 Şifreleme</h1>
+<!-- SYL: LANG_BASLA tr -->
+<p class="sg-metin">Endüstri standardı hibrit şifreleme. RSA-4096 ile anahtar değişimi, AES-256-GCM ile veri şifreleme. Her şifrelemede benzersiz nonce, kimlik doğrulamalı şifreleme (AEAD). Tamamen tarayıcıda çalışır.</p>
+<!-- SYL: LANG_BITIS  -->
+<!-- SYL: LANG_BASLA en -->
+<p class="sg-metin">Industry-standard hybrid encryption. RSA-4096 key exchange, AES-256-GCM data encryption. Unique nonce per encryption, authenticated encryption (AEAD). Runs entirely in the browser.</p>
+<!-- SYL: LANG_BITIS  -->
+<div class="sg-stat-grid">
+<div class="sg-stat"><div class="sg-stat-num">4096</div><div class="sg-stat-lbl">RSA bit</div></div>
+<div class="sg-stat"><div class="sg-stat-num">256</div><div class="sg-stat-lbl">AES-GCM bit</div></div>
+<div class="sg-stat"><div class="sg-stat-num">12B</div><div class="sg-stat-lbl">Nonce</div></div>
+<div class="sg-stat"><div class="sg-stat-num">AEAD</div><div class="sg-stat-lbl">Kimlik Doğrulamalı</div></div>
+</div>
+<a href="#demo" class="sg-btn sg-btn-primary">🔐 Canlı Demo</a>
+<a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" class="sg-btn sg-btn-ghost">⌨ GitHub</a>
+<div class="sg-pwa-box">
+  <h3>📱 Cihazına Yükle</h3>
+  <p>İnternetsiz çalışır · Reklam yok · Veri toplanmaz</p>
+  <button class="sg-btn sg-btn-install" id="pwaBtn" style="display:none">📱 Ana Sayfana Ekle</button>
+  <div class="sg-dev-grid">
+    <div class="sg-dev-card"><h4>🤖 Android</h4><ol><li>Chrome ile açın</li><li>⋮ → Ana ekrana ekle</li></ol></div>
+    <div class="sg-dev-card"><h4>🍎 iPhone</h4><ol><li>Safari ile açın</li><li>Paylaş ↑ → Ana Ekrana Ekle</li></ol></div>
+    <div class="sg-dev-card"><h4>💻 PC</h4><ol><li>Chrome/Edge ile açın</li><li>⊕ → Yükle</li></ol></div>
   </div>
+</div>
+<script>
+var dp=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();dp=e;
+  var b=document.getElementById('pwaBtn');
+  if(b) b.style.display='inline-flex';
+});
+var pb=document.getElementById('pwaBtn');
+if(pb) pb.addEventListener('click',function(){if(dp){dp.prompt();dp=null;}});
+</script>
 </section>
-
-<!-- DEMO -->
-<section id="demo" style="background:var(--bg2)">
-  <div class="container">
-    <h2>🔐 <span class="accent">Canlı Şifreleme Demo</span></h2>
-    <div class="lang-content active" data-lang-id="tr"><p class="sub">Web Crypto API kullanır — şifreleme tamamen tarayıcınızda gerçekleşir. Verileriniz hiçbir sunucuya gönderilmez. Şifrelediğiniz metni kopyalayıp başka bir sekmede çözebilirsiniz.</p></div>
-    <div class="lang-content" data-lang-id="en"><p class="sub">Uses the Web Crypto API — encryption happens entirely in your browser. Your data is never sent to any server. Copy the encrypted output and decrypt it in another tab.</p></div>
-    <div class="lang-content" data-lang-id="de"><p class="sub">Verwendet die Web Crypto API — Verschlüsselung erfolgt vollständig in Ihrem Browser. Ihre Daten werden niemals an einen Server gesendet.</p></div>
-    <div class="lang-content" data-lang-id="fr"><p class="sub">Utilise l'API Web Crypto — le chiffrement s'effectue entièrement dans votre navigateur. Vos données ne sont jamais envoyées à un serveur.</p></div>
-    <div class="lang-content" data-lang-id="ar" dir="rtl"><p class="sub">يستخدم Web Crypto API — التشفير يتم بالكامل في متصفحك. لا تُرسل بياناتك لأي خادم.</p></div>
-    <div class="lang-content" data-lang-id="ja"><p class="sub">Web Crypto APIを使用 — 暗号化はすべてブラウザ内で行われます。データはサーバーに送信されません。</p></div>
-
-    <div class="tab-row">
-      <button class="tab on" data-tab="enc-tab">🔒 Şifrele / Encrypt</button>
-      <button class="tab" data-tab="dec-tab">🔓 Çöz / Decrypt</button>
-      <button class="tab" data-tab="keygen-tab">🔑 Anahtar Üret / Key Generate</button>
-    </div>
-
-    <!-- Şifreleme -->
-    <div class="tabpanel on" id="enc-tab">
-      <div class="demo-card">
-        <div class="demo-head"><span class="demo-title">🔒 AES-256-GCM Şifreleme</span><span id="encStatus" style="font-size:.82rem;color:var(--muted)">Hazır</span></div>
-        <div class="demo-body">
-          <div class="field-group">
-            <label>Şifrelenecek metin / Text to encrypt</label>
-            <textarea id="encPlain" placeholder="Şifrelemek istediğiniz metni buraya yazın...">SylSir ile şifrelenen bu metin güvendedir. Bu veriyi sadece doğru şifreyle çözebilirsiniz.</textarea>
-          </div>
-          <div class="field-group">
-            <label>Şifre (parola) / Password</label>
-            <input type="password" id="encPass" value="GucluSifre123!" placeholder="Güçlü bir parola girin...">
-            <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
-            <div style="font-size:.78rem;color:var(--muted);margin-top:4px" id="strengthLabel">Parola gücü değerlendiriliyor...</div>
-          </div>
-          <div class="field-group">
-            <label>PBKDF2 iterasyon sayısı / Iterations</label>
-            <input type="text" id="encIter" value="100000" placeholder="100000">
-          </div>
-          <div class="btn-row">
-            <button class="action-btn btn-enc" onclick="doEncrypt()">🔒 Şifrele</button>
-            <button class="action-btn btn-clear" onclick="clearEnc()">✕ Temizle</button>
-            <button class="action-btn btn-dec" onclick="copyToDecrypt()">→ Çözme sekmesine taşı</button>
-          </div>
-          <div class="output-area" id="encOut">Şifreleme sonucu burada görünecek...</div>
-          <div style="margin-top:10px;display:flex;gap:9px;flex-wrap:wrap">
-            <button onclick="copyEnc()" style="background:var(--bg3);border:1px solid var(--border);color:var(--muted);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:.82rem">📋 Kopyala</button>
-            <button onclick="copyToDecrypt()" style="background:var(--bg3);border:1px solid var(--border);color:var(--muted);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:.82rem">→ Çöz</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Çözme -->
-    <div class="tabpanel" id="dec-tab">
-      <div class="demo-card">
-        <div class="demo-head"><span class="demo-title">🔓 AES-256-GCM Çözme</span><span id="decStatus" style="font-size:.82rem;color:var(--muted)">Hazır</span></div>
-        <div class="demo-body">
-          <div class="field-group">
-            <label>Şifreli veri (Base64) / Encrypted data</label>
-            <textarea id="decCipher" placeholder="Şifrelenmiş Base64 veriyi yapıştırın..."></textarea>
-          </div>
-          <div class="field-group">
-            <label>Şifre / Password</label>
-            <input type="password" id="decPass" placeholder="Şifreleme sırasında kullanılan parolayı girin...">
-          </div>
-          <div class="btn-row">
-            <button class="action-btn btn-enc" onclick="doDecrypt()">🔓 Çöz</button>
-            <button class="action-btn btn-clear" onclick="clearDec()">✕ Temizle</button>
-          </div>
-          <div class="output-area" id="decOut">Çözme sonucu burada görünecek...</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Anahtar üretimi -->
-    <div class="tabpanel" id="keygen-tab">
-      <div class="demo-card">
-        <div class="demo-head"><span class="demo-title">🔑 Güvenli Anahtar Üretimi</span></div>
-        <div class="demo-body">
-          <p style="color:var(--muted);font-size:.93rem;margin-bottom:16px">Web Crypto API'nin <code>crypto.getRandomValues()</code> fonksiyonu ile kriptografik güvenlikte rastgele değerler üretilir. Math.random() değil — gerçek rastgelelik.</p>
-          <div class="btn-row">
-            <button class="action-btn btn-enc" onclick="genKey(32)">🔑 256-bit (32 byte) AES Anahtarı</button>
-            <button class="action-btn btn-dec" onclick="genKey(16)">🔑 128-bit (16 byte)</button>
-            <button class="action-btn btn-dec" onclick="genNonce()">🎲 12-byte Nonce</button>
-            <button class="action-btn btn-dec" onclick="genSalt()">🧂 16-byte PBKDF2 Salt</button>
-          </div>
-          <div class="output-area" id="keyOut">Anahtar üretmek için butona basın...</div>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="sg-section" id="hibrit">
+<h2 class="sg-alt-baslik">RSA-4096 + AES-256-GCM Hibrit Zinciri</h2>
+<p class="sg-metin">Neden hibrit? RSA güvenli ama yavaş — büyük veri için uygun değil. AES hızlı ama anahtar paylaşımı zor. Hibrit: RSA ile AES anahtarını şifrele, AES ile veriyi şifrele.</p>
+<div class="sg-tablo-wrap"><table class="sg-tablo"><thead><tr><th>Adım</th><th>İşlem</th><th>Çıktı</th></tr></thead><tbody>
+<tr><td>1</td><td>32 byte rastgele AES anahtarı üret</td><td>aes_key (32B)</td></tr>
+<tr><td>2</td><td>RSA-OAEP ile AES anahtarını şifrele</td><td>enc_aes_key (512B)</td></tr>
+<tr><td>3</td><td>12 byte nonce üret</td><td>nonce (12B)</td></tr>
+<tr><td>4</td><td>AES-256-GCM ile veriyi şifrele</td><td>ciphertext + 16B tag</td></tr>
+<tr><td>5</td><td>Paketi birleştir</td><td>[salt][nonce][enc_aes][cipher]</td></tr>
+</tbody></table></div>
+<pre class="sg-kod"><code># Python kullanımı</code></pre>
+<p class="sg-metin">from syl.sylsir_v2 import SylsirV2</p>
+<p class="sg-metin">priv, pub = SylsirV2.anahtar_uret(4096)</p>
+<p class="sg-metin">enc = SylsirV2(public_key=pub)</p>
+<p class="sg-metin">dec = SylsirV2(private_key=priv)</p>
+<p class="sg-metin">sifreli = enc.sifrele(b&quot;Gizli veri&quot;)</p>
+<p class="sg-metin">acik    = dec.coz(sifreli)</p>
+<p class="sg-metin">s = SylsirV2(private_key=priv, public_key=pub)</p>
+<p class="sg-metin">imza = s.imzala(b&quot;mesaj&quot;)</p>
+<p class="sg-metin">assert s.dogrula(b&quot;mesaj&quot;, imza)</p>
 </section>
-
-<!-- NASIL ÇALIŞIR -->
-<section id="nasil">
-  <div class="container">
-    <h2>⚙️ <span class="accent">Nasıl Çalışır?</span></h2>
-    <div class="lang-content active" data-lang-id="tr"><p class="sub">SylSir'in şifreleme zinciri adım adım — her adım kanıtlanabilir ve denetlenebilir.</p></div>
-    <div class="lang-content" data-lang-id="en"><p class="sub">SylSir's encryption chain step by step — every step is provable and auditable.</p></div>
-    <div class="lang-content" data-lang-id="de"><p class="sub">SylSirs Verschlüsselungskette Schritt für Schritt — jeder Schritt ist nachweisbar und prüfbar.</p></div>
-    <div class="lang-content" data-lang-id="fr"><p class="sub">La chaîne de chiffrement de SylSir étape par étape — chaque étape est vérifiable.</p></div>
-    <div class="lang-content" data-lang-id="ar" dir="rtl"><p class="sub">سلسلة تشفير SylSir خطوة بخطوة — كل خطوة قابلة للإثبات والتدقيق.</p></div>
-    <div class="lang-content" data-lang-id="ja"><p class="sub">SylSirの暗号化チェーン — すべてのステップが証明可能で監査可能です。</p></div>
-
-    <div class="schema-flow">
-      <div class="schema-box"><div class="label">Parola</div><div class="val">password</div></div>
-      <span class="schema-arrow">→</span>
-      <div class="schema-box"><div class="label">PBKDF2</div><div class="val">SHA-256<br>100k iter</div></div>
-      <span class="schema-arrow">→</span>
-      <div class="schema-box"><div class="label">AES Anahtar</div><div class="val">256-bit key</div></div>
-      <span class="schema-arrow">→</span>
-      <div class="schema-box"><div class="label">AES-256-GCM</div><div class="val">+ 12B nonce<br>+ 16B tag</div></div>
-      <span class="schema-arrow">→</span>
-      <div class="schema-box"><div class="label">Çıktı</div><div class="val">salt+nonce<br>+ciphertext</div></div>
-    </div>
-
-    <div class="tab-row" style="margin-top:28px">
-      <button class="tab on" data-tab="step1">1. PBKDF2</button>
-      <button class="tab" data-tab="step2">2. Nonce</button>
-      <button class="tab" data-tab="step3">3. GCM</button>
-      <button class="tab" data-tab="step4">4. Format</button>
-    </div>
-    <div class="tabpanel on" id="step1">
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px">
-        <h3 style="margin-bottom:12px">PBKDF2 — Şifre Tabanlı Anahtar Türetme</h3>
-        <p style="color:var(--muted);margin-bottom:16px">Kullanıcı parolası doğrudan AES anahtarı olarak kullanılmaz. PBKDF2 (Password-Based Key Derivation Function 2) ile:</p>
-        <ul style="color:var(--muted);padding-left:22px;line-height:2">
-          <li>16 byte <strong style="color:var(--fg)">rastgele salt</strong> üretilir (her şifrelemede farklı)</li>
-          <li><strong style="color:var(--fg)">100.000 iterasyon</strong> ile parola hash'lenir (brute-force yavaşlatır)</li>
-          <li>SHA-256 hash fonksiyonu kullanılır</li>
-          <li>Sonuç: <strong style="color:var(--acc)">256-bit (32 byte) AES anahtarı</strong></li>
-        </ul>
-        <pre style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;margin-top:14px;font-size:.83rem;color:var(--ok)">const keyMaterial = await crypto.subtle.importKey(
-  "raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]
-);
-const key = await crypto.subtle.deriveKey(
-  { name:"PBKDF2", salt:salt, iterations:100000, hash:"SHA-256" },
-  keyMaterial,
-  { name:"AES-GCM", length:256 },
-  false, ["encrypt","decrypt"]
-);</pre>
-      </div>
-    </div>
-    <div class="tabpanel" id="step2">
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px">
-        <h3 style="margin-bottom:12px">Nonce — Tekrar Saldırısını Önler</h3>
-        <p style="color:var(--muted);margin-bottom:16px">AES-GCM'de nonce (Number Used Once) kritik güvenlik parametresidir:</p>
-        <ul style="color:var(--muted);padding-left:22px;line-height:2">
-          <li><strong style="color:var(--fg)">12 byte (96-bit)</strong> — GCM için önerilen boyut</li>
-          <li>Her şifrelemede <strong style="color:var(--acc)">tamamen rastgele</strong> üretilir</li>
-          <li>Aynı anahtar + aynı nonce asla kullanılmamalıdır (catastrophic failure)</li>
-          <li>Şifreli verinin başına eklenerek saklanır</li>
-        </ul>
-        <pre style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;margin-top:14px;font-size:.83rem;color:var(--ok)">const nonce = crypto.getRandomValues(new Uint8Array(12));
-// Her çağrıda farklı — Math.random() KULLANILMAZ
-const encrypted = await crypto.subtle.encrypt(
-  { name:"AES-GCM", iv:nonce },
-  key, data
-);</pre>
-      </div>
-    </div>
-    <div class="tabpanel" id="step3">
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px">
-        <h3 style="margin-bottom:12px">GCM — Galois/Counter Mode (AEAD)</h3>
-        <p style="color:var(--muted);margin-bottom:16px">AES-GCM sadece şifrelemez, aynı zamanda <strong style="color:var(--fg)">kimlik doğrulama</strong> sağlar:</p>
-        <ul style="color:var(--muted);padding-left:22px;line-height:2">
-          <li><strong style="color:var(--acc)">16 byte Authentication Tag</strong> otomatik üretilir</li>
-          <li>Veri değiştirilirse (1 bit bile) çözme başarısız olur → <strong style="color:var(--err)">tahrif tespiti</strong></li>
-          <li>Yanlış parola → şifre çözme başarısız → hata</li>
-          <li>AEAD: Authenticated Encryption with Associated Data</li>
-        </ul>
-        <pre style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;margin-top:14px;font-size:.83rem;color:var(--ok)">// Çözme — tag otomatik doğrulanır
-const decrypted = await crypto.subtle.decrypt(
-  { name:"AES-GCM", iv:nonce },
-  key, ciphertext
-);
-// Yanlış anahtar veya tahrip → DOMException fırlatır</pre>
-      </div>
-    </div>
-    <div class="tabpanel" id="step4">
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px">
-        <h3 style="margin-bottom:12px">Çıktı Formatı — Taşınabilir Base64</h3>
-        <p style="color:var(--muted);margin-bottom:16px">Tüm bileşenler tek Base64 string'e paketlenir:</p>
-        <div class="schema-flow" style="flex-direction:column;align-items:flex-start;gap:8px">
-          <div style="display:flex;align-items:center;gap:12px">
-            <div class="schema-box" style="min-width:80px"><div class="label">16 byte</div><div class="val">salt</div></div>
-            <span style="color:var(--muted)">+</span>
-            <div class="schema-box" style="min-width:80px"><div class="label">12 byte</div><div class="val">nonce</div></div>
-            <span style="color:var(--muted)">+</span>
-            <div class="schema-box" style="min-width:120px"><div class="label">N+16 byte</div><div class="val">ciphertext+tag</div></div>
-            <span style="color:var(--acc2)">→</span>
-            <div class="schema-box"><div class="label">Base64</div><div class="val">string</div></div>
-          </div>
-        </div>
-        <pre style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;margin-top:14px;font-size:.83rem;color:var(--ok)">// Paketleme
-const combined = new Uint8Array(salt.length + nonce.length + cipher.byteLength);
-combined.set(salt, 0);
-combined.set(nonce, salt.length);
-combined.set(new Uint8Array(cipher), salt.length + nonce.length);
-return btoa(String.fromCharCode(...combined));
-
-// Açma
-const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-const salt = bytes.slice(0, 16);
-const nonce = bytes.slice(16, 28);
-const cipher = bytes.slice(28);</pre>
-      </div>
-    </div>
-  </div>
+<section class="sg-section" id="ozellikler">
+<h2 class="sg-alt-baslik">Özellikler</h2>
+<div class="sg-kart-grid">
+<div class="sg-kart"><div class="sg-kart-ic">🔐</div><h3>AES-256-GCM</h3><p>NIST onaylı, askeri düzey simetrik şifreleme</p></div>
+<div class="sg-kart"><div class="sg-kart-ic">🔑</div><h3>RSA-4096</h3><p>2^4096 olası anahtar kombinasyonu, kırılmaz</p></div>
+<div class="sg-kart"><div class="sg-kart-ic">🧂</div><h3>PBKDF2-SHA256</h3><p>Parola tabanlı anahtar türetme, 100K iterasyon</p></div>
+<div class="sg-kart"><div class="sg-kart-ic">✍</div><h3>RSA-PSS-SHA512</h3><p>512 byte dijital imza, zamanlama güvenli</p></div>
+<div class="sg-kart"><div class="sg-kart-ic">🔧</div><h3>Genişletilebilir</h3><p>register_algorithm() ile özel algoritma ekle</p></div>
+<div class="sg-kart"><div class="sg-kart-ic">🌐</div><h3>Web Crypto API</h3><p>Tarayıcıda gerçek şifreleme, sunucu gerektirmez</p></div>
+</div>
 </section>
-
-<!-- PYTHON API -->
-<section id="python" style="background:var(--bg2)">
-  <div class="container">
-    <h2>🐍 <span class="accent">Python API</span></h2>
-    <div class="lang-content active" data-lang-id="tr"><p class="sub">SylSir Python modülü — SYL ekosisteminde kullanım.</p></div>
-    <div class="lang-content" data-lang-id="en"><p class="sub">SylSir Python module — usage within the SYL ecosystem.</p></div>
-    <div class="lang-content" data-lang-id="de"><p class="sub">SylSir Python-Modul — Verwendung im SYL-Ökosystem.</p></div>
-    <div class="lang-content" data-lang-id="fr"><p class="sub">Module Python SylSir — utilisation dans l'écosystème SYL.</p></div>
-    <div class="lang-content" data-lang-id="ar" dir="rtl"><p class="sub">وحدة Python لـ SylSir — الاستخدام ضمن منظومة SYL.</p></div>
-    <div class="lang-content" data-lang-id="ja"><p class="sub">SylSir Pythonモジュール — SYLエコシステムでの使用。</p></div>
-    <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;overflow:hidden">
-      <div style="display:flex;justify-content:space-between;padding:10px 16px;background:var(--bg3);border-bottom:1px solid var(--border)">
-        <span style="color:var(--muted);font-size:.82rem">sylsir_ornek.py</span>
-        <button onclick="copyCode()" style="background:none;border:1px solid var(--border);color:var(--muted);border-radius:7px;padding:4px 11px;cursor:pointer;font-size:.78rem" id="copyCodeBtn">⧉ Kopyala</button>
-      </div>
-      <pre id="pyCode" style="padding:20px;font-size:.88rem;line-height:1.75;overflow-x:auto;color:var(--fg)"><span style="color:#6b9e9a"># SylSir — AES-256-GCM şifreleme</span>
-<span style="color:#6b9e9a"># Kurulum: pip install cryptography</span>
-
-<span style="color:#14b8a6">from</span> <span style="color:#06b6d4">syl.sylsir</span> <span style="color:#14b8a6">import</span> SylsirMotoru, SylsirError
-<span style="color:#14b8a6">import</span> os
-
-<span style="color:#6b9e9a"># 32 byte (256-bit) rastgele anahtar</span>
-anahtar = os.urandom(32)
-sir = SylsirMotoru(anahtar)
-
-<span style="color:#6b9e9a"># Şifrele</span>
-gizli_veri = <span style="color:#22c55e">"Mustafa SOYLU'nun gizli mesajı"</span>.encode()
-sifreli = sir.encrypt(gizli_veri)
-<span style="color:#14b8a6">print</span>(<span style="color:#22c55e">f"Şifreli ({len(sifreli)} byte): {sifreli[:20].hex()}..."</span>)
-
-<span style="color:#6b9e9a"># Çöz</span>
-acik = sir.decrypt(sifreli)
-<span style="color:#14b8a6">print</span>(<span style="color:#22c55e">f"Açık metin: {acik.decode()}"</span>)
-
-<span style="color:#6b9e9a"># Yanlış anahtar → SylsirError</span>
-yanlis_sir = SylsirMotoru(os.urandom(32))
-<span style="color:#14b8a6">try</span>:
-    yanlis_sir.decrypt(sifreli)
-<span style="color:#14b8a6">except</span> SylsirError <span style="color:#14b8a6">as</span> e:
-    <span style="color:#14b8a6">print</span>(<span style="color:#22c55e">f"Beklenen hata: {e}"</span>)
-
-<span style="color:#6b9e9a"># Tahrip → SylsirError</span>
-tahrip = bytearray(sifreli)
-tahrip[-1] ^= 0xFF  <span style="color:#6b9e9a"># son byte'ı değiştir</span>
-<span style="color:#14b8a6">try</span>:
-    sir.decrypt(bytes(tahrip))
-<span style="color:#14b8a6">except</span> SylsirError <span style="color:#14b8a6">as</span> e:
-    <span style="color:#14b8a6">print</span>(<span style="color:#22c55e">f"Tahrip tespit edildi: {e}"</span>)</pre>
-    </div>
-  </div>
-</section>
-
-<!-- ÖZELLİKLER -->
-<section id="ozellikler">
-  <div class="container">
-    <h2><span class="accent">Özellikler</span> / Features</h2>
-    <div class="feat-grid">
-      <div class="feat"><div class="ic">🔐</div><h3>AES-256-GCM</h3><p>NIST onaylı, askeri düzey simetrik şifreleme. 2^256 olası anahtar kombinasyonu.</p></div>
-      <div class="feat"><div class="ic">🎲</div><h3>PBKDF2 Key Derivation</h3><p>SHA-256 ile 100.000 iterasyon. Zayıf parola bile güçlü anahtara dönüşür. Rainbow table saldırılarını engeller.</p></div>
-      <div class="feat"><div class="ic">✅</div><h3>AEAD — Kimlik Doğrulamalı</h3><p>16 byte GCM authentication tag. 1 bit değişiklik bile tespit edilir. Şifreli veri tahrip edilemez.</p></div>
-      <div class="feat"><div class="ic">🎯</div><h3>Benzersiz Nonce</h3><p>Her şifrelemede 12 byte rastgele nonce. Aynı veri iki kez aynı şekilde şifrelenmez.</p></div>
-      <div class="feat"><div class="ic">📏</div><h3>Hatalı Anahtar Boyutu</h3><p>32 byte dışında anahtar → SylsirError. Güvensiz anahtar boyutuna izin verilmez.</p></div>
-      <div class="feat"><div class="ic">🔓</div><h3>Açık Kaynak</h3><p>MIT lisansı. Kaynak kodu tamamen denetlenebilir. SYL ekosistemi, katkıya açık.</p></div>
-    </div>
-    <div class="stats">
-      <div class="stat"><div class="num">256</div><div class="lbl">bit anahtar</div></div>
-      <div class="stat"><div class="num">12</div><div class="lbl">byte nonce</div></div>
-      <div class="stat"><div class="num">16</div><div class="lbl">byte auth tag</div></div>
-      <div class="stat"><div class="num">100K</div><div class="lbl">PBKDF2 iterasyon</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- PAYLAŞIM -->
-<section id="paylas" style="background:var(--bg2)">
-  <div class="container">
-    <h2><span class="accent">Paylaş</span> / Share</h2>
-    <p class="sub">SylSir'i paylaşın — açık kaynak kriptografi herkes için.</p>
-    <div class="share-grid" id="sharegrid"></div>
-  </div>
-</section>
-
-<!-- PWA -->
-<section id="install">
-  <div class="container">
-    <div style="background:linear-gradient(135deg,rgba(20,184,166,.09),rgba(6,182,212,.06));border:1px solid rgba(20,184,166,.3);border-radius:16px;padding:36px;text-align:center">
-      <h3 style="font-size:1.4rem;margin-bottom:10px">📱 Cihazına Yükle / Install</h3>
-      <p style="color:var(--muted);max-width:580px;margin:0 auto 20px">İnternetsiz çalışır · Reklam yok · Veri toplanmaz · Şifreleme yerel</p>
-      <button class="btn btn-primary" id="installBtn2" style="display:none">📱 Ana Sayfana Ekle</button>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px;text-align:left">
-        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:16px"><h4 style="margin-bottom:8px">🤖 Android</h4><ol style="padding-left:18px;color:var(--muted);font-size:.88rem"><li>Chrome ile açın</li><li>⋮ → Ana ekrana ekle</li><li>Ekle'ye basın</li></ol></div>
-        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:16px"><h4 style="margin-bottom:8px">🍎 iPhone/iPad</h4><ol style="padding-left:18px;color:var(--muted);font-size:.88rem"><li>Safari ile açın</li><li>Paylaş ↑ → Ana Ekrana</li><li>Ekle'ye basın</li></ol></div>
-        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:16px"><h4 style="margin-bottom:8px">💻 Windows/Mac</h4><ol style="padding-left:18px;color:var(--muted);font-size:.88rem"><li>Chrome/Edge ile açın</li><li>⊕ simgesine tıklayın</li><li>Yükle'ye basın</li></ol></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <div class="foot-grid">
-      <div class="foot-col">
-        <h4>SylSir</h4>
-        <p style="color:var(--muted);font-size:.88rem;line-height:1.8;margin-bottom:14px">Mustafa SOYLU tarafından insanlık adına ücretsiz geliştirilmiştir. Reklam yok, maddi çıkar yok, veri toplanmaz. MIT lisansı.</p>
-        <div style="display:flex;gap:9px;flex-wrap:wrap">
-          <a class="badge gh" href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">⌨ GitHub</a>
-          <a class="badge li" href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">in LinkedIn</a>
-          <a class="badge x" href="https://x.com/mustafasoylu" target="_blank" rel="noopener">𝕏 X</a>
-        </div>
-      </div>
-      <div class="foot-col">
-        <h4>Ekosistem</h4>
-        <a href="https://mustafa-soylu-full-stack-developer.github.io/syl/" target="_blank" rel="noopener">SYL — Ana Dil</a>
-        <a href="https://mustafa-soylu-full-stack-developer.github.io/syldamga/" target="_blank" rel="noopener">SylDamga — QR & İmza</a>
-        <a href="https://mustafa-soylu-full-stack-developer.github.io/sylambar/" target="_blank" rel="noopener">SylAmbar — Veritabanı</a>
-      </div>
-      <div class="foot-col">
-        <h4>Kaynak</h4>
-        <a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">GitHub Deposu</a>
-        <a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir/issues" target="_blank" rel="noopener">Issue Tracker</a>
-        <a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir/issues/new?template=suggestion.md" target="_blank" rel="noopener">💡 Öneri Gönder</a>
-      </div>
-    </div>
-    <div class="devline">
+<div class="sg-share-grid"><a href="https://wa.me/?text=SylSir — Şifreleme Motoru%20https://mustafa-soylu-full-stack-developer.github.io/sylsir/" class="sg-share-item" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm4.5 13.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.1.2-.5.8-.7.9-.1.2-.3.2-.5.1-1.5-.7-2.7-1.9-3.3-3.3-.1-.2 0-.4.1-.5.2-.2.4-.5.6-.8.1-.2.1-.3 0-.5-.1-.1-.7-1.3-.8-1.6-.2-.5-.5-.4-.7-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1.2 1.7-1 2.8.3 1.7 1.5 3.3 2.8 4.4 1.4 1.2 3 1.9 4.7 1.8 1.1 0 2.1-.6 2.6-1.5.2-.4.2-.9.1-1.3 0-.1-.1-.2-.3-.3z"/></svg></a><a href="https://t.me/share/url?url=https://mustafa-soylu-full-stack-developer.github.io/sylsir/" class="sg-share-item" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.9 4.6c.3-1.1-.9-2-1.9-1.6L2.7 9.7c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.4c.4 1.1 1.9 1.4 2.6.5l2.4-2.8 4.5 3.3c1 .7 2.4.2 2.7-1L21.9 4.6z"/></svg></a><a href="https://twitter.com/intent/tweet?text=SylSir — Şifreleme Motoru&url=https://mustafa-soylu-full-stack-developer.github.io/sylsir/" class="sg-share-item" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.1 8.1L23 22h-6.8l-5.3-6.9L4.7 22H1.6l7.6-8.7L1 2h7l4.8 6.3L18.9 2zm-1.2 18h1.7L7.4 3.8H5.6L17.7 20z"/></svg></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https://mustafa-soylu-full-stack-developer.github.io/sylsir/" class="sg-share-item" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg></a><a href="mailto:?subject=SylSir — Şifreleme Motoru&body=https://mustafa-soylu-full-stack-developer.github.io/sylsir/" class="sg-share-item" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a><a href="https://www.reddit.com/submit?url=https://mustafa-soylu-full-stack-developer.github.io/sylsir/" class="sg-share-item" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 11.8c0-1.2-1.3-2.2-3.1-2.4-.6-1.9-3.3-3.3-6.9-3.3-3.9 0-6.8 1.6-7.1 3.7C3 10.2 2 11.2 2 12.5c0 1 .7 1.9 1.9 2.5z"/></svg></a></div>
+</div>
+</main>
+<footer class="sg-footer">
+  <div class="sg-container">
+    <div class="sg-footer-row">
       <span>Geliştirici: <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">Mustafa SOYLU</a></span>
-      <span>·</span><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">⭐ Star on GitHub</a>
-      <span>·</span><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir/issues/new?template=suggestion.md" target="_blank" rel="noopener">💬 Suggest</a>
+      <span>·</span>
+      <a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">⭐ Star on GitHub</a>
+      <span>·</span>
+      <a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir/issues/new?template=suggestion.md" target="_blank" rel="noopener">💬 Öneri Gönder</a>
+    </div>
+    <div class="sg-footer-note">
+      İnsanlık adına ücretsiz · Reklam yok · Veri toplanmaz · MIT Lisansı
     </div>
   </div>
 </footer>
-
 <script>
-/* ===== DİL ===== */
-var LANG={tr:{flag:'🇹🇷',name:'Türkçe'},en:{flag:'🇬🇧',name:'English'},de:{flag:'🇩🇪',name:'Deutsch'},fr:{flag:'🇫🇷',name:'Français'},ar:{flag:'🇸🇦',name:'العربية'},ja:{flag:'🇯🇵',name:'日本語'}};
-function applyLang(code){
-  var d=LANG[code]||LANG.tr;
-  document.documentElement.lang=code;
-  document.documentElement.dir=(code==='ar')?'rtl':'ltr';
-  document.querySelectorAll('.lang-content').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-lang-id')===code);});
-  document.getElementById('curflag').textContent=d.flag;
-  document.getElementById('cur').textContent=d.name;
-  document.querySelectorAll('#langmenu button').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-lang-set')===code);});
-  localStorage.setItem('sylsirlang',code);
+var DILLER={tr:{flag:'🇹🇷',ad:'Türkçe'},en:{flag:'🇬🇧',ad:'English'},
+  de:{flag:'🇩🇪',ad:'Deutsch'},fr:{flag:'🇫🇷',ad:'Français'},
+  ar:{flag:'🇸🇦',ad:'العربية'},ja:{flag:'🇯🇵',ad:'日本語'}};
+function dilUygula(k){
+  var d=DILLER[k]||DILLER['en'];
+  document.documentElement.lang=k;
+  document.documentElement.dir=(k==='ar')?'rtl':'ltr';
+  document.querySelectorAll('.lang-icerik').forEach(function(el){
+    el.classList.toggle('aktif',el.getAttribute('data-dil')===k);
+  });
+  var f=document.getElementById('curflag');
+  var c=document.getElementById('cur');
+  if(f) f.textContent=d.flag;
+  if(c) c.textContent=d.ad;
+  document.querySelectorAll('#langmenu button').forEach(function(b){
+    b.classList.toggle('secili',b.getAttribute('data-lang-set')===k);
+  });
+  localStorage.setItem('syl_dil',k);
 }
-document.getElementById('langbtn').addEventListener('click',function(e){e.stopPropagation();document.getElementById('langmenu').classList.toggle('open');});
-document.addEventListener('click',function(){document.getElementById('langmenu').classList.remove('open');});
-document.querySelectorAll('#langmenu button').forEach(function(b){b.addEventListener('click',function(){applyLang(b.getAttribute('data-lang-set'));document.getElementById('langmenu').classList.remove('open');});});
-(function(){var s=localStorage.getItem('sylsirlang');if(s&&LANG[s]){applyLang(s);return;}var bl=(navigator.language||'').slice(0,2);applyLang(LANG[bl]?bl:'en');})();
-
-/* ===== TABS ===== */
-document.querySelectorAll('.tab').forEach(function(t){
-  t.addEventListener('click',function(){
-    var grp=t.closest('section')||document;
-    grp.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
-    grp.querySelectorAll('.tabpanel').forEach(function(p){p.classList.remove('on');});
-    t.classList.add('on');
-    var tp=document.getElementById(t.getAttribute('data-tab'));
-    if(tp) tp.classList.add('on');
+var lb=document.getElementById('langbtn');
+var lm=document.getElementById('langmenu');
+if(lb) lb.addEventListener('click',function(e){e.stopPropagation();if(lm)lm.classList.toggle('acik');});
+document.addEventListener('click',function(){if(lm)lm.classList.remove('acik');});
+document.querySelectorAll('#langmenu button').forEach(function(b){
+  b.addEventListener('click',function(){
+    dilUygula(b.getAttribute('data-lang-set'));
+    if(lm)lm.classList.remove('acik');
   });
 });
-
-/* ===== PAROLA GÜCÜ ===== */
-document.getElementById('encPass').addEventListener('input',function(){
-  var v=this.value, score=0;
-  if(v.length>=8) score+=20;
-  if(v.length>=12) score+=15;
-  if(v.length>=16) score+=15;
-  if(/[A-Z]/.test(v)) score+=15;
-  if(/[0-9]/.test(v)) score+=15;
-  if(/[^A-Za-z0-9]/.test(v)) score+=20;
-  var fill=document.getElementById('strengthFill');
-  var label=document.getElementById('strengthLabel');
-  fill.style.width=score+'%';
-  if(score<30){fill.style.background='var(--err)';label.textContent='Zayıf — kısa veya basit';}
-  else if(score<60){fill.style.background='var(--warn)';label.textContent='Orta — daha uzun yapın';}
-  else if(score<80){fill.style.background='var(--acc)';label.textContent='İyi';}
-  else{fill.style.background='var(--ok)';label.textContent='Güçlü ✓';}
-});
-document.getElementById('encPass').dispatchEvent(new Event('input'));
-
-/* ===== WEB CRYPTO YARDIMCI ===== */
-var enc=new TextEncoder(), dec2=new TextDecoder();
-
-async function deriveKey(password, salt, iterations){
-  var km=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
-  return crypto.subtle.deriveKey(
-    {name:'PBKDF2',salt:salt,iterations:parseInt(iterations)||100000,hash:'SHA-256'},
-    km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']
-  );
-}
-
-function toBase64(buf){
-  return btoa(String.fromCharCode(...new Uint8Array(buf)));
-}
-function fromBase64(b64){
-  return Uint8Array.from(atob(b64),function(c){return c.charCodeAt(0);});
-}
-
-/* ===== ŞİFRELEME ===== */
-async function doEncrypt(){
-  var plain=document.getElementById('encPlain').value;
-  var pass=document.getElementById('encPass').value;
-  var iter=document.getElementById('encIter').value;
-  var out=document.getElementById('encOut');
-  var status=document.getElementById('encStatus');
-  if(!plain||!pass){out.textContent='Metin ve şifre gerekli.';out.className='output-area err';return;}
-  status.textContent='Şifreleniyor...';status.style.color='var(--warn)';
-  try{
-    var salt=crypto.getRandomValues(new Uint8Array(16));
-    var nonce=crypto.getRandomValues(new Uint8Array(12));
-    var key=await deriveKey(pass,salt,iter);
-    var cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv:nonce},key,enc.encode(plain));
-    var combined=new Uint8Array(salt.length+nonce.length+cipher.byteLength);
-    combined.set(salt,0);
-    combined.set(nonce,salt.length);
-    combined.set(new Uint8Array(cipher),salt.length+nonce.length);
-    var b64=toBase64(combined.buffer);
-    out.textContent='✓ Şifreleme başarılı\n\nBase64 çıktı (kopyalayın):\n'+b64+'\n\nDetay:\n  Salt    : '+toBase64(salt.buffer)+'\n  Nonce   : '+toBase64(nonce.buffer)+'\n  Boyut   : '+combined.length+' byte\n  Metafor : '+plain.length+' → '+combined.length+' byte';
-    out.className='output-area';
-    status.textContent='✓ Başarılı';status.style.color='var(--ok)';
-  }catch(e){out.textContent='HATA: '+e.message;out.className='output-area err';status.textContent='Hata';status.style.color='var(--err)';}
-}
-
-function copyEnc(){
-  var t=document.getElementById('encOut').textContent;
-  var lines=t.split('\n');
-  var b64='';
-  for(var i=0;i<lines.length;i++){if(lines[i].length>60&&!lines[i].startsWith(' ')&&!lines[i].startsWith('✓')&&!lines[i].startsWith('D')){b64=lines[i];break;}}
-  if(b64) navigator.clipboard.writeText(b64).catch(function(){});
-}
-
-function clearEnc(){document.getElementById('encPlain').value='';document.getElementById('encOut').textContent='Şifreleme sonucu burada görünecek...';document.getElementById('encOut').className='output-area';}
-
-function copyToDecrypt(){
-  var t=document.getElementById('encOut').textContent;
-  var lines=t.split('\n');
-  var b64='';
-  for(var i=0;i<lines.length;i++){if(lines[i].length>60&&!lines[i].startsWith(' ')&&!lines[i].startsWith('✓')&&!lines[i].startsWith('D')){b64=lines[i];break;}}
-  if(b64){
-    document.getElementById('decCipher').value=b64;
-    document.getElementById('decPass').value=document.getElementById('encPass').value;
-    document.querySelectorAll('.tab').forEach(function(t2){t2.classList.remove('on');});
-    document.querySelectorAll('.tabpanel').forEach(function(p){p.classList.remove('on');});
-    var decTab=document.querySelector('[data-tab="dec-tab"]');
-    if(decTab){decTab.classList.add('on');document.getElementById('dec-tab').classList.add('on');}
-  }
-}
-
-/* ===== ÇÖZME ===== */
-async function doDecrypt(){
-  var b64=document.getElementById('decCipher').value.trim();
-  var pass=document.getElementById('decPass').value;
-  var out=document.getElementById('decOut');
-  var status=document.getElementById('decStatus');
-  if(!b64||!pass){out.textContent='Şifreli veri ve şifre gerekli.';out.className='output-area err';return;}
-  status.textContent='Çözülüyor...';status.style.color='var(--warn)';
-  try{
-    var bytes=fromBase64(b64);
-    if(bytes.length<29){throw new Error('Geçersiz şifreli veri — çok kısa');}
-    var salt=bytes.slice(0,16);
-    var nonce=bytes.slice(16,28);
-    var cipher=bytes.slice(28);
-    var key=await deriveKey(pass,salt,100000);
-    var plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:nonce},key,cipher);
-    var text=dec2.decode(plain);
-    out.textContent='✓ Çözme başarılı\n\nAçık metin:\n'+text;
-    out.className='output-area';
-    status.textContent='✓ Başarılı';status.style.color='var(--ok)';
-  }catch(e){
-    out.textContent='✗ Çözme başarısız\n\nOlası nedenler:\n  • Yanlış şifre\n  • Veri tahrip edilmiş\n  • Geçersiz format\n\nTeknik hata: '+e.message;
-    out.className='output-area err';
-    status.textContent='✗ Başarısız';status.style.color='var(--err)';
-  }
-}
-
-function clearDec(){document.getElementById('decCipher').value='';document.getElementById('decOut').textContent='Çözme sonucu burada görünecek...';document.getElementById('decOut').className='output-area';}
-
-/* ===== ANAHTAR ÜRETİMİ ===== */
-function genKey(bytes){
-  var k=crypto.getRandomValues(new Uint8Array(bytes));
-  var hex=Array.from(k).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
-  document.getElementById('keyOut').textContent='🔑 AES-'+(bytes*8)+'-bit Anahtar\n\nHex : '+hex+'\nBase64: '+toBase64(k.buffer)+'\nByte : ['+Array.from(k).join(', ')+']\n\n⚠ Bu anahtarı güvenli saklayın. Kaybolursa veri çözülemez.';
-  document.getElementById('keyOut').className='output-area';
-}
-function genNonce(){
-  var n=crypto.getRandomValues(new Uint8Array(12));
-  document.getElementById('keyOut').textContent='🎲 12-byte Nonce\n\nHex   : '+Array.from(n).map(function(b){return b.toString(16).padStart(2,'0');}).join('')+'\nBase64: '+toBase64(n.buffer)+'\n\nNonce her şifrelemede benzersiz üretilmelidir.\nAynı anahtar + nonce kombinasyonu asla tekrar kullanılmamalıdır.';
-  document.getElementById('keyOut').className='output-area';
-}
-function genSalt(){
-  var s=crypto.getRandomValues(new Uint8Array(16));
-  document.getElementById('keyOut').textContent='🧂 16-byte PBKDF2 Salt\n\nHex   : '+Array.from(s).map(function(b){return b.toString(16).padStart(2,'0');}).join('')+'\nBase64: '+toBase64(s.buffer)+'\n\nSalt şifreli verinin başına eklenerek saklanabilir.\nParola ile birleştirilerek brute-force saldırılarını zorlaştırır.';
-  document.getElementById('keyOut').className='output-area';
-}
-
-/* ===== VİZÜALİZASYON ===== */
-async function animateViz(){
-  var plain=document.getElementById('vizPlain');
-  var key=document.getElementById('vizKey');
-  var nonce=document.getElementById('vizNonce');
-  var cipher=document.getElementById('vizCipher');
-  key.textContent='PBKDF2 hesaplanıyor...';
-  nonce.textContent='Nonce üretiliyor...';
-  cipher.textContent='Şifreleniyor...';
-  await new Promise(function(r){setTimeout(r,400);});
-  var salt=crypto.getRandomValues(new Uint8Array(4));
-  key.textContent=toBase64(salt.buffer)+'... (256-bit)';
-  await new Promise(function(r){setTimeout(r,300);});
-  var nc=crypto.getRandomValues(new Uint8Array(12));
-  nonce.textContent=Array.from(nc.slice(0,4)).map(function(b){return b.toString(16).padStart(2,'0');}).join('')+'... (12B)';
-  await new Promise(function(r){setTimeout(r,300);});
-  var fake=crypto.getRandomValues(new Uint8Array(28));
-  cipher.textContent=toBase64(fake.buffer).slice(0,24)+'... ('+plain.textContent.length+16+' byte)';
-}
-animateViz();
-
-/* ===== KOD KOPYALA ===== */
-function copyCode(){
-  var pre=document.getElementById('pyCode');
-  navigator.clipboard.writeText(pre.innerText).then(function(){
-    var b=document.getElementById('copyCodeBtn');
-    b.textContent='✓ Kopyalandı';
-    setTimeout(function(){b.textContent='⧉ Kopyala';},1500);
-  }).catch(function(){});
-}
-
-/* ===== PAYLAŞIM ===== */
 (function(){
-var U=encodeURIComponent('https://mustafa-soylu-full-stack-developer.github.io/sylsir/');
-var T=encodeURIComponent('SylSir — AES-256-GCM Şifreleme Motoru');
-var P={
-  wa:{n:'WhatsApp',u:'https://wa.me/?text='+T+'%20'+U},
-  tg:{n:'Telegram',u:'https://t.me/share/url?url='+U+'&text='+T},
-  x:{n:'X',u:'https://twitter.com/intent/tweet?text='+T+'&url='+U},
-  fb:{n:'Facebook',u:'https://www.facebook.com/sharer/sharer.php?u='+U},
-  li:{n:'LinkedIn',u:'https://www.linkedin.com/sharing/share-offsite/?url='+U},
-  rd:{n:'Reddit',u:'https://www.reddit.com/submit?url='+U+'&title='+T},
-  em:{n:'Email',u:'mailto:?subject='+T+'&body='+U},
-  sm:{n:'SMS',u:'sms:?body='+T+'%20'+U},
-  ms:{n:'Mastodon',u:'https://mastodon.social/share?text='+T+'%20'+U},
-  bs:{n:'Bluesky',u:'https://bsky.app/intent/compose?text='+T+'%20'+U},
-  dc:{n:'Discord',u:'https://discord.com/'},
-  tb:{n:'Tumblr',u:'https://www.tumblr.com/share/link?url='+U}
-};
-var SVGS={
-  wa:'M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm4.5 13.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.5.8-.7.9-.1.2-.3.2-.5.1-1.5-.7-2.7-1.9-3.3-3.3-.1-.2 0-.4.1-.5.2-.2.4-.5.6-.8.1-.2.1-.3 0-.5-.1-.1-.7-1.3-.8-1.6-.2-.5-.5-.4-.7-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1.2 1.7-1 2.8.3 1.7 1.5 3.3 2.8 4.4 1.4 1.2 3 1.9 4.7 1.8 1.1 0 2.1-.6 2.6-1.5.2-.4.2-.9.1-1.3 0-.1-.1-.2-.3-.3z',
-  tg:'M21.9 4.6c.3-1.1-.9-2-1.9-1.6L2.7 9.7c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.4c.4 1.1 1.9 1.4 2.6.5l2.4-2.8 4.5 3.3c1 .7 2.4.2 2.7-1L21.9 4.6z',
-  x:'M18.9 2H22l-7.1 8.1L23 22h-6.8l-5.3-6.9L4.7 22H1.6l7.6-8.7L1 2h7l4.8 6.3L18.9 2zm-1.2 18h1.7L7.4 3.8H5.6L17.7 20z',
-  fb:'M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z',
-  li:'M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z',
-  rd:'M22 11.8c0-1.2-1.3-2.2-3.1-2.4-.6-1.9-3.3-3.3-6.9-3.3-3.9 0-6.8 1.6-7.1 3.7C3 10.2 2 11.2 2 12.5c0 1 .7 1.9 1.9 2.5.5 2 .4 4.3.1 5.6-.1.4.2.9.7.9.4 0 .7-.2.8-.6z',
-  em:'M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z',
-  sm:'M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z',
-  ms:'M20.9 5.5c-.6.3-1.2.5-1.9.5a3.3 3.3 0 0 0 1.4-1.8c-.6.4-1.3.7-2 .8a3.3 3.3 0 0 0-5.6 3A9.3 9.3 0 0 1 3.9 4.6a3.3 3.3 0 0 0 1 4.4c-.5 0-1.1-.2-1.5-.4a3.3 3.3 0 0 0 2.6 3.2c-.5.1-1 .1-1.5 0a3.3 3.3 0 0 0 3 2.3A9.3 9.3 0 0 1 2 15.6a13.1 13.1 0 0 0 7.1 2.1c8.5 0 13.2-7.1 12.9-13.4.6-.4 1.2-1 1.6-1.7-.6.3-1.2.5-1.8.6.6-.5 1.1-1.2 1.2-2z',
-  bs:'M17.3 3.3c.5 1.3.3 2.7-.4 3.8 1.1 1 1.8 2.5 1.8 4 0 3.6-2.6 6.1-6.3 6.1h-1.8v3.3H8.2l-.9-3.4c-1.5-.5-2.8-1.5-3.6-2.7l2.2-2.2c.8 1 1.9 1.6 3.1 1.6h4.1c1.4 0 2.3-.9 2.3-2.1 0-1.1-.8-1.9-2.2-1.9h-2.5v-.6l2.1-2.1h1.4c.6 0 1.2-.1 1.7-.3-.2-.3-.3-.7-.3-1.1 0-1 .8-1.8 1.8-1.8.7 0 1.3.4 1.6.9.5-.5.8-1.2.8-2 0-1.3-1.1-2.4-2.4-2.4-.6 0-1.2.2-1.6.6z',
-  dc:'M20.3 4.4A19.8 19.8 0 0 0 15.9 3l-.3.6a14.7 14.7 0 0 1 4 1.8c-2.4-1.2-5.2-1.8-8-1.8s-5.6.6-8 1.8c1.2-.8 2.6-1.4 4-1.8L7.3 3a19.8 19.8 0 0 0-4.4 1.4C.6 8.7-.2 13.3.3 17.8a20 20 0 0 0 6 3l.7-1.2c-1.2-.4-2.3-1-3.4-1.7l.8-.6c3.5 1.7 7.6 1.7 11 0l.8.6c-1 .7-2.2 1.3-3.4 1.7l.7 1.2c2.2-.6 4.3-1.6 6-3 .6-5.2-.4-9.7-3.2-13.4z',
-  tb:'M14.6 2.5h-3.2v12.9c-1.6-.3-2.9-1.8-2.9-3.5 0-.9.3-1.7.9-2.3l-2.3-2.3a7 7 0 0 0-2 4.6c0 3.6 2.8 6.6 6.3 6.9v2.7h-3v2.5h8.6v-2.5h-3v-2.7c3.5-.4 6.2-3.3 6.2-6.9a7 7 0 0 0-1.9-4.6l-2.3 2.3c.5.6.9 1.4.9 2.3 0 1.8-1.3 3.2-3 3.5V2.5z'
-};
-var grid=document.getElementById('sharegrid');
-for(var k in P){
-  var a=document.createElement('a');a.href=P[k].u;a.target='_blank';a.rel='noopener';a.className='share-item';a.title=P[k].n;
-  var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');
-  var path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',SVGS[k]);svg.appendChild(path);a.appendChild(svg);grid.appendChild(a);
-}
+  var k=localStorage.getItem('syl_dil');
+  if(!k){var bl=(navigator.language||'').slice(0,2);k=DILLER[bl]?bl:'tr';}
+  dilUygula(k);
 })();
-
-/* ===== PWA ===== */
-var deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').classList.add('show');document.getElementById('installBtn2').style.display='inline-flex';});
-function doInstall(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;}}
-document.getElementById('installBtn').addEventListener('click',doInstall);
-document.getElementById('installBtn2').addEventListener('click',doInstall);
-if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
 </script>
 </body>
 </html>
