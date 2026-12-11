@@ -1,0 +1,36 @@
+SITE_ADI SylSir — Bu Ne İşe Yarar?
+TEMA sir
+ICON 🛡
+DILLER tr, en
+
+BASLIK SylSir Şifreleme — Basitçe Anlatım
+
+BOLUM Şifreleme nedir, neden gerekli?
+
+LANG_BASLA tr
+METIN Bir mesajı, dosyayı veya veriyi yabancıların okuyamaması için kilitleme işlemidir. SylSir bunu iki katmanlı yapıyor: hem hızlı (AES-256-GCM) hem güvenli anahtar değişimi (RSA-4096).
+LANG_BITIS
+
+LANG_BASLA en
+METIN Encryption locks a message, file or data so strangers cannot read it. SylSir does this in two layers: fast (AES-256-GCM) and secure key exchange (RSA-4096).
+LANG_BITIS
+
+KART_GRID_BASI
+KART API İletişimi | İki uygulama arasında veri güvenli gider — aradaki kimse okuyamaz | 🔑
+KART Dosya Şifreleme | Bilgisayarınızdaki hassas dosyaları şifreleyin — yanlış elle geçse açamaz | 📁
+KART Dijital İmza | "Bu belge gerçekten benden" kanıtı — değiştirilmiş mi anında belli olur | ✍
+KART Statik Sitede Güvenli Veri | LocalStorage'daki veriler RSA+AES ile şifreli — başkası okuyamaz | 🌐
+KART_GRID_SONU
+
+BOLUM RSA-4096 + AES-256 neden birlikte?
+
+LANG_BASLA tr
+METIN RSA güvenli ama yavaş — büyük veriyi şifreleyemez. AES hızlı ama anahtar paylaşımı zor. SylSir ikisini birleştiriyor: AES ile veriyi şifrele, RSA ile AES anahtarını paylaş. Hem hızlı hem kırılmaz.
+LANG_BITIS
+
+LANG_BASLA en
+METIN RSA is secure but slow — cannot encrypt large data. AES is fast but key sharing is hard. SylSir combines both: encrypt data with AES, share the AES key with RSA. Both fast and unbreakable.
+LANG_BITIS
+
+DUGME 🔐 Şifreleme Demosunu Dene | /sylsir/#demo | primary
+FOOTER
