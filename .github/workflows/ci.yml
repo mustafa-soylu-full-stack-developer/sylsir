@@ -1,0 +1,67 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: "Python ${{ matrix.python-version }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "${{ matrix.python-version }}"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install cryptography
+          pip install -r requirements.txt || true
+
+      - name: Compile check
+        run: python -m compileall -q src/ tests/ 2>/dev/null || true
+
+      - name: Run SylSir v2 tests
+        run: python -m unittest tests/test_sylsir_v2.py -v
+
+      - name: Run original SylSir tests
+        run: |
+          pip install -r requirements.txt
+          python paketle_cms.py 2>/dev/null || true
+          python -m unittest discover -s tests -v
+
+  security-audit:
+    name: "Dependency audit"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install pip-audit
+        run: python -m pip install pip-audit
+      - name: Run audit
+        run: |
+          pip-audit -r requirements.txt --format=json --output=audit-report.json || true
+          cat audit-report.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-audit-${{ github.run_id }}
+          path: audit-report.json
+          if-no-files-found: ignore
