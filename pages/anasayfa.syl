@@ -1,0 +1,80 @@
+SITE_ADI SylSir — Şifreleme Motoru
+TEMA sir
+ICON 🛡
+DILLER tr, en, de, fr, ar, ja
+REPO_URL https://github.com/mustafa-soylu-full-stack-developer/sylsir
+
+NAV_ITEM Demo | #demo
+NAV_ITEM RSA+AES | #hibrit
+NAV_ITEM Python API | #python
+NAV_ITEM Özellikler | #ozellikler
+
+BOLUM_BASI hero
+BASLIK AES-256-GCM + RSA-4096 Şifreleme
+
+LANG_BASLA tr
+METIN Endüstri standardı hibrit şifreleme. RSA-4096 ile anahtar değişimi, AES-256-GCM ile veri şifreleme. Her şifrelemede benzersiz nonce, kimlik doğrulamalı şifreleme (AEAD). Tamamen tarayıcıda çalışır.
+LANG_BITIS
+
+LANG_BASLA en
+METIN Industry-standard hybrid encryption. RSA-4096 key exchange, AES-256-GCM data encryption. Unique nonce per encryption, authenticated encryption (AEAD). Runs entirely in the browser.
+LANG_BITIS
+
+STAT_GRID_BASI
+STAT 4096 | RSA bit
+STAT 256 | AES-GCM bit
+STAT 12B | Nonce
+STAT AEAD | Kimlik Doğrulamalı
+STAT_GRID_SONU
+
+DUGME 🔐 Canlı Demo | #demo | primary
+DUGME ⌨ GitHub | https://github.com/mustafa-soylu-full-stack-developer/sylsir | ghost
+PWA_YUKLE Cihazına Yükle
+
+BOLUM_SONU
+
+BOLUM_BASI hibrit
+ALT_BASLIK RSA-4096 + AES-256-GCM Hibrit Zinciri
+
+METIN Neden hibrit? RSA güvenli ama yavaş — büyük veri için uygun değil. AES hızlı ama anahtar paylaşımı zor. Hibrit: RSA ile AES anahtarını şifrele, AES ile veriyi şifrele.
+
+TABLO Adım | İşlem | Çıktı
+SATIR 1 | 32 byte rastgele AES anahtarı üret | aes_key (32B)
+SATIR 2 | RSA-OAEP ile AES anahtarını şifrele | enc_aes_key (512B)
+SATIR 3 | 12 byte nonce üret | nonce (12B)
+SATIR 4 | AES-256-GCM ile veriyi şifrele | ciphertext + 16B tag
+SATIR 5 | Paketi birleştir | [salt][nonce][enc_aes][cipher]
+
+KOD # Python kullanımı
+from syl.sylsir_v2 import SylsirV2
+
+priv, pub = SylsirV2.anahtar_uret(4096)
+enc = SylsirV2(public_key=pub)
+dec = SylsirV2(private_key=priv)
+
+sifreli = enc.sifrele(b"Gizli veri")
+acik    = dec.coz(sifreli)
+
+# İmzala
+s = SylsirV2(private_key=priv, public_key=pub)
+imza = s.imzala(b"mesaj")
+assert s.dogrula(b"mesaj", imza)
+
+BOLUM_SONU
+
+BOLUM_BASI ozellikler
+ALT_BASLIK Özellikler
+
+KART_GRID_BASI
+KART AES-256-GCM | NIST onaylı, askeri düzey simetrik şifreleme | 🔐
+KART RSA-4096 | 2^4096 olası anahtar kombinasyonu, kırılmaz | 🔑
+KART PBKDF2-SHA256 | Parola tabanlı anahtar türetme, 100K iterasyon | 🧂
+KART RSA-PSS-SHA512 | 512 byte dijital imza, zamanlama güvenli | ✍
+KART Genişletilebilir | register_algorithm() ile özel algoritma ekle | 🔧
+KART Web Crypto API | Tarayıcıda gerçek şifreleme, sunucu gerektirmez | 🌐
+KART_GRID_SONU
+
+BOLUM_SONU
+
+PAYLAS https://mustafa-soylu-full-stack-developer.github.io/sylsir/
+FOOTER
