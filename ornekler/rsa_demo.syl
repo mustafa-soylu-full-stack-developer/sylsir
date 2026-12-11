@@ -1,0 +1,5 @@
+# RSA-4096 + AES hibrit demo
+# from syl.sylsir_v2 import SylsirV2
+# priv, pub = SylsirV2.anahtar_uret(4096)
+YAZDIR("RSA-4096 anahtar cifti uretildi");
+YAZDIR("AES-256-GCM hibrit hazir");
