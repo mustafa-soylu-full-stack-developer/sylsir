@@ -166,6 +166,39 @@ footer{border-top:1px solid var(--border);padding:48px 0 36px;background:var(--b
 .pulsing{animation:pulse 1.2s ease-in-out infinite}
 @keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
 .slide-in{animation:slideIn .4s ease}
+
+/* ===== SYL Hikaye & Biyografi Bölümü ===== */
+.sg-hikaye{background:var(--bg2,#0f1524);padding:72px 0;border-top:1px solid var(--border,#1e293b)}
+.sg-hikaye-ic{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:flex-start;margin-bottom:48px}
+@media(max-width:820px){.sg-hikaye-ic{grid-template-columns:1fr}}
+.sg-logo-bolum{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;min-width:160px}
+.sg-logo{width:140px;height:140px;border-radius:50%;border:3px solid var(--acc,#00d4ff);
+  box-shadow:0 0 32px rgba(0,212,255,.25),0 0 64px rgba(0,212,255,.1);
+  object-fit:contain;background:transparent;
+  transition:transform .3s,box-shadow .3s}
+.sg-logo:hover{transform:scale(1.08);box-shadow:0 0 48px rgba(0,212,255,.4)}
+.sg-logo-ad{font-size:1.6rem;font-weight:800;color:var(--acc,#00d4ff);letter-spacing:4px;font-family:monospace}
+.sg-logo-acilim{font-size:.78rem;color:var(--muted,#8b9bb4);letter-spacing:1px;text-transform:uppercase}
+.sg-hikaye-metin h2.sg-hikaye-baslik{font-size:clamp(1.4rem,3vw,2rem);font-weight:700;
+  margin-bottom:20px;color:var(--fg,#e2e8f0)}
+.sg-hikaye-metin p{color:var(--muted,#8b9bb4);margin-bottom:16px;font-size:1rem;line-height:1.85;max-width:720px}
+.sg-hikaye-metin p em{color:var(--acc,#00d4ff);font-style:normal;font-weight:600}
+.sg-hikaye-metin p strong{color:var(--fg,#e2e8f0)}
+.sg-biyografi{background:var(--bg3,#151d30);border:1px solid var(--border,#1e293b);
+  border-radius:16px;padding:32px;border-left:4px solid var(--acc,#00d4ff)}
+.sg-biyografi-ic{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;align-items:start}
+@media(max-width:760px){.sg-biyografi-ic{grid-template-columns:1fr}}
+.sg-bio-baslik{font-size:1.05rem;font-weight:700;color:var(--acc,#00d4ff);margin-bottom:12px}
+.sg-bio-metin p{color:var(--muted,#8b9bb4);font-size:.92rem;line-height:1.75;margin-bottom:10px}
+.sg-bio-linkler{display:flex;flex-direction:column;gap:9px;padding-top:4px}
+.sg-bio-link{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;
+  font-size:.83rem;font-weight:600;text-decoration:none;transition:transform .15s,opacity .15s}
+.sg-bio-link:hover{transform:translateX(3px);opacity:.88}
+.sg-bio-gh{background:#1a1a1a;color:#fff;border:1px solid #333}
+.sg-bio-li{background:#0077B5;color:#fff}
+.sg-bio-x{background:#1a1a1a;color:#fff;border:1px solid #333}
+@media(max-width:620px){.sg-hikaye{padding:52px 0}.sg-logo{width:110px;height:110px}}
+
 </style>
 </head>
 <body>
@@ -571,6 +604,287 @@ SylsirV2.register_algorithm(
     </div>
   </div>
 </section>
+
+<div class="sg-hikaye-multilag">
+<div class="lang-icerik" data-dil="tr">
+
+<section class="sg-hikaye" id="hikaye">
+  <div class="sg-container">
+    <div class="sg-hikaye-ic">
+      <div class="sg-logo-bolum">
+        <img src="logo.png" alt="SYL Programming Language Logo"
+             class="sg-logo" width="140" height="140"
+             onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E⚡%3C/text%3E%3C/svg%3E'">
+        <div class="sg-logo-alt">
+          <div class="sg-logo-ad">SYL</div>
+          <div class="sg-logo-acilim">Soylu Yazılım Lisanı</div>
+        </div>
+      </div>
+
+      <div class="sg-hikaye-metin">
+        <h2 class="sg-hikaye-baslik">Nereden Geldi Bu Dil?</h2>
+        <p>
+          Yozgat'ın Çandır ilçesinde doğup büyüyen Mustafa SOYLU,
+          yazılıma olan ilgisini 2000'li yılların başında mesleğe dönüştürdü.
+          Çeşitli firmalarda ve kendi kurduğu şirketlerde yazılım, bilişim
+          ve teknoloji alanında projeler geliştirirken hep aynı soruyla
+          boğuştu: <em>"Türkçe düşünen birinin İngilizce kodla neden savaşması gereksin?"</em>
+        </p>
+        <p>
+          2008 yılında bir not defterinde başlayan fikirler, zamanla gerçek
+          bir programlama diline dönüştü. İlham kaynakları çoktu: Orhun
+          Kitabeleri'ndeki (MS 7. yüzyıl) Göktürk yazısının matematiksel
+          düzeni, Anadolu kilimlerinin ve dokumalarının içindeki gizli
+          simetrik şifreler, eski Türkçenin sade ama güçlü sözdizimi.
+          Tüm bunlar, SYL'nin hem kültürel hem teknik mimarisine işlendi.
+        </p>
+        <p>
+          <strong>SYL</strong> — <em>Soylu Yazılım Lisanı</em> —
+          Türkçe ve İngilizce komutları birlikte kabul eden,
+          hem ana dilinde hem küresel dilde düşünebilen yeni nesil
+          geliştiriciler için tasarlandı. Hedef sade ama büyük:
+          en hızlı, en güvenli, en esnek şekilde proje geliştirebilmek;
+          dil engeli olmadan hayal kurmak.
+        </p>
+        <p>
+          2008'de başladı, 2024'te hâlâ büyüyor.
+          Her sürümde yeni bir şey öğrenildi, her modülde bir ihtiyaç karşılandı.
+          SylAmbar veritabanı, SylSir şifrelemesi, SylDamga'nın Orhun sembolleri —
+          hepsi bu hikayenin birer bölümü.
+        </p>
+      </div>
+    </div>
+
+    <div class="sg-biyografi">
+      <div class="sg-biyografi-ic">
+        <div class="sg-bio-baslik">Mustafa SOYLU Kimdir?</div>
+        <div class="sg-bio-metin">
+          <p>
+            1980 yılında Yozgat'ın Çandır ilçesinde doğdu.
+            Erken yaşlardan itibaren teknolojiye ilgi duyan Mustafa SOYLU,
+            yazılım ve bilişim sektöründe çeşitli firmalarda çalıştı,
+            kendi girişimlerinde projeler yürüttü.
+            Yıllar içinde e-ticaret, kurumsal yazılım, güvenlik sistemleri
+            ve mobil uygulama alanlarında geniş bir deneyim biriktirdi.
+          </p>
+          <p>
+            SYL programlama dili, bu birikimlerin doğal bir çıktısı.
+            Ticari kaygıdan uzak, insanlık adına geliştirilen bu proje;
+            açık kaynak, ücretsiz ve reklamsız olarak sürdürülüyor.
+            Disaster Guide, Survival Guide ve SOS Signal gibi insani yardım
+            uygulamaları da aynı anlayışın ürünü.
+          </p>
+        </div>
+        <div class="sg-bio-linkler">
+          <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener" class="sg-bio-link sg-bio-gh">⌨ GitHub</a>
+          <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener" class="sg-bio-link sg-bio-li">in LinkedIn</a>
+          <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener" class="sg-bio-link sg-bio-x">𝕏 X</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+<div class="lang-icerik" data-dil="en">
+
+<section class="sg-hikaye" id="about">
+  <div class="sg-container">
+    <div class="sg-hikaye-ic">
+      <div class="sg-logo-bolum">
+        <img src="logo.png" alt="SYL Programming Language Logo"
+             class="sg-logo" width="140" height="140"
+             onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E⚡%3C/text%3E%3C/svg%3E'">
+        <div class="sg-logo-alt">
+          <div class="sg-logo-ad">SYL</div>
+          <div class="sg-logo-acilim">Soylu Yazılım Lisanı</div>
+        </div>
+      </div>
+      <div class="sg-hikaye-metin">
+        <h2 class="sg-hikaye-baslik">The Story Behind SYL</h2>
+        <p>
+          Mustafa SOYLU, born in Çandır, Yozgat in 1980, turned his passion
+          for technology into a career in the early 2000s. While developing
+          software projects at various companies and his own ventures,
+          one question kept coming back:
+          <em>"Why should someone who thinks in Turkish have to fight with English syntax?"</em>
+        </p>
+        <p>
+          What started as notes in a notebook in 2008 gradually became a
+          real programming language. The inspirations were many: the mathematical
+          order of the Orkhon inscriptions (7th century AD), the hidden symmetric
+          patterns in Anatolian kilims and weaves, and the simple yet powerful
+          syntax of Old Turkic. All of these were woven into SYL's cultural
+          and technical architecture.
+        </p>
+        <p>
+          <strong>SYL</strong> — <em>Soylu Yazılım Lisanı</em>
+          (Soylu Software Language) — was designed for a new generation of
+          developers who can think in both their native language and global English.
+          The goal is simple but ambitious: build projects at maximum speed,
+          security and flexibility — without language barriers.
+        </p>
+        <p>
+          Started in 2008, still growing in 2025. Every version taught something new.
+        </p>
+      </div>
+    </div>
+    <div class="sg-biyografi">
+      <div class="sg-biyografi-ic">
+        <div class="sg-bio-baslik">About Mustafa SOYLU</div>
+        <div class="sg-bio-metin">
+          <p>Born in 1980 in Çandır, Yozgat, Turkey. Software engineer, entrepreneur
+          and open-source creator with experience across e-commerce, enterprise software,
+          security systems and mobile applications.</p>
+          <p>SYL is developed free of charge, with no ads and no commercial motive —
+          purely for the benefit of developers everywhere.</p>
+        </div>
+        <div class="sg-bio-linkler">
+          <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener" class="sg-bio-link sg-bio-gh">⌨ GitHub</a>
+          <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener" class="sg-bio-link sg-bio-li">in LinkedIn</a>
+          <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener" class="sg-bio-link sg-bio-x">𝕏 X</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+<div class="lang-icerik" data-dil="de">
+
+<section class="sg-hikaye" id="ueber">
+  <div class="sg-container">
+    <div class="sg-hikaye-ic">
+      <div class="sg-logo-bolum">
+        <img src="logo.png" alt="SYL Programming Language Logo" class="sg-logo" width="140" height="140">
+        <div class="sg-logo-alt">
+          <div class="sg-logo-ad">SYL</div>
+          <div class="sg-logo-acilim">Soylu Yazılım Lisanı</div>
+        </div>
+      </div>
+      <div class="sg-hikaye-metin">
+        <h2 class="sg-hikaye-baslik">Die Geschichte hinter SYL</h2>
+        <p>Mustafa SOYLU, 1980 in Çandır, Yozgat geboren, entwickelte 2008 die
+        erste Idee zu SYL. Inspiriert von den Orchon-Inschriften (7. Jh. n. Chr.)
+        und den verborgenen Mustern anatolischer Kelims entstand eine zweisprachige
+        Programmiersprache — Türkisch und Englisch gleichzeitig.</p>
+        <p><strong>SYL</strong> (Soylu Yazılım Lisanı) ist kostenlos,
+        Open Source und werbefrei entwickelt.</p>
+      </div>
+    </div>
+    <div class="sg-biyografi">
+      <div class="sg-biyografi-ic">
+        <div class="sg-bio-baslik">Über Mustafa SOYLU</div>
+        <div class="sg-bio-metin"><p>Geboren 1980 in Yozgat, Türkei. Software-Ingenieur und Open-Source-Entwickler.</p></div>
+        <div class="sg-bio-linkler">
+          <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener" class="sg-bio-link sg-bio-gh">⌨ GitHub</a>
+          <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener" class="sg-bio-link sg-bio-li">in LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+<div class="lang-icerik" data-dil="fr">
+
+<section class="sg-hikaye" id="apropos">
+  <div class="sg-container">
+    <div class="sg-hikaye-ic">
+      <div class="sg-logo-bolum">
+        <img src="logo.png" alt="SYL Programming Language Logo" class="sg-logo" width="140" height="140">
+        <div class="sg-logo-alt">
+          <div class="sg-logo-ad">SYL</div>
+          <div class="sg-logo-acilim">Soylu Yazılım Lisanı</div>
+        </div>
+      </div>
+      <div class="sg-hikaye-metin">
+        <h2 class="sg-hikaye-baslik">L'Histoire de SYL</h2>
+        <p>Mustafa SOYLU, né en 1980 à Çandır, Yozgat, a commencé à développer
+        SYL en 2008. Inspiré par les inscriptions de l'Orkhon (VII siècle) et les
+        motifs des kilims anatoliens, il a créé un langage bilingue turc-anglais.</p>
+        <p><strong>SYL</strong> (Soylu Yazılım Lisanı) est gratuit, open source, sans publicité.</p>
+      </div>
+    </div>
+    <div class="sg-biyografi">
+      <div class="sg-biyografi-ic">
+        <div class="sg-bio-baslik">À propos de Mustafa SOYLU</div>
+        <div class="sg-bio-metin"><p>Né en 1980 à Yozgat, Turquie. Ingénieur logiciel et créateur open source.</p></div>
+        <div class="sg-bio-linkler">
+          <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener" class="sg-bio-link sg-bio-gh">⌨ GitHub</a>
+          <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener" class="sg-bio-link sg-bio-li">in LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+<div class="lang-icerik" data-dil="ar">
+
+<section class="sg-hikaye" id="عن">
+  <div class="sg-container">
+    <div class="sg-hikaye-ic">
+      <div class="sg-logo-bolum">
+        <img src="logo.png" alt="SYL Programming Language Logo" class="sg-logo" width="140" height="140">
+        <div class="sg-logo-alt">
+          <div class="sg-logo-ad">SYL</div>
+          <div class="sg-logo-acilim">Soylu Yazılım Lisanı</div>
+        </div>
+      </div>
+      <div class="sg-hikaye-metin">
+        <h2 class="sg-hikaye-baslik">قصة SYL</h2>
+        <p>بدأ مصطفى سويلو، المولود عام 1980 في يوزغات، تطوير SYL عام 2008.
+        استلهم من نقوش أورخون (القرن السابع الميلادي) وأنماط السجاد الأناضولي.</p>
+        <p><strong>SYL</strong> (Soylu Yazılım Lisanı) مجاني ومفتوح المصدر وبدون إعلانات.</p>
+      </div>
+    </div>
+    <div class="sg-biyografi">
+      <div class="sg-biyografi-ic">
+        <div class="sg-bio-baslik">عن مصطفى سويلو</div>
+        <div class="sg-bio-metin"><p>وُلد عام 1980 في يوزغات، تركيا. مهندس برمجيات ومطور مفتوح المصدر.</p></div>
+        <div class="sg-bio-linkler">
+          <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener" class="sg-bio-link sg-bio-gh">⌨ GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+<div class="lang-icerik" data-dil="ja">
+
+<section class="sg-hikaye" id="about-ja">
+  <div class="sg-container">
+    <div class="sg-hikaye-ic">
+      <div class="sg-logo-bolum">
+        <img src="logo.png" alt="SYL Programming Language Logo" class="sg-logo" width="140" height="140">
+        <div class="sg-logo-alt">
+          <div class="sg-logo-ad">SYL</div>
+          <div class="sg-logo-acilim">Soylu Yazılım Lisanı</div>
+        </div>
+      </div>
+      <div class="sg-hikaye-metin">
+        <h2 class="sg-hikaye-baslik">SYLの誕生</h2>
+        <p>1980年、トルコのヨズガット生まれのムスタファ・ソイル氏は、2008年にSYLの開発を始めました。
+        オルホン碑文（7世紀）とアナトリアのキリムの幾何学模様に触発されたバイリンガルプログラミング言語です。</p>
+        <p><strong>SYL</strong>は無料・オープンソース・広告なしで開発されています。</p>
+      </div>
+    </div>
+    <div class="sg-biyografi">
+      <div class="sg-biyografi-ic">
+        <div class="sg-bio-baslik">ムスタファ・ソイルについて</div>
+        <div class="sg-bio-metin"><p>1980年トルコ、ヨズガット生まれ。ソフトウェアエンジニア兼オープンソース開発者。</p></div>
+        <div class="sg-bio-linkler">
+          <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener" class="sg-bio-link sg-bio-gh">⌨ GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</div>
 
 <footer>
   <div class="container">
