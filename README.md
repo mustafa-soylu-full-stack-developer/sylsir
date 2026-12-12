@@ -1,85 +1,104 @@
-# 🛡 SylSir — AES-256-GCM Encryption Engine
+# SylSir v2 — RSA-4096 + AES-256-GCM Hibrit Sifreleme
 
-[![License](https://img.shields.io/badge/license-MIT-green)](#) [![AES-256-GCM](https://img.shields.io/badge/AES--256--GCM-enabled-teal)](#) [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](#)
+> Hybrid encryption engine — RSA-4096 key exchange + AES-256-GCM data encryption
 
-> **[🌐 Canlı Site / Live Site](https://mustafa-soylu-full-stack-developer.github.io/sylsir/)** · [GitHub](https://github.com/mustafa-soylu-full-stack-developer/sylsir) · [Issues](https://github.com/mustafa-soylu-full-stack-developer/sylsir/issues)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://python.org)
+[![SYL](https://img.shields.io/badge/language-SYL-cyan.svg)](https://github.com/mustafa-soylu-full-stack-developer/syl)
+[![Live](https://img.shields.io/badge/live-GitHub%20Pages-green.svg)](https://mustafa-soylu-full-stack-developer.github.io/sylsir/)
+
+**[Canli Site / Live Site](https://mustafa-soylu-full-stack-developer.github.io/sylsir/)** — [GitHub](https://github.com/mustafa-soylu-full-stack-developer/sylsir) — [Issues](https://github.com/mustafa-soylu-full-stack-developer/sylsir/issues)
 
 ---
 
-## Türkçe
+## Turkce
 
-AES-256-GCM kimliği doğrulanmış şifreleme modülü. PBKDF2 anahtar türetme, benzersiz nonce, tahrif tespiti.
+SylSir v2, RSA-4096 ile anahtar degisimini ve AES-256-GCM ile veri sifrelemeyi birlestiren hibrit sifreleme motorudur. Her sifrelemede benzersiz 12 byte nonce, AEAD (kimlik dogrulamali sifreleme), PSS-SHA512 dijital imza. Web Crypto API ile tarayicida da calisir.
 
-### Özellikler
+### Ozellikler
 
-- AES-256-GCM (NIST onaylı, askeri düzey)
-- PBKDF2-SHA256 ile parola tabanlı anahtar türetme
-- Her şifrelemede 12 byte benzersiz nonce
-- 16 byte GCM authentication tag — tahrip tespiti
-- 32 byte dışında anahtar → SylsirError
-- Web Crypto API ile tarayıcıda da çalışır
+- RSA-4096 anahtar cifti uretimi
+- AES-256-GCM kimlik dogrulamali sifreleme
+- PBKDF2-SHA256 parola tabanli anahtar turetme
+- RSA-PSS-SHA512 dijital imza (512 byte)
+- register_algorithm() ile ozel algoritma desteği
+- Web Crypto API ile tarayicida calisir
 
-### Kurulum / Kullanım
+### Kurulum
 
 ```bash
+git clone https://github.com/mustafa-soylu-full-stack-developer/sylsir.git
+cd sylsir
 pip install cryptography
-from syl.sylsir import SylsirMotoru
-sir = SylsirMotoru(os.urandom(32))
+python -m unittest tests/test_sylsir_v2.py -v
+
+# Kullanim:
+from syl.sylsir_v2 import SylsirV2
+priv, pub = SylsirV2.anahtar_uret(4096)
+enc = SylsirV2(public_key=pub)
+sifreli = enc.sifrele(b"Gizli veri")
+dec = SylsirV2(private_key=priv)
+acik = dec.coz(sifreli)
 ```
 
 ---
 
 ## English
 
-AES-256-GCM authenticated encryption module. PBKDF2 key derivation, unique nonce per encryption, tamper detection.
+SylSir v2 combines RSA-4096 key exchange with AES-256-GCM data encryption. Unique 12-byte nonce per encryption, AEAD, PSS-SHA512 digital signature. Also works in browser via Web Crypto API.
 
 ### Features
 
-- AES-256-GCM (NIST-approved, military-grade)
+- RSA-4096 key pair generation
+- AES-256-GCM authenticated encryption
 - PBKDF2-SHA256 password-based key derivation
-- Unique 12-byte nonce per encryption
-- 16-byte GCM authentication tag — tamper detection
-- Non-32-byte key → SylsirError
-- Also works in browser via Web Crypto API
-
-### Quick Start
-
-```bash
-pip install cryptography
-from syl.sylsir import SylsirMotoru
-sir = SylsirMotoru(os.urandom(32))
-```
+- RSA-PSS-SHA512 digital signature (512 bytes)
+- Extensible via register_algorithm()
+- Works in browser via Web Crypto API
 
 ---
 
-## 📱 PWA — Cihazına Yükle / Install on Device
+## SYL Ekosistemi
 
-| Platform | Adımlar |
-|----------|---------|
-| 🤖 Android | Chrome → ⋮ → Ana ekrana ekle |
-| 🍎 iPhone/iPad | Safari → Paylaş ↑ → Ana Ekrana Ekle |
-| 💻 Windows/Mac | Chrome/Edge → ⊕ adres çubuğu → Yükle |
+Bu proje SYL programlama dili ekosistemi ile geliştirilmiştir.
 
-İnternetsiz çalışır · Reklam yok · Veri toplanmaz · MIT lisansı
-
----
-
-## 🤝 Katkı / Contributing
-
-Öneri, hata bildirimi veya katkı için:
-
-- **[💡 Öneri Gönder / Suggest an improvement](https://github.com/mustafa-soylu-full-stack-developer/sylsir/issues/new?template=suggestion.md)**
-- **[🐛 Hata Bildir / Report a bug](https://github.com/mustafa-soylu-full-stack-developer/sylsir/issues/new?template=bug_report.md)**
-- Pull Request: `main` branch'ine gönderin, CI geçmeli
+| Modül | Aciklama |
+|-------|----------|
+| [SYL](https://github.com/mustafa-soylu-full-stack-developer/syl) | Iki dilli programlama dili (TR/EN) |
+| [SylSir v2](https://github.com/mustafa-soylu-full-stack-developer/sylsir) | RSA-4096 + AES-256-GCM sifreleme |
+| [SylDamga v2](https://github.com/mustafa-soylu-full-stack-developer/syldamga) | QR kod, steganografi, Orhun |
+| [SylAmbar](https://github.com/mustafa-soylu-full-stack-developer/sylambar) | JSON belge veritabani |
+| [SylOz](https://github.com/mustafa-soylu-full-stack-developer/syloz) | SHA-256/512/BLAKE2b ozet motoru |
+| [SylGor](https://github.com/mustafa-soylu-full-stack-developer/sylgor) | .syl → HTML5 donusturucu |
 
 ---
 
-## 📬 İletişim / Contact
+## PWA — Cihazina Yukle / Install on Device
 
-[![GitHub](https://img.shields.io/badge/GitHub-mustafa--soylu--full--stack--developer-black?logo=github)](https://github.com/mustafa-soylu-full-stack-developer)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Mustafa%20SOYLU-0077B5?logo=linkedin)](https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/)
-[![X](https://img.shields.io/badge/X-mustafasoylu-black?logo=x)](https://x.com/mustafasoylu)
+| Platform | Steps |
+|----------|-------|
+| Android | Chrome → menu → Add to Home Screen |
+| iPhone/iPad | Safari → Share → Add to Home Screen |
+| Windows/Mac | Chrome/Edge → address bar icon → Install |
+
+Internetsiz calisir · Reklam yok · Veri toplanmaz · MIT lisansi
 
 ---
 
-<sub>Mustafa SOYLU tarafından insanlık adına ücretsiz geliştirilmiştir. / Developed free of charge by Mustafa SOYLU for the benefit of everyone.</sub>
+## Katki / Contributing
+
+- [Oneri Gonder / Suggest an improvement](https://github.com/mustafa-soylu-full-stack-developer/sylsir/issues/new?template=suggestion.md)
+- [Hata Bildir / Report a bug](https://github.com/mustafa-soylu-full-stack-developer/sylsir/issues/new?template=bug_report.md)
+- Pull Request: `main` branch'ine gonderin, CI gecmeli
+
+---
+
+## Iletisim / Contact
+
+[![GitHub](https://img.shields.io/badge/GitHub-mustafa-soylu-full-stack-developer-black.svg?logo=github)](https://github.com/mustafa-soylu-full-stack-developer)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Mustafa%20SOYLU-0077B5.svg?logo=linkedin)](https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/)
+[![X](https://img.shields.io/badge/X-mustafasoylu-black.svg?logo=x)](https://x.com/mustafasoylu)
+
+---
+
+<sub>Mustafa SOYLU tarafindan insanlik adina ucretsiz gelistirilmistir. / Developed free of charge by Mustafa SOYLU for the benefit of everyone.</sub>
