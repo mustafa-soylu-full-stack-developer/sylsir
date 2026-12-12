@@ -1,0 +1,16 @@
+# -*- coding: syl -*-
+# index.syl — SylSir v2
+# Bu .syl dosyasi SylGor tarafindan index.html'e donusturulur.
+# Motor: python sylgor_build.py
+# Versiyon: 2.65 — Mustafa SOYLU
+
+SITE_ADI SylSir v2
+REPO_URL https://github.com/mustafa-soylu-full-stack-developer/sylsir
+DILLER tr, en
+
+BASLIK "Ana Sayfa"
+METIN "Bu sayfa SylGor motoru tarafindan .syl kaynak kodundan uretilmistir."
+METIN "Kaynak: pages/index.syl"
+METIN "Duzenlemek icin bu .syl dosyasini guncelleyin, python sylgor_build.py komutunu calistirin."
+
+FOOTER
