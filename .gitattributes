@@ -1,0 +1,7 @@
+# SYL Programming Language — GitHub Linguist
+*.syl linguist-language=SYL linguist-detectable=true
+*.bezeme linguist-language=SYL linguist-detectable=true
+
+# Vendor
+pages/*.syl linguist-vendored=false
+ornekler/*.syl linguist-vendored=false
