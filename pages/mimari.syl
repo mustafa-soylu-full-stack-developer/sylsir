@@ -1,0 +1,12 @@
+# -*- coding: syl -*-
+# mimari.syl — RSA+AES Hibrit Mimari
+# Versiyon: 2.65 — Mustafa SOYLU
+
+SITE_ADI RSA+AES Hibrit Mimari
+REPO_URL https://github.com/mustafa-soylu-full-stack-developer/sylsir
+
+BASLIK "RSA+AES Hibrit Mimari"
+METIN "Bu sayfa SYL ekosistemi ile gelistirilmistir."
+METIN "Kaynak: pages/mimari.syl"
+
+FOOTER
