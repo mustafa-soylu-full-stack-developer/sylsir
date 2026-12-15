@@ -1,7 +1,25 @@
-# SYL Programming Language — GitHub Linguist
-*.syl linguist-language=SYL linguist-detectable=true
-*.bezeme linguist-language=SYL linguist-detectable=true
-
-# Vendor
-pages/*.syl linguist-vendored=false
-ornekler/*.syl linguist-vendored=false
+# SYL kaynak dosyalari — GitHub Linguist eslemesi
+# Not: GitHub Linguist "SYL" adini tanimaz; .syl baytlari Python olarak sayilir.
+*.syl linguist-language=Python linguist-detectable=true
+*.bezeme linguist-language=Python linguist-detectable=true
+# Derlenmis HTML ciktilari dil istatistigine girmesin (kaynak .syl one ciksin)
+index.html linguist-generated
+demo.html linguist-generated
+kurulum.html linguist-generated
+hakkimizda.html linguist-generated
+iletisim.html linguist-generated
+hizmetler.html linguist-generated
+urunler.html linguist-generated
+profil.html linguist-generated
+ornekler.html linguist-generated
+cekirdek.html linguist-generated
+mimari.html linguist-generated
+teknik.html linguist-generated
+algoritmalar.html linguist-generated
+komutlar.html linguist-generated
+platformlar.html linguist-generated
+icerik.html linguist-generated
+# Kaynak klasorler istatistige dahil
+pages/** linguist-vendored=false
+ornekler/** linguist-vendored=false
+admin/** linguist-vendored=false
