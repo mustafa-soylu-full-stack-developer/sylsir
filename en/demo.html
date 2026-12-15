@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Live demo — SylSir v2 — Crypto Engine">
+<meta name="theme-color" content="#14b8a6">
+<title>Live demo</title>
+<link rel="icon" href="../logo.png">
+<style>
+:root{--bg:#080814;--bg2:#0f0f24;--bg3:#171732;--fg:#e2e8f0;--muted:#8b9bb4;
+--acc:#14b8a6;--acc2:#06b6d4;--ok:#22c55e;--err:#ef4444;--border:#1e2942}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.75;min-height:100vh}
+code,pre{font-family:'Cascadia Code',Consolas,monospace}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;margin:0 0 14px;
+background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.35rem,3vw,1.9rem);font-weight:700;margin:0 0 12px}
+h3{font-size:1.08rem;font-weight:700;margin:0 0 8px;color:var(--acc)}
+p{color:var(--muted);margin:0 0 14px;max-width:820px}
+strong{color:var(--fg)}
+pre{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:.87rem;line-height:1.75;color:#22c55e;margin:14px 0}
+code{background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:2px 7px;font-size:.88em}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th{background:var(--bg3);padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:.78rem;text-transform:uppercase;color:var(--muted)}
+td{padding:10px 14px;border-bottom:1px solid var(--border);font-size:.9rem}
+tr:last-child td{border-bottom:none}tr:hover td{background:var(--bg2)}
+.sec{padding:54px 0;border-bottom:1px solid var(--border)}.sec:last-child{border-bottom:none}
+.top{position:sticky;top:0;z-index:100;background:rgba(4,4,14,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1120px;margin:0 auto;padding:0 24px;flex-wrap:wrap;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--fg)}
+.brand img{width:30px;height:30px;border-radius:50%;border:2px solid var(--acc);object-fit:contain}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nl{color:var(--muted);font-size:.86rem;padding:6px 11px;border-radius:8px;border:1px solid transparent}
+.nl:hover{color:var(--acc);background:rgba(255,255,255,.05);text-decoration:none}
+.nl-on{color:var(--acc);background:rgba(255,255,255,.07);border-color:var(--border)}
+.hero{padding:60px 0 40px;background:radial-gradient(640px 320px at 25% 20%,rgba(255,255,255,.045),transparent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:18px 0}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:22px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--acc)}
+.card p{font-size:.9rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px;margin:18px 0}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center}
+.stat .v{font-size:1.8rem;font-weight:800;color:var(--acc);font-family:monospace}
+.stat .l{font-size:.8rem;color:var(--muted);margin-top:4px}
+.btns{display:flex;gap:11px;flex-wrap:wrap;margin:20px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 21px;border-radius:11px;font-weight:600;font-size:.93rem;text-decoration:none;border:none}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+.bp{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#04070d}
+.bg2s{background:transparent;color:var(--fg);border:1px solid var(--border)}
+.pill{position:fixed;right:16px;bottom:16px;z-index:200;background:var(--bg2);border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:8px 16px;font-size:.84rem;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.pill:hover{background:var(--acc);color:#04070d;text-decoration:none}
+.pg{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin:20px 0}
+.pg-h{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;padding:13px 18px;background:var(--bg3);border-bottom:1px solid var(--border)}
+.pg-run{background:linear-gradient(90deg,#22c55e,#16a34a);color:#04140b;border:none;padding:9px 20px;border-radius:9px;font-weight:700;cursor:pointer}
+.pg-b{display:grid;grid-template-columns:1fr 1fr;min-height:360px}
+@media(max-width:820px){.pg-b{grid-template-columns:1fr}}
+.pg-c{padding:16px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:10px}
+.pg-o{padding:16px;display:flex;flex-direction:column;gap:9px}
+#sylsrc{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:11px;color:var(--fg);padding:13px;font-family:monospace;font-size:.9rem;line-height:1.7;resize:vertical;min-height:220px;outline:none}
+#sylout{flex:1;background:#04070d;border:1px solid var(--border);border-radius:11px;padding:13px;font-family:monospace;font-size:.9rem;white-space:pre-wrap;color:var(--ok);overflow:auto;min-height:200px}
+.lbl{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{background:var(--bg3);border:1px solid var(--border);color:var(--muted);padding:5px 12px;border-radius:8px;font-size:.8rem;cursor:pointer}
+.chip.on{border-color:var(--acc);color:var(--acc)}
+.sbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:9px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:.8rem;font-weight:600}
+.note{padding:9px 18px;background:var(--bg3);border-top:1px solid var(--border);font-size:.77rem;color:var(--muted)}
+footer{border-top:1px solid var(--border);background:var(--bg2);padding:30px 0 24px}
+.f-in{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
+.f-in a{color:var(--muted)}.f-in a:hover{color:var(--acc)}
+@media(max-width:620px){.sec{padding:36px 0}.hero{padding:40px 0 26px}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="brand" href="index.html"><img src="../logo.png" alt="logo" onerror="this.style.display='none'"> SylSir v2</a><nav class="nav"><a class="nl" href="index.html">Home</a><a class="nl nl-on" href="demo.html">Live demo</a><a class="nl" href="mimari.html">Architecture</a><a class="nl" href="kurulum.html">Install</a><a class="nl" href="hakkimizda.html">About</a><a class="nl" href="iletisim.html">Contact</a></nav></div></header>
+<div class="hero"><div class="wrap"><h1>Live demo</h1>
+<p>A real SYL interpreter runs in your browser — edit the code and press Run (Ctrl+Enter).</p>
+<div class="pg"><div class="pg-h"><span class="lbl">SYL engine v2.655</span><span><label class="sbtn" style="margin:0">Open .syl<input type="file" accept=".syl,.txt" style="display:none" onchange="loadSylFile(this)"></label> <button class="sbtn" onclick="saveSylFile()">Save .syl</button> <button class="pg-run" id="runBtn" onclick="runPlayground()">Run</button></span></div><div class="pg-b"><div class="pg-c"><div class="chips"><button class="chip on" data-ex="1">Hello</button><button class="chip" data-ex="2">Loop</button><button class="chip" data-ex="3">Function</button><button class="chip" data-ex="4">Condition</button></div><textarea id="sylsrc" spellcheck="false"></textarea></div><div class="pg-o"><div class="lbl">Output</div><div id="sylout">Press Run…</div></div></div><div class="note">Supported: TANIMLA/LET · YAZDIR/PRINT · EGER/IF · DONGU/FOR · FONKSIYON/FUNC · GERI_DON/RETURN · arithmetic · strings. Turkish and English keywords mix freely.</div></div>
+<h2>Where it is used</h2>
+<p>The same engine powers SYL CMS — a full admin panel and role system on plain static hosting.</p><div class="btns"><a class="btn bp" href="https://mustafa-soylu-full-stack-developer.github.io/syl-cms/en/index.html">SYL CMS (English)</a><a class="btn bg2s" href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">Source on GitHub</a></div>
+<script>
+
+/* =====================================================
+   SYL Motor v2.655 — Tarayıcı Versiyonu
+   Türkçe/İngilizce iki dilli, gerçek çalışır
+   ===================================================== */
+(function(){
+'use strict';
+var KW={TANIMLA:'let',LET:'let',YAZDIR:'print',PRINT:'print',
+  EGER:'if',IF:'if',DEGILSE:'else',ELSE:'else',
+  DONGU:'for',FOR:'for',ICIN:'in',IN:'in',
+  BASLA:'begin',BEGIN:'begin',BITIR:'end',END:'end',
+  FONKSIYON:'func',FUNC:'func',FUNCTION:'func',
+  GERI_DON:'ret',RETURN:'ret',GERIDON:'ret'};
+
+function lex(src){
+  var t=[],i=0,n=src.length;
+  while(i<n){
+    var c=src[i];
+    if(c===' '||c==='\t'||c==='\n'||c==='\r'){i++;continue;}
+    if(c==='#'){while(i<n&&src[i]!=='\n')i++;continue;}
+    if(c==='<'&&src[i+1]==='-'){t.push({t:'ASSIGN'});i+=2;continue;}
+    if(/[A-Za-z_\u00C0-\u024F]/.test(c)){
+      var j=i;while(j<n&&/[A-Za-z0-9_\u00C0-\u024F]/.test(src[j]))j++;
+      var w=src.slice(i,j);t.push({t:KW[w]||'ident',v:w});i=j;continue;
+    }
+    if(/[0-9]/.test(c)){
+      var j2=i;while(j2<n&&/[0-9.]/.test(src[j2]))j2++;
+      t.push({t:'num',v:parseFloat(src.slice(i,j2))});i=j2;continue;
+    }
+    if(c==='"'){
+      var j3=i+1,s='';
+      while(j3<n&&src[j3]!=='"'){
+        if(src[j3]==='\\')s+=src[j3+1],j3+=2;else s+=src[j3++];
+      }
+      if(j3>=n)throw new SyntaxError('Kapatilmamis string');
+      t.push({t:'str',v:s});i=j3+1;continue;
+    }
+    var two=src.substr(i,2);
+    if(['<=','>=','==','!='].includes(two)){t.push({t:'op',v:two});i+=2;continue;}
+    if('+-*/%<>(){}[],;'.indexOf(c)>=0){t.push({t:'op',v:c});i++;continue;}
+    i++;
+  }
+  t.push({t:'eof'});return t;
+}
+
+function Parser(t){this.t=t;this.p=0;}
+Parser.prototype.peek=function(){return this.t[this.p];};
+Parser.prototype.next=function(){return this.t[this.p++];};
+Parser.prototype.expect=function(tp,v){
+  var tk=this.next();
+  if(tk.t!==tp||(v!==undefined&&tk.v!==v))
+    throw new SyntaxError('Beklenen: '+(v||tp)+', gelen: '+(tk.v||tk.t));
+  return tk;
+};
+Parser.prototype.prog=function(){
+  var s=[];
+  while(this.peek().t!=='eof'){
+    if(this.peek().v===';'||this.peek().t==='semi'){this.next();continue;}
+    s.push(this.stmt());
+  }
+  return s;
+};
+Parser.prototype.block=function(){
+  this.expect('begin');var s=[];
+  while(this.peek().t!=='end'){
+    if(this.peek().t==='eof')throw new SyntaxError('END/BITIR eksik');
+    if(this.peek().v===';'){this.next();continue;}
+    s.push(this.stmt());
+  }
+  this.expect('end');return s;
+};
+Parser.prototype.stmt=function(){
+  var tk=this.peek();
+  if(tk.t==='ident'){
+    var nx=this.t[this.p+1];
+    if(nx&&nx.t==='ASSIGN'){var n=this.next().v;this.next();return{k:'let',n:n,e:this.expr()};}
+  }
+  if(tk.t==='let'){this.next();var n2=this.expect('ident').v;this.expect('ASSIGN');return{k:'let',n:n2,e:this.expr()};}
+  if(tk.t==='print'){this.next();this.expect('op','(');var a=this.expr();this.expect('op',')');return{k:'print',e:a};}
+  if(tk.t==='if'){
+    this.next();var cond=this.expr();var th=this.block();var el=null;
+    if(this.peek().t==='else'){this.next();el=this.block();}
+    return{k:'if',cond:cond,then:th,els:el};
+  }
+  if(tk.t==='for'){
+    this.next();var vn=this.expect('ident').v;this.expect('in');
+    var fn=this.expect('ident').v;
+    if(fn!=='range')throw new SyntaxError('range() gerekli');
+    this.expect('op','(');var a2=this.expr();this.expect('op',',');var b2=this.expr();this.expect('op',')');
+    return{k:'for',v:vn,a:a2,b:b2,body:this.block()};
+  }
+  if(tk.t==='func'){
+    this.next();var fn2=this.expect('ident').v;this.expect('op','(');
+    var ps=[];
+    if(this.peek().t!=='op'||this.peek().v!==')'){
+      ps.push(this.expect('ident').v);
+      while(this.peek().t==='op'&&this.peek().v===','){this.next();ps.push(this.expect('ident').v);}
+    }
+    this.expect('op',')');
+    return{k:'func',n:fn2,ps:ps,body:this.block()};
+  }
+  if(tk.t==='ret'){this.next();return{k:'ret',e:this.expr()};}
+  return{k:'expr',e:this.expr()};
+};
+Parser.prototype.expr=function(){return this.cmp();};
+Parser.prototype.cmp=function(){
+  var l=this.add();var tk=this.peek();
+  if(tk.t==='op'&&['>','<','>=','<=','==','!='].includes(tk.v)){this.next();return{k:'bin',op:tk.v,l:l,r:this.add()};}
+  return l;
+};
+Parser.prototype.add=function(){
+  var l=this.mul();
+  while(this.peek().t==='op'&&['+','-'].includes(this.peek().v)){var op=this.next().v;l={k:'bin',op:op,l:l,r:this.mul()};}
+  return l;
+};
+Parser.prototype.mul=function(){
+  var l=this.un();
+  while(this.peek().t==='op'&&['*','/','%'].includes(this.peek().v)){var op=this.next().v;l={k:'bin',op:op,l:l,r:this.un()};}
+  return l;
+};
+Parser.prototype.un=function(){
+  if(this.peek().t==='op'&&this.peek().v==='-'){this.next();return{k:'neg',e:this.un()};}
+  return this.prim();
+};
+Parser.prototype.prim=function(){
+  var tk=this.next();
+  if(tk.t==='num')return{k:'num',v:tk.v};
+  if(tk.t==='str')return{k:'str',v:tk.v};
+  if(tk.t==='ident'){
+    if(this.peek().t==='op'&&this.peek().v==='('){
+      this.next();var args=[];
+      if(this.peek().t!=='op'||this.peek().v!==')'){
+        args.push(this.expr());
+        while(this.peek().t==='op'&&this.peek().v===','){this.next();args.push(this.expr());}
+      }
+      this.expect('op',')');return{k:'call',n:tk.v,args:args};
+    }
+    return{k:'var',n:tk.v};
+  }
+  if(tk.t==='op'&&tk.v==='('){var e=this.expr();this.expect('op',')');return e;}
+  throw new SyntaxError('Ifade bekleniyor: '+(tk.v||tk.t));
+};
+
+function Env(p){this.v={};this.par=p;}
+Env.prototype.get=function(n){
+  if(n in this.v)return this.v[n];
+  if(this.par)return this.par.get(n);
+  throw new Error('Tanimsiz degisken: "'+n+'"');
+};
+Env.prototype.set=function(n,v){this.v[n]=v;};
+
+function Ret(v){this.v=v;}
+
+function fmt(v){
+  if(typeof v==='number')return Number.isInteger(v)?String(v):String(v);
+  if(Array.isArray(v))return '['+v.map(fmt).join(', ')+']';
+  return String(v);
+}
+
+function ev(node,env,out){
+  switch(node.k){
+    case 'num':return node.v;
+    case 'str':return node.v;
+    case 'var':return env.get(node.n);
+    case 'neg':return -ev(node.e,env,out);
+    case 'bin':{
+      var a=ev(node.l,env,out),b=ev(node.r,env,out);
+      if(node.op==='+')return(typeof a==='string'||typeof b==='string')?String(a)+String(b):a+b;
+      if(node.op==='-')return a-b;if(node.op==='*')return a*b;
+      if(node.op==='/'){if(b===0)throw new Error('Sifira bolme hatasi');return a/b;}
+      if(node.op==='%')return a%b;
+      if(node.op==='>') return a>b?1:0;if(node.op==='<')return a<b?1:0;
+      if(node.op==='>=')return a>=b?1:0;if(node.op==='<=')return a<=b?1:0;
+      if(node.op==='==')return a==b?1:0;if(node.op==='!=')return a!=b?1:0;
+    }
+    case 'let':env.set(node.n,ev(node.e,env,out));return null;
+    case 'print':{var val=ev(node.e,env,out);out.push(fmt(val));return null;}
+    case 'if':
+      if(ev(node.cond,env,out)){for(var i=0;i<node.then.length;i++)ev(node.then[i],env,out);}
+      else if(node.els){for(var j=0;j<node.els.length;j++)ev(node.els[j],env,out);}
+      return null;
+    case 'for':{
+      var from=ev(node.a,env,out),to=ev(node.b,env,out);
+      var cnt=0;
+      for(var x=from;x<to;x++){
+        env.set(node.v,x);
+        for(var ii=0;ii<node.body.length;ii++)ev(node.body[ii],env,out);
+        cnt++;if(cnt>10000)throw new Error('Dongu limiti asiildi (max 10.000)');
+      }
+      return null;
+    }
+    case 'func':env.set(node.n,node);return null;
+    case 'ret':throw new Ret(ev(node.e,env,out));
+    case 'expr':return ev(node.e,env,out);
+    case 'call':{
+      var fn=env.get(node.n);
+      if(!fn||fn.k!=='func')throw new Error('Fonksiyon degil: "'+node.n+'"');
+      var ne=new Env(env);
+      if(node.args.length!==fn.ps.length)
+        throw new Error('Arguman sayisi eslesmiyor: '+fn.n+' beklenen:'+fn.ps.length+' gelen:'+node.args.length);
+      for(var pi=0;pi<node.args.length;pi++)ne.set(fn.ps[pi],ev(node.args[pi],env,out));
+      try{for(var si=0;si<fn.body.length;si++)ev(fn.body[si],ne,out);}
+      catch(r){if(r instanceof Ret)return r.v;throw r;}
+      return null;
+    }
+  }
+  throw new Error('Bilinmeyen dugum: '+node.k);
+}
+
+function runSylCode(src){
+  var out=[];
+  try{
+    var tokens=lex(src);
+    var ast=new Parser(tokens).prog();
+    var env=new Env(null);
+    for(var i=0;i<ast.length;i++)ev(ast[i],env,out);
+    return{ok:true,out:out};
+  }catch(e){
+    return{ok:false,err:(e instanceof SyntaxError?'SOZDIZIMI HATASI — ':'CALISTIRMA HATASI — ')+e.message,out:out};
+  }
+}
+
+window.SYL={run:runSylCode};
+})();
+
+var EXPS=["TANIMLA mesaj <- \"Merhaba, Dunya!\";\nYAZDIR(mesaj);\nPRINT(\"SYL v2.655 \u2014 bilingual by design\");","LET toplam <- 0;\nFOR i IN range(1, 11) BEGIN\n    toplam <- toplam + i;\nEND\nPRINT(\"Sum 1..10 = \" + toplam);","FONKSIYON kare(n) BASLA\n    GERI_DON n * n;\nBITIR\nYAZDIR(kare(7));\nYAZDIR(kare(12));","TANIMLA x <- 42;\nEGER x > 100 BASLA\n    YAZDIR(\"Large\");\nBITIR DEGILSE BASLA\n    YAZDIR(\"Moderate: \" + x);\nBITIR"];
+
+function loadSylFile(input){
+  if(!input.files||!input.files[0])return;
+  var reader=new FileReader();
+  reader.onload=function(e){var ta=document.getElementById('sylsrc');if(ta){ta.value=e.target.result;runPlayground();}};
+  reader.readAsText(input.files[0],'UTF-8');
+}
+function saveSylFile(){
+  var ta=document.getElementById('sylsrc');if(!ta)return;
+  var blob=new Blob([ta.value],{type:'text/plain;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='program.syl';a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+}
+
+function loadSylFileDummy(){var i=document.querySelector('input[type=file]');if(i)i.click();}
+var ta=document.getElementById('sylsrc');ta.value=EXPS[0];
+function runPlayground(){
+  var src=document.getElementById('sylsrc').value;
+  var el=document.getElementById('sylout');
+  var r=SYL.run(src);el.className='';
+  if(r.ok){el.textContent=r.out.length?r.out.join('\n'):'(no output — use YAZDIR or PRINT)';}
+  else{el.className='err';el.textContent=(r.out.length?r.out.join('\n')+'\n\n':'')+r.err;}
+}
+ta.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runPlayground();}});
+Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(ch){
+  ch.addEventListener('click',function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(x){x.classList.remove('on');});
+    ch.classList.add('on');
+    document.getElementById('sylsrc').value=EXPS[+ch.getAttribute('data-ex')-1];
+});
+runPlayground();
+</script></div></div>
+<main><div class="wrap"></div></main>
+<footer><div class="f-in"><div>Developed by <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">Mustafa SOYLU</a> · <a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank" rel="noopener">Star</a> · <a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir/issues/new?template=suggestion.md" target="_blank" rel="noopener">Suggest</a></div><div>MIT License · No ads · No tracking · <a href="../index.html">Turkce surum</a></div></div></footer>
+<a class="pill" href="../index.html">TR → Turkce</a>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){});</script>
+</body>
+</html>
