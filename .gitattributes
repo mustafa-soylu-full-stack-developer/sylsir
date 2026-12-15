@@ -19,6 +19,9 @@ algoritmalar.html linguist-generated
 komutlar.html linguist-generated
 platformlar.html linguist-generated
 icerik.html linguist-generated
+en/*.html linguist-generated
+en/**/*.html linguist-generated
+admin/*.html linguist-generated
 # Kaynak klasorler istatistige dahil
 pages/** linguist-vendored=false
 ornekler/** linguist-vendored=false
