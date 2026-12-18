@@ -102,3 +102,55 @@ Internetsiz calisir · Reklam yok · Veri toplanmaz · MIT lisansi
 ---
 
 <sub>Mustafa SOYLU tarafindan insanlik adina ucretsiz gelistirilmistir. / Developed free of charge by Mustafa SOYLU for the benefit of everyone.</sub>
+
+
+---
+
+## Browser / Tarayici Modulu
+
+**[`src/browser/sylsir.browser.js`](src/browser/sylsir.browser.js)**
+
+Web Crypto API (SubtleCrypto) uzerinde calisан tam ozellikli browser modulu.
+Python implementasyonuyla ayni algoritmalar: RSA-4096 + AES-256-GCM + RSA-PSS-SHA512.
+
+```html
+<script src="sylsir.browser.js"></script>
+<script>
+  // RSA-4096 anahtar cifti uret
+  const { privateKey, publicKey } = await SylSirBrowser.anahtarUret();
+
+  // Veri sifrele
+  const sifreli = await SylSirBrowser.sifrele("Gizli veri", publicKey);
+
+  // Veri coz
+  const acik = await SylSirBrowser.coz(sifreli, privateKey);
+
+  // Sifre tabanli sifrele
+  const enc = await SylSirBrowser.sifreSifrele("API key", "sifre123");
+  const dec = await SylSirBrowser.sifreCoz(enc, "sifre123");
+</script>
+```
+
+### Desteklenen Algoritmalar
+
+| Islem | Algoritma |
+|---|---|
+| Hibrit Sifrele/Coz | RSA-4096-OAEP + AES-256-GCM |
+| Dijital Imza | RSA-PSS-SHA512 |
+| Sifre Tabanli | PBKDF2-SHA256 + AES-256-GCM |
+| Hash | SHA-256 / SHA-512 |
+
+### Gelistirme Notu
+
+> Bu modul **aktif gelistirme asamasindadir**.
+> Chrome, Firefox ve Safari yerlesik kripto kutuphanelerine
+> henuz resmi entegrasyon yapilmamistir.
+> Mevcut implementasyon **Web Crypto API** (SubtleCrypto) uzerinden calisir
+> ve tum modern tarayicilarda desteklenir.
+> Resmi tarayici/platform entegrasyonu icin basvurular
+> program tamamlandiktan sonra yapilacaktir.
+
+> This module is in **active development**.
+> Not yet officially integrated into Chrome/Firefox/Safari built-in crypto libraries.
+> Currently runs via the **Web Crypto API** (SubtleCrypto), supported in all modern browsers.
+> Official browser/platform integration submissions will be made after program completion.
